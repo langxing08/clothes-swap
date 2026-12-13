@@ -53,7 +53,16 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  margin-inline-start: 0;
+}
+/* The kit hides the nav behind its drawer below 64rem, but its rule is
+   layered and this sheet is not — hide it here as well so the phone
+   header is one row: brand, drawer, Contact. */
+@container ss-header (max-width: 63.99rem) {
+  .ss-header-nav {
+    display: none;
+  }
 }
 .ss-header-nav a {
   color: var(--text);
@@ -92,9 +101,17 @@
   max-width: 62ch;
 }
 
-/* Tool surface — the comp's split: the inputs left, the mirror right. */
+/* The comp's stage: the content edge is the hero's 1200px (frame.css's
+   reading container is narrower; the header, hero, sections and footer
+   share this wider edge, and the kit's own measures keep prose readable). */
+:root {
+  --ss-feature: 75rem;
+}
+
+/* Tool surface — the comp's split: the inputs left, the mirror right.
+   With the photo drop on board the tool card owns the first screen. */
 .ss-tool-body[data-split] {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: start;
 }
 @container (max-width: 880px) {
@@ -102,11 +119,31 @@
     grid-template-columns: 1fr;
   }
 }
+@media (min-width: 900px) {
+  .ss-hero-tool .ss-tool:has(.ss-drop) {
+    min-block-size: calc(100svh - var(--ss-first-screen-top, 13rem));
+  }
+}
+/* The loop on one screen: the frame's vertical padding and the folded
+   options' gap tighten so inputs, the swap button and the mirror sit
+   inside the first 900px at 1440x900. */
+.ss-hero-tool .ss-tool {
+  padding-block: 20px;
+}
+.ss-hero-tool .ss-tool-more {
+  margin-block-start: 14px;
+}
+.cs-inputs > .cs-field:has(> .ss-drop) {
+  flex: 1 1 auto;
+}
+.cs-inputs > .cs-field > .ss-drop {
+  flex: 1;
+}
 
 .cs-inputs {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: 12px;
 }
 
 /* Field rows: label, control, hint. */
@@ -182,8 +219,8 @@
 
 /* Photo drop zone internals and the chosen photo's preview. */
 .ss-drop {
-  min-height: 176px;
-  padding: var(--space-m) var(--space-s);
+  min-height: 148px;
+  padding: var(--space-s) var(--space-s);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -215,21 +252,134 @@
   display: block;
 }
 
-/* The outfit picker: one select for the presets (the site's own chevron),
-   a garment-image picker beside it, and the description field. */
-.cs-select {
+/* The outfit picker: the comp's preset pills — real radio inputs styled
+   as pills in the Female/Male rows, the garment upload as the custom
+   group's pill, and the description field under them. */
+.cs-presets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+/* Each group is a transparent wrapper: label and row join the grid. */
+.cs-preset-group {
+  display: contents;
+}
+/* Wide containers: each group's label sits left of its row of pills, so
+   the eight presets take two lines instead of four and the whole loop
+   keeps to the first screen. */
+@container (min-width: 640px) {
+  .cs-presets {
+    grid-template-columns: max-content 1fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+}
+.cs-presets .cs-group-label {
+  margin: 0;
+  align-self: center;
+}
+.cs-smallprint {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  margin: 10px 0 0;
+}
+.cs-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cs-preset {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+.cs-preset:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-quiet);
+}
+.cs-preset:active {
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+.cs-preset.cs-preset-on {
+  background: var(--surface-alt);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cs-preset-input {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-height: 48px;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23f2b8c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  padding-right: 44px;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.cs-preset:has(.cs-preset-input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cs-preset-garment {
+  border-style: dashed;
+  min-height: 44px;
 }
 .cs-field textarea {
   width: 100%;
-  min-height: 84px;
+  min-height: 64px;
+  min-block-size: 4rem;
   resize: vertical;
+}
+/* Garment upload beside the description on wide containers (one row
+   saved on the desktop first screen), stacked on a phone. */
+.cs-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@container (min-width: 640px) {
+  .cs-custom {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px;
+    align-items: start;
+  }
+}
+@media (max-width: 480px) {
+  .ss-drop svg {
+    width: 24px;
+    height: 24px;
+  }
+  .ss-drop {
+    min-height: 132px;
+    --ss-related: 8px;
+  }
+  .cs-inputs {
+    gap: 10px;
+  }
+  .cs-preset {
+    min-height: 30px;
+    padding: 2px 10px;
+  }
+  .cs-preset-garment {
+    min-height: 40px;
+  }
+  .cs-field textarea {
+    min-height: 52px;
+    min-block-size: 3.25rem;
+  }
 }
 .cs-garment-row {
   display: flex;
@@ -366,12 +516,7 @@
   font-weight: 700;
 }
 
-.cs-privacy,
-.cs-allowance {
-  font-size: var(--step--1);
-  color: var(--text-quiet);
-}
-.cs-privacy a {
+.cs-smallprint a {
   color: var(--text-quiet);
 }
 
@@ -387,6 +532,17 @@
   aspect-ratio: 3 / 4;
   background: var(--surface-alt);
   overflow: hidden;
+}
+/* The comp's arch-top mirror frame wraps whatever the right column holds —
+   the empty state before a run, the comparison once the result is in. */
+.cs-mirror > :first-child {
+  border: 1.5px solid var(--accent);
+  border-radius: 160px 160px 14px 14px;
+  overflow: hidden;
+}
+.cs-mirror > .cs-mirror-empty {
+  border: none;
+  background: var(--surface-alt);
 }
 .cs-compare {
   position: relative;
@@ -504,6 +660,16 @@
   }
 }
 
+/* FAQ rows separate by space, not hairlines — the system draws no
+   divider lines between content. */
+.ss-faq {
+  border-block-start: none;
+  gap: var(--space-2xs-xs);
+}
+.ss-faq-item {
+  border-block-end: none;
+}
+
 /* The how-it-works figure, drawn in code from the tool's real flow. */
 .cs-how-figure {
   margin: 0;
@@ -615,7 +781,9 @@
   gap: var(--space-l);
   align-items: start;
 }
-@container (max-width: 880px) {
+/* The contact page has no container ancestor, so its stack point is a
+   media query (the tool's own container queries stay as they are). */
+@media (max-width: 880px) {
   .cs-contact-row {
     grid-template-columns: 1fr;
   }
@@ -661,4 +829,11 @@
 }
 .cs-contact-back {
   margin-top: var(--space-l);
+}
+
+/* The Custom group label between the preset list and its two inputs. */
+.cs-group-label {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  margin: 0 0 8px;
 }

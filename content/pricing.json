@@ -40,7 +40,8 @@
           "title": "40 Swap Pack – $10 once",
           "body": "40 swaps in one purchase, and they never expire. No subscription, no recurring charge – made for one outfit on one occasion."
         }
-      ]
+      ],
+      "steps": []
     },
     {
       "id": "comparison",
@@ -116,7 +117,8 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, answered below."
+      "body": "Billing, cancelling and refunds, answered below.",
+      "steps": []
     }
   ],
   "faq": [

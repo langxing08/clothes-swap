@@ -17,75 +17,74 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Clothes Swap works in four steps, from a photo you already have on your phone. The tool walks you through them in one place: it names its stages and counts the seconds while the swap runs on the server, and the result lands just below. Most swaps finish in about 30–60 seconds.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Upload a photo",
-          "body": "Drop in a JPG, PNG or WebP photo of one person facing the camera — up to 15 MB. Clear, front-facing photos swap best; strong shadows or a cropped body weaken the result. The upload box shows a small preview so you can check the photo the tool will use."
+          "body": "Drop in a JPG, PNG or WebP photo of one person facing the camera — up to 15 MB. Clear, front-facing photos swap best; strong shadows or a cropped body weaken the result. The upload box shows a small preview so you can check the photo the tool will use.",
+          "title": "Upload a photo"
         },
         {
-          "title": "Choose the outfit",
-          "body": "Pick a preset — T-shirt, Hoodie, Dress or Jacket — or upload a photo of the garment, or describe it in your own words (400 characters at most). Any combination works: a garment photo sets the outfit, and a description adds a style note on top."
+          "body": "Pick a preset from the list — eight outfits in two groups: Dress, Blouse, Skirt and Gown under Female; T-shirt, Hoodie, Jacket and Suit under Male — or use the Custom group below it: upload a photo of the garment, or describe it in your own words (400 characters at most). Any combination works: a garment photo sets the outfit, and a description adds a style note on top.",
+          "title": "Choose the outfit"
         },
         {
-          "title": "Watch the swap run",
-          "body": "Press Generate swap and the tool names its stages — reading your photo, preparing the outfit, generating the swap, finishing the photo — with the seconds counted beside them. A swap that stalls stops itself after four minutes, and a failed swap never uses your allowance."
+          "body": "Press Generate swap and the tool names its stages — reading your photo, preparing the outfit, generating the swap, finishing the photo — with the seconds counted beside them. A swap that stalls stops itself after four minutes, and a failed swap never uses your allowance.",
+          "title": "Watch the swap run"
         },
         {
-          "title": "Download the result",
-          "body": "The finished photo arrives as a before/after slider below the progress bar. Download PNG saves it in full resolution with no watermark — a free swap downloads exactly like a paid one — and it stays downloadable for 7 days. Press Swap again to try a different outfit on the same photo."
+          "body": "The finished photo arrives as a before/after slider below the progress bar. Download PNG saves it in full resolution with no watermark — a free swap downloads exactly like a paid one — and it stays downloadable for 7 days. Press Swap again to try a different outfit on the same photo.",
+          "title": "Download the result"
         }
       ],
-      "items": []
+      "title": "How it works"
     },
     {
-      "id": "use-cases",
-      "title": "What people use it for",
       "body": "An outfit swap answers one question: how does this look on me?",
+      "id": "use-cases",
       "items": [
         {
-          "title": "See an outfit before you buy it",
-          "body": "Upload your photo with the shop's product picture as the reference garment, and check how the fit and colour look on you before you order."
+          "body": "Upload your photo with the shop's product picture as the reference garment, and check how the fit and colour look on you before you order.",
+          "title": "See an outfit before you buy it"
         },
         {
-          "title": "Refresh a profile photo",
-          "body": "Swap into a blazer or a plain shirt for a picture you can use on a work profile, without booking a new photoshoot."
+          "body": "Swap into a blazer or a plain shirt for a picture you can use on a work profile, without booking a new photoshoot.",
+          "title": "Refresh a profile photo"
         },
         {
-          "title": "Plan an event outfit",
-          "body": "Describe the dress or suit you are considering for a wedding or party, and see it on you before you shop for it."
+          "body": "Describe the dress or suit you are considering for a wedding or party, and see it on you before you shop for it.",
+          "title": "Plan an event outfit"
         },
         {
-          "title": "Try a style you wouldn't buy",
-          "body": "Test a bold print or a new cut on your own photo first. The swap costs one of your allowance, not a purchase you regret."
+          "body": "Test a bold print or a new cut on your own photo first. The swap costs one of your allowance, not a purchase you regret.",
+          "title": "Try a style you wouldn't buy"
         }
-      ]
+      ],
+      "title": "What people use it for"
     },
     {
-      "id": "privacy-note",
-      "title": "Your photo, handled carefully",
       "body": "Photo privacy is part of the job, not an afterthought.",
+      "id": "privacy-note",
       "items": [
         {
-          "title": "Your photo stays yours",
-          "body": "Your photo is used to make your result. A copy is kept for at most 7 days to test and improve the tool's quality — the switch beside the upload control decides: switch it off and the photo is deleted as soon as your swap finishes. Either way, it is never published."
+          "body": "Your photo is used to make your result. A copy is kept for at most 7 days to test and improve the tool's quality — the switch beside the upload control decides: switch it off and the photo is deleted as soon as your swap finishes. Either way, it is never published.",
+          "title": "Your photo stays yours"
         },
         {
-          "title": "Where it runs",
-          "body": "Every swap runs on this site's server with an AI clothes changer model. Your photo travels to the server for the request and nowhere else; results wait behind a private link for 7 days, then are deleted."
+          "body": "Every swap runs on this site's server with an AI clothes changer model. Your photo travels to the server for the request and nowhere else; results wait behind a private link for 7 days, then are deleted.",
+          "title": "Where it runs"
         },
         {
-          "title": "No advertising trackers",
-          "body": "The site runs no advertising or tracking cookies. The [privacy policy](/privacy/) lists every category of data, and the [cookie policy](/cookies/) lists every cookie the site sets."
+          "body": "The site runs no advertising or tracking cookies. The [privacy policy](/privacy/) lists every category of data, and the [cookie policy](/cookies/) lists every cookie the site sets.",
+          "title": "No advertising trackers"
         }
-      ]
+      ],
+      "title": "Your photo, handled carefully"
     },
     {
+      "body": "The tool at the top of this page is ready – your photo is probably already on your phone.",
       "id": "start-swapping",
-      "title": "Swap your first outfit",
-      "body": "The tool at the top of this page is ready – your photo is probably already on your phone."
+      "title": "Swap your first outfit"
     }
   ],
   "faq": [
@@ -95,7 +94,7 @@
     },
     {
       "question": "What can I use as the outfit?",
-      "answer": "Three things work: a preset from the tool (T-shirt, Hoodie, Dress, Jacket), a photo of the garment, or a sentence describing it, up to 400 characters. Pick whichever you have — a garment photo and a description combine into one swap."
+      "answer": "Three things work: a preset from the tool's list — eight outfits grouped Female (Dress, Blouse, Skirt, Gown) and Male (T-shirt, Hoodie, Jacket, Suit) — a photo of the garment, or a sentence describing it, up to 400 characters. Pick whichever you have — a garment photo and a description combine into one swap."
     },
     {
       "question": "Whose photos can I swap?",

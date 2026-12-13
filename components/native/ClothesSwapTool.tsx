@@ -19,7 +19,12 @@ import type { UiStrings } from "../../lib/ui-strings";
 
 type Phase = "empty" | "ready" | "working" | "done" | "error";
 
-const PRESETS = ["t-shirt", "hoodie", "dress", "jacket"] as const;
+/** The preset library: eight outfits in two groups; a garment image or a
+ * description (the Custom group, just below) covers everything else. */
+const PRESET_GROUPS: { group: "female" | "male"; keys: readonly string[] }[] = [
+  { group: "female", keys: ["dress", "blouse", "skirt", "gown"] },
+  { group: "male", keys: ["t-shirt", "hoodie", "jacket", "suit"] },
+];
 /** The swap runs on the server; a stalled run stops instead of hanging (P49). */
 const RUN_CAP_MS = 240_000;
 /** Fill {key} placeholders in a serializable string template. */
@@ -29,7 +34,7 @@ const fill = (template: string, values: Record<string, string>) =>
 export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
   const [personUrl, setPersonUrl] = useState("");
-  const [preset, setPreset] = useState("");
+  const [preset, setPreset] = useState("t-shirt");
   const [garFile, setGarFile] = useState<File | null>(null);
   const [garUrl, setGarUrl] = useState("");
   const [prompt, setPrompt] = useState("");
@@ -160,7 +165,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     setPersonUrl("");
     setGarFile(null);
     setGarUrl("");
-    setPreset("");
+    setPreset("t-shirt");
     setPrompt("");
     setPhase("empty");
     setErrorText("");
@@ -336,19 +341,36 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       </div>
 
       <div className="cs-field">
-        <label className="cs-field-label" htmlFor="outfitpreset">{s.tool.presetsLabel}</label>
-        <select id="outfitpreset" name="outfitpreset" className="cs-select" value={preset} onChange={(event) => setPreset(event.target.value)}>
-          <option value="">Choose an outfit…</option>
-          {PRESETS.map((key) => (
-            <option key={key} value={key}>{s.tool.presets[key]}</option>
+        <span className="cs-field-label" id="outfitpreset-label">{s.tool.presetsLabel}</span>
+        <div role="radiogroup" aria-labelledby="outfitpreset-label" data-tool-input="outfitpreset" className="cs-presets">
+          {PRESET_GROUPS.map(({ group, keys }) => (
+            <div key={group} className="cs-preset-group">
+              <p className="cs-group-label" id={`preset-group-${group}`}>{s.tool.presetGroups[group]}</p>
+              <div className="cs-preset-row">
+                {keys.map((key) => (
+                  <label key={key} className={preset === key ? "cs-preset cs-preset-on" : "cs-preset"}>
+                    <input
+                      className="cs-preset-input"
+                      type="radio"
+                      name="outfitpreset"
+                      value={key}
+                      checked={preset === key}
+                      onChange={() => setPreset(key)}
+                    />
+                    {s.tool.presets[key]}
+                  </label>
+                ))}
+              </div>
+            </div>
           ))}
-        </select>
+        </div>
       </div>
 
-      <div className="cs-field">
-        <span className="cs-field-label">{s.tool.garmentLabel}</span>
+      <div className="cs-custom">
+      <div className="cs-field" aria-describedby="custom-group">
+        <p className="cs-group-label" id="custom-group">{s.tool.customGroupLabel}</p>
         <div className="cs-garment-row">
-          <label className="ss-file ss-choose">
+          <label className="ss-file cs-preset cs-preset-garment">
             <input
               className="ss-file-input"
               type="file"
@@ -356,10 +378,10 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
               accept="image/jpeg,image/png,image/webp"
               onChange={(event) => onGarmentPicked(event.target.files)}
             />
-            {garFile ? s.tool.changeGarment : s.tool.chooseGarment}
+            {garFile ? s.tool.changeGarment : s.tool.garmentLabel}
           </label>
           {garUrl ? <img className="cs-drop-thumb" src={garUrl} alt="The garment image you chose" /> : null}
-          <span className="cs-hint">{garFile ? garFile.name : s.tool.garmentHint}</span>
+          {garFile ? <span className="cs-hint">{garFile.name}</span> : <span className="cs-hint">{s.tool.garmentHint}</span>}
         </div>
       </div>
 
@@ -367,6 +389,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
         <label className="cs-field-label" htmlFor="prompt">{s.tool.promptLabel}</label>
         <textarea id="prompt" name="prompt" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
         <span className="cs-hint">{s.tool.promptHint}</span>
+      </div>
       </div>
 
       <PrimaryAction
@@ -410,8 +433,6 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      <p className="cs-privacy">{s.tool.privacyLine}</p>
-      <p className="cs-allowance">{s.tool.allowanceLine}</p>
     </div>
   );
 
@@ -455,7 +476,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
             <path d="M12 8.8 3.1 14.9c-1 .7-.5 2.3.7 2.3h16.4c1.2 0 1.7-1.6.7-2.3L12 8.8Z" />
           </svg>
           <p className="cs-mirror-title">{s.tool.mirrorTitle}</p>
-          <p className="cs-mirror-empty-text">{working ? s.tool.workingTitle : s.tool.mirrorEmpty}</p>
+          <p className="cs-mirror-empty-text">{working ? s.tool.workingTitle : ready ? s.tool.mirrorEmpty : s.tool.primaryNotReady}</p>
         </div>
       )}
     </div>
@@ -465,13 +486,14 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     <div className="cs-sliders">
       {sliderRow("sc", s.tool.sliders.sc.label, s.tool.sliders.sc.hint, 30, 160, sc, setSc)}
       {sliderRow("vy", s.tool.sliders.vy.label, s.tool.sliders.vy.hint, 10, 90, vy, setVy)}
-      {sliderRow("op", s.tool.sliders.op.label, s.tool.sliders.op.hint, 40, 90, op, setOp)}
+      {sliderRow("op", s.tool.sliders.op.label, s.tool.sliders.op.hint, 40, 100, op, setOp)}
     </div>
   );
 
   return (
     <div data-capability="clothes-swap" data-operation="swap" data-state={state}>
       <ToolFrame id="swap" label={s.tool.regionLabel} state={state} error={phase === "error" ? errorCode || "error" : undefined} input={input} result={mirror} options={sliders} optionsLabel={s.tool.moreOptions} />
+      <p className="cs-smallprint">{s.tool.privacyLine} {s.tool.allowanceLine}</p>
     </div>
   );
 }

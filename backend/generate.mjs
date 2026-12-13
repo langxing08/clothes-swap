@@ -18,7 +18,16 @@ const ALLOW_FREE_MONTHLY = 30;
 const ALLOW_PACK_TOTAL = 40;
 const MAX_UPLOAD = 15 * 1024 * 1024;
 const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
-const PRESETS = { "t-shirt": "plain cotton T-shirt", hoodie: "hoodie", dress: "dress", jacket: "jacket" };
+const PRESETS = {
+  "t-shirt": "plain cotton T-shirt",
+  hoodie: "hoodie",
+  jacket: "jacket",
+  suit: "well-fitting suit",
+  dress: "dress",
+  blouse: "blouse",
+  skirt: "skirt",
+  gown: "evening gown",
+};
 
 function isFile(value) {
   return Boolean(value && typeof value === "object" && typeof value.arrayBuffer === "function" && value.size > 0);

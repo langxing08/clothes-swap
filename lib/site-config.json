@@ -160,11 +160,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie Notice – Clothes Swap",
+    "title": "Cookie Policy — Clothes Swap",
     "description": "Clothes Swap uses only the cookies sign-in, checkout and your free daily allowance need. No advertising or tracking cookies, and how to withdraw consent.",
     "index": true,
     "canonical": "/cookies/",
-    "navLabel": "Cookie Notice – Clothes Swap",
+    "navLabel": "Cookie Policy — Clothes Swap",
     "routeArchetype": "legal",
     "indexPolicy": "index",
     "routeCompositionRequired": true,
@@ -935,7 +935,7 @@
         "href": "/terms/"
       },
       {
-        "label": "Cookie Notice",
+        "label": "Cookie Policy",
         "href": "/cookies/"
       },
       {
