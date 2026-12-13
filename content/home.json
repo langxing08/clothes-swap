@@ -1,0 +1,163 @@
+{
+  "title": "AI Clothes Swap – Change Clothes in a Photo Free | Clothes Swap",
+  "description": "Swap clothes on your own photo with AI. Upload a photo, pick an outfit, and download the result – one free swap a day, no sign-up before your first photo.",
+  "h1": "AI Clothes Swap",
+  "heroText": "Upload a photo of yourself, choose the outfit from a preset, a garment photo, or a short description, and this AI clothes swap returns a realistic photo of you wearing it, ready to download. Your first swap is free and needs no account: one swap a day without signing in, 30 a month once you do. Results download in full resolution with no watermark, on every plan. When you need more swaps, the [pricing page](/pricing/) lists the plans.",
+  "ctas": [
+    {
+      "label": "Swap my clothes",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Clothes Swap works in three steps, from a photo you already have on your phone. Each step takes seconds, and the whole swap usually finishes in under a minute.",
+      "steps": [
+        {
+          "title": "Upload a photo",
+          "body": "Use a clear photo of one person facing the camera. Strong shadows or a cropped body give weaker results. The photo is used only to make your swap."
+        },
+        {
+          "title": "Choose the outfit",
+          "body": "Pick a preset outfit, upload a photo of the garment you want to wear, or type a short description such as 'a navy blazer and a white shirt'. All three work the same way."
+        },
+        {
+          "title": "Download the result",
+          "body": "The swap takes a few seconds. When it finishes, download the result in full resolution with no watermark – a free swap downloads exactly like a paid one."
+        },
+        {
+          "title": "Swap again",
+          "body": "Try a different outfit on the same photo, or start over with a new one. The tool shows how many swaps you have left today or this month."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "An outfit swap answers one question: how does this look on me?",
+      "items": [
+        {
+          "title": "See an outfit before you buy it",
+          "body": "Upload your photo with the shop's product picture as the reference garment, and check how the fit and colour look on you before you order."
+        },
+        {
+          "title": "Refresh a profile photo",
+          "body": "Swap into a blazer or a plain shirt for a picture you can use on a work profile, without booking a new photoshoot."
+        },
+        {
+          "title": "Plan an event outfit",
+          "body": "Describe the dress or suit you are considering for a wedding or party, and see it on you before you shop for it."
+        },
+        {
+          "title": "Try a style you wouldn't buy",
+          "body": "Test a bold print or a new cut on your own photo first. The swap costs one of your allowance, not a purchase you regret."
+        }
+      ]
+    },
+    {
+      "id": "privacy-note",
+      "title": "Your photo, handled carefully",
+      "body": "Photo privacy is part of the job, not an afterthought.",
+      "items": [
+        {
+          "title": "Your photo stays yours",
+          "body": "The photo you upload is used only to make your result. It is not kept after your request finishes, and it is never published."
+        },
+        {
+          "title": "Where it runs",
+          "body": "Every swap is processed on this site's server by an AI clothes changer model, so your photo travels to the server for the request and nowhere else."
+        },
+        {
+          "title": "No advertising trackers",
+          "body": "The site runs no advertising or tracking cookies. The [privacy policy](/privacy/) lists every category of data, and the [cookie notice](/cookies/) lists the few cookies sign-in and checkout need."
+        }
+      ]
+    },
+    {
+      "id": "start-swapping",
+      "title": "Swap your first outfit",
+      "body": "The tool at the top of this page is ready – your photo is probably already on your phone."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to try it?",
+      "answer": "No. Your first swap runs without an account, up to one free swap a day. Signing in with Google raises that to 30 free swaps a month instead of the daily one."
+    },
+    {
+      "question": "What can I use as the outfit?",
+      "answer": "Three things work: a preset from the tool, a photo of the garment, or a sentence describing it. All three produce the same kind of result, so pick whichever you have."
+    },
+    {
+      "question": "Whose photos can I swap?",
+      "answer": "Your own, or photos you have permission to use. Putting clothes on a stranger's photo is not allowed; the [terms of use](/terms/) set out the rules in full."
+    },
+    {
+      "question": "What if a result looks wrong?",
+      "answer": "Clear, front-facing photos of one person give the best results. If a swap still comes out badly, send what you uploaded and what you expected through the [contact page](/contact/) and it will be looked at."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Clothes Swap",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "AI clothes swap: upload a photo, choose an outfit from a preset, a garment photo or a description, and download a realistic photo of you wearing it.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "22",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to try it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your first swap runs without an account, up to one free swap a day. Signing in with Google raises that to 30 free swaps a month instead of the daily one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I use as the outfit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three things work: a preset from the tool, a photo of the garment, or a sentence describing it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Whose photos can I swap?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your own, or photos you have permission to use. Putting clothes on a stranger's photo is not allowed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clear, front-facing photos of one person give the best results. If a swap still comes out badly, send what you uploaded and what you expected through the contact page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

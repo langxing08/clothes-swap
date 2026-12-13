@@ -1,0 +1,949 @@
+{
+  "title": "AI Clothes Swap – Change Clothes in a Photo Online Free",
+  "description": "Swap clothes on any photo with AI — free, no sign-up for your first swap. Upload a photo, choose or describe an outfit, download the result in seconds.",
+  "brandName": "Clothes Swap",
+  "domain": "clothes-swap.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Clothes Swap – Change Clothes in a Photo Free | Clothes Swap",
+    "description": "Swap clothes on your own photo with AI. Upload a photo, pick an outfit, and download the result – one free swap a day, no sign-up before your first photo.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "aaf44854d78f100a45f9a1828b74cd3ff878cdef127bc42bce3a70a3c6fc6def",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:97bac9906d956d6316334a9eee981f6d938f81bd173b0af8f838abaa60f25f0b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Clothes Swap Pricing – Free Credits & Paid Plans",
+    "description": "One free swap a day without an account, 30 a month signed in, and paid plans from $10 a month. See exactly what each Clothes Swap plan includes.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "3705c96ffd6a8a955fa4d574ffbf2cd09ac9964187b3f7ec08ae5fe20ebe13ba",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:13091f485967f75171f1b68151805c78a80f9618378ee266fdbe92717a46ef81",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Clothes Swap – Support & Feedback",
+    "description": "Write to Clothes Swap about a result that looks wrong, a billing question, or a privacy request. The form on this page reaches the site's owner.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3c6338fbba53f4f3262cbb08208cef20ab2c094a4e401bde285e1bd60bd47253",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:31532f7147e6fae01feb35118eb7a317139808f1eefcd6ac4a8da0ba1977745d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Clothes Swap",
+    "description": "What Clothes Swap collects: the photo you upload, your sign-in email, and payment records held by the checkout provider. What is kept, and for how long.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9a91c6900eab8d4f5a46574cc89eb834e1ffccf8bf21f726727a181241bcaa0e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Clothes Swap",
+    "description": "The rules for using Clothes Swap: use your own photos or ones you have permission for, no guarantees on results, and how the service can be ended.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f3261b12dc6f68887074d3cb617964bbd8a1f2d0b5d2ea1302f68aab9da3c857",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Notice – Clothes Swap",
+    "description": "Clothes Swap uses only the cookies sign-in, checkout and your free daily allowance need. No advertising or tracking cookies, and how to withdraw consent.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Notice – Clothes Swap",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ee8db3e0cf5aca15885a7ff96feadfa7aec8e825e77d0c54f5fdedf8cff68155",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds & Cancellations – Clothes Swap",
+    "description": "How to cancel a Clothes Swap plan and request a refund. Covers subscriptions, the 40 Swap Pack and what we can and cannot refund.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds & Cancellations – Clothes Swap",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:95f7275d9fc3d8a78e389c1336935aa95f1b88047b92126aac8d106fd7d5baed",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  }
+],
+  "nav": [
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#241a12",
+  "surface": "#2e2216",
+  "text": "#f4ead9",
+  "accent": "#f2b8c6",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One committed dark backstage ground; each page is one centra",
+  "navigationModel": "Header carries the brand and three grouped links (Home, Pric",
+  "heroComposition": "One compact headline line that reads as the tool's title, th",
+  "radiusFamily": "One family: 8px on fields, 14px on cards and the tool, a ful",
+  "buttonGeometry": "Full-pill flat fills, no gradients or shadows; the rose prim",
+  "surfaceTreatment": "Surfaces are fills one tone step from the deep cedar-brown g",
+  "backgroundTexture": "None — the ground stays flat deep cedar brown; the result ph",
+  "dataDisplay": "Prices and allowances as large figures with small terms besi",
+  "iconLanguage": "No icon tiles; the only recurring glyph is the hanger-hook C",
+  "sectionSequence": [
+    "tool-first-screen",
+    "how-it-works",
+    "use-cases-with-the-real-before-after-proof",
+    "privacy-note",
+    "back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the swap result fades into the mirror frame with a short opa",
+    "the progress bar fills while step chips tick, naming the sta",
+    "buttons press to 0.96 scale"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#241a12",
+    "surface": "#2e2216",
+    "text": "#f4ead9",
+    "accent": "#f2b8c6",
+    "secondary": "#d9a066",
+    "gradient": {
+      "angle": 180,
+      "from": "#3d2d28",
+      "to": "#624948"
+    },
+    "font": "'Karla', ui-sans-serif, system-ui, sans-serif",
+    "headingFont": "'Gloock', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact left-aligned line set in Gloock, roughly a third",
+    "tool": "One bounded surface card, split input|mirror; the primary bu",
+    "select": "Same field family with appearance:none and the site's own ch",
+    "slider": "accent-color rose track with a visible thumb; the current va",
+    "progress": "One bar with role='progressbar', a named stage line above it"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Same face, new outfit.",
+    "lede": "Upload a photo, pick or describe an outfit, download the swap — one free try a day, no sign-up first."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact line reading as the tool's title, left-aligned,",
+        "emphasis": "lead",
+        "motion": "none"
+      },
+      {
+        "type": "tool",
+        "variant": "the fitting-mirror card: person-photo dropzone left, outfit",
+        "label": "AI clothes swap",
+        "capability": "clothes-swap",
+        "motion": "result fades in with a short opacity transform; progress bar"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the fitting-room photograph as an attributed figure, arch-to",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "two-column at desktop with the real before/after slider demo",
+                "source": "use-cases"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "one quiet tone-step band, the only governance line on the pa",
+                "source": "privacy-note"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "closing column whose one action says the tool's own verb and",
+                "source": "start-swapping"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line: the page title with the billing toggle beside it",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "plan cards side by side at desktop, Free / Pro / Studio with",
+                  "source": "plans",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "feature comparison grouped under small headings, Pro column",
+                  "source": "comparison",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "collapsed questions, billing / cancelling / refunds",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line: Contact Clothes Swap",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-to-include"
+                },
+                {
+                  "type": "prose",
+                  "variant": "quiet small-print column: reply time and scope",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line reading as the tool's title, left-aligned,",
+          "emphasis": "lead",
+          "motion": "none"
+        },
+        {
+          "type": "tool",
+          "variant": "the fitting-mirror card: person-photo dropzone left, outfit",
+          "label": "AI clothes swap",
+          "capability": "clothes-swap",
+          "motion": "result fades in with a short opacity transform; progress bar"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the fitting-room photograph as an attributed figure, arch-to",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "two-column at desktop with the real before/after slider demo",
+                  "source": "use-cases"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one quiet tone-step band, the only governance line on the pa",
+                  "source": "privacy-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "closing column whose one action says the tool's own verb and",
+                  "source": "start-swapping"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "clothes-swap",
+    "title": "AI Clothes Swap",
+    "jtbd": "Take the visitor's own person photo and a chosen preset, an uploaded reference garment, or a text description, and return a realistic photo of the same person wearing that outfit, ready to download.",
+    "inputs": [
+      {
+        "id": "personfile",
+        "kind": "file",
+        "label": "Your photo",
+        "required": true
+      },
+      {
+        "id": "outfitpreset",
+        "kind": "select",
+        "label": "Outfit",
+        "options": [
+          {
+            "value": "t-shirt",
+            "label": "T-shirt"
+          },
+          {
+            "value": "hoodie",
+            "label": "Hoodie"
+          },
+          {
+            "value": "dress",
+            "label": "Dress"
+          },
+          {
+            "value": "jacket",
+            "label": "Jacket"
+          }
+        ]
+      },
+      {
+        "id": "garfile",
+        "kind": "file",
+        "label": "Upload garment image",
+        "required": true
+      },
+      {
+        "id": "prompt",
+        "kind": "text",
+        "label": "Or describe it"
+      },
+      {
+        "id": "sc",
+        "kind": "number",
+        "label": "Garment size"
+      },
+      {
+        "id": "vy",
+        "kind": "number",
+        "label": "Style strength"
+      },
+      {
+        "id": "op",
+        "kind": "number",
+        "label": "Blend"
+      }
+    ],
+    "output": {
+      "label": "Swapped photo",
+      "description": "A realistic photo of the same person wearing the chosen outfit, downloadable as a PNG."
+    },
+    "acceptance": [
+      {
+        "id": "preset-path",
+        "given": {
+          "outfitpreset": "t-shirt"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "download"
+          }
+        ],
+        "files": {
+          "personfile": {
+            "name": "person.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      },
+      {
+        "id": "prompt-path",
+        "given": {
+          "prompt": "black hoodie"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "black hoodie"
+          }
+        ],
+        "files": {
+          "personfile": {
+            "name": "person.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      },
+      {
+        "id": "garment-image-path",
+        "given": {
+          "prompt": "as uploaded"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "garment"
+          }
+        ],
+        "files": {
+          "personfile": {
+            "name": "person.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "c2FtcGxlIHRleHQ="
+          },
+          "garfile": {
+            "name": "garment.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      },
+      {
+        "id": "not-ready",
+        "given": {
+          "outfitpreset": "t-shirt"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Add your photo"
+          }
+        ]
+      },
+      {
+        "id": "server-failure",
+        "given": {
+          "outfitpreset": "t-shirt"
+        },
+        "expect": [
+          {
+            "kind": "not-contains",
+            "value": "download"
+          }
+        ],
+        "files": {
+          "personfile": {
+            "name": "person.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "No photo leaves the page silently: the privacy line under the tool and the /privacy/ page both say uploads go to the server."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Take the visitor's own person photo and a chosen preset, an uploaded reference garment, or a text description, and return a realistic photo of the same person wearing that outfit, ready to download."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "2a3c6c81a58a1ce8cd38ce8d34179bd947e3d7113f72a5fad2af7bb541453fc3",
+  "assetPlan": [
+  {
+    "path": "/images/entities/row-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-annual.svg",
+    "subject": "Yearly option",
+    "purpose": "",
+    "alt": "Yearly option",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-annual",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-swaps.svg",
+    "subject": "Swaps",
+    "purpose": "",
+    "alt": "Swaps",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-swaps",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-queue.svg",
+    "subject": "Queue",
+    "purpose": "",
+    "alt": "Queue",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-queue",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-expiry.svg",
+    "subject": "When swaps run out",
+    "purpose": "",
+    "alt": "When swaps run out",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-expiry",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#241a12;--surface:#2e2216;--surface-alt:#382a1b;--text:#f4ead9;--text-quiet:#cbb99f;--accent:#f2b8c6;--on-accent:#241a12;--secondary:#d9a066;--line:#8a7152;--line-soft:#4a3a26;--radius-s:8px;--radius:14px;--radius-l:999px;--mirror-radius:160px 160px 14px 14px}html{background:var(--background);color:var(--text)}body{font-family:'Karla',ui-sans-serif,system-ui,sans-serif;line-height:1.6}h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:400;letter-spacing:-0.01em}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}::selection{background:var(--accent);color:var(--on-accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-l);min-height:48px;padding:0 28px;font-weight:700;transition:background 120ms ease-out,transform 120ms ease-out}.ss-primary:hover{background:#e9a2b4}.ss-primary:active{background:#d98aa2;transform:scale(0.96)}.ss-primary[aria-disabled='true']{filter:saturate(0.4) brightness(0.72);cursor:not-allowed}.ss-secondary,.ss-choose,.preset{background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-l);min-height:44px;padding:0 20px;font:inherit;font-weight:700;transition:background 120ms ease-out,border-color 120ms ease-out,color 120ms ease-out}.ss-secondary:hover,.ss-choose:hover,.preset:hover{color:var(--accent);border-color:var(--accent);border-width:2px;padding:0 19.5px}.ss-secondary:active,.ss-choose:active,.preset:active{background:#241a12}.preset[aria-pressed='true']{color:var(--accent);border-color:var(--accent);border-width:2px}.ss-secondary{min-height:48px}input,textarea,select{background:var(--surface-alt);color:var(--text);border:2px solid transparent;border-radius:var(--radius-s);padding:12px 14px;font:inherit}input:hover,textarea:hover,select:hover{background:#4a3a26}input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--accent);outline:none}input[type='range']{accent-color:var(--accent);border:0;padding:0}.ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-s);background:var(--surface-alt);transition:border-color 150ms ease-out,background 150ms ease-out}.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:#4a3a26}.mirror-frame{border:2px solid var(--accent);border-radius:var(--mirror-radius);overflow:hidden;background:var(--surface-alt)}@media (max-width:430px){.ss-header-row{flex-wrap:wrap;row-gap:8px}.ss-header-cta{margin-left:auto}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "clothes-swap"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gloock&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "AI clothes swap",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Notice",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds & Cancellations",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Clothes Swap is an independent tool run by its owner. It is not affiliated with Fotor, iFoto, WeShop or any other service named on this site. Your uploads are sent to our server to generate the swap and are kept for 7 days."
+}
