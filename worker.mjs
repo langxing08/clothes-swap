@@ -1,3 +1,6 @@
+// Clothes Swap's Worker: static pages through the assets layer, plus the site's
+// own /api routes (generate, auth, pay, contact, events) handled in backend/.
+//
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -156,22 +159,33 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleApiRequest } from "./backend/api.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
-    if (cacheControl) headers.set("Cache-Control", cacheControl);
-    // The assets layer answers a miss (404) with no Content-Type header at
-    // all. Paired with the nosniff header this worker always sets, firefox
-    // reports any such script/style miss as `blocked due to MIME type ("")
-    // mismatch` — which reads like a serving bug and buried a propagation
-    // 404 behind a MIME mystery (run_2873ca24-9c0-infra, 2026-08-12). A body
-    // without a declared type is served as plain text, so the block message
-    // names an honest type and the 404 stays diagnosable as a 404.
-    if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
+    const url = new URL(request.url);
+    const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
+    let response;
+    if (isApi) {
+      response = await handleApiRequest(request, env, url);
+    } else {
+      response = await env.ASSETS.fetch(request);
+      const assetHeaders = new Headers(response.headers);
+      const cacheControl = cacheControlFor(url.pathname, response.status);
+      if (cacheControl) assetHeaders.set("Cache-Control", cacheControl);
+      // The assets layer answers a miss (404) with no Content-Type header at
+      // all. Paired with the nosniff header this worker always sets, firefox
+      // reports any such script/style miss as `blocked due to MIME type ("")
+      // mismatch` — which reads like a serving bug and buried a propagation
+      // 404 behind a MIME mystery (run_2873ca24-9c0-infra, 2026-08-12). A body
+      // without a declared type is served as plain text, so the block message
+      // names an honest type and the 404 stays diagnosable as a 404.
+      if (!assetHeaders.has("Content-Type")) assetHeaders.set("Content-Type", "text/plain; charset=utf-8");
+      response = new Response(response.body, { status: response.status, statusText: response.statusText, headers: assetHeaders });
+    }
+    const headers = response.headers;
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
@@ -180,9 +194,13 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    // A preview (any host but production's) tells every crawler to go away,
+    // pages and API answers alike; production says nothing here.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
-    if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    const isHtml = (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html");
+    if (enforceScriptSrc && isHtml && !isApi) {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
@@ -197,9 +215,14 @@ export default {
       }
     }
     const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && isHtml) {
       const manifest = await loadCspManifest(env, request.url);
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+    }
+    if (isApi) {
+      // API responses are constructed by backend/ with mutable headers, so
+      // they leave as built (their Set-Cookie lines must survive intact).
+      return response;
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });

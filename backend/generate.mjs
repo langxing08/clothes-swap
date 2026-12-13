@@ -1,0 +1,220 @@
+// POST /api/generate and GET /api/generate/:id — the swap itself.
+// Contract: multipart form (personfile required; garfile / prompt / outfitpreset /
+// sc / vy / op optional), anonymous 1/day by cookie, signed-in free 30/month,
+// 402 over limit with the tier card data, 503 openai_not_connected when the
+// owner has not added OPENAI_API_KEY. A failed run never consumes allowance.
+// The PNG lands in R2 MEDIA for 7 days; result URLs are HMAC-signed and only
+// ever returned to the visitor who submitted the job.
+
+import {
+  json, errorJson, randomId, hmacHex, timingSafeEq, textValue, numberValue, imageDims,
+  nowIso, dayKey, monthKey, nextDayKey, nextMonthKey, rateLimit, getCount, bumpCount,
+} from "./util.mjs";
+import { subjectInfo, newAnonId, anonSetCookie } from "./auth.mjs";
+import { generateSwap } from "./openai.mjs";
+
+const ALLOW_ANON_DAILY = 1;
+const ALLOW_FREE_MONTHLY = 30;
+const ALLOW_PACK_TOTAL = 40;
+const MAX_UPLOAD = 15 * 1024 * 1024;
+const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
+const PRESETS = { "t-shirt": "plain cotton T-shirt", hoodie: "hoodie", dress: "dress", jacket: "jacket" };
+
+function isFile(value) {
+  return Boolean(value && typeof value === "object" && typeof value.arrayBuffer === "function" && value.size > 0);
+}
+
+function sizeFor(dims) {
+  if (!dims || !dims.w || !dims.h) return "1024x1024";
+  const ratio = dims.w / dims.h;
+  if (ratio > 1.15) return "1536x1024";
+  if (ratio < 0.87) return "1024x1536";
+  return "1024x1024";
+}
+
+/** The visitor's three inputs fold into one edit prompt. The sliders keep their comp meanings. */
+function composePrompt({ preset, prompt, hasGarment, sc, vy, op }) {
+  const parts = [];
+  if (hasGarment) {
+    parts.push("Replace the clothing of the person in the first image with the outfit shown in the second image (a garment reference). Match that garment's cut, colour and details.");
+    if (prompt) parts.push(`Extra style note from the visitor: "${prompt}".`);
+  } else if (preset) {
+    parts.push(`Replace the person's clothing with a well-fitting ${PRESETS[preset]}.`);
+    if (prompt) parts.push(`Style note: "${prompt}".`);
+  } else if (prompt) {
+    parts.push(`Replace the person's clothing with: ${prompt}.`);
+  } else {
+    parts.push("Replace the person's clothing with a smart casual outfit of good quality.");
+  }
+  if (sc != null) {
+    if (sc < 55) parts.push("The new outfit covers less of the body, a cropped or shorter look.");
+    else if (sc > 105) parts.push("The new outfit covers the body fully, head to toe.");
+  }
+  if (vy != null) {
+    if (vy > 70) parts.push("Interpret the outfit boldly, with an editorial feel.");
+    else if (vy < 30) parts.push("Stay very close to the original photo's mood and style.");
+  }
+  if (op != null && op < 65) parts.push("Blend the boundary between the outfit and the photo conservatively.");
+  parts.push("Keep the same person: identical face, hair, pose, expression, body and background. Photorealistic, natural light, no text or watermark.");
+  return parts.join(" ");
+}
+
+export async function handleGeneratePost(request, env) {
+  const info = await subjectInfo(request, env);
+  const anon = info.tier === "free-anonymous";
+  let subject = info.subject;
+  let extra = {};
+  if (!subject) {
+    const id = newAnonId();
+    subject = `anon:${id}`;
+    extra = { "set-cookie": anonSetCookie(id) };
+  }
+  if (!rateLimit(request, "generate", anon ? 10 : 30)) {
+    return errorJson(429, { error: "rate_limited", detail: "Too many requests; try again in a minute." }, extra);
+  }
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return errorJson(400, { error: "invalid_input", detail: "Send the photo as multipart form data." }, extra);
+  }
+  const person = form.get("personfile");
+  if (!isFile(person)) {
+    return errorJson(400, { error: "invalid_input", detail: "personfile: a photo of the person is required." }, extra);
+  }
+  if (person.size > MAX_UPLOAD) return errorJson(413, { error: "file_too_large", detail: "The photo is over 15 MB." }, extra);
+  if (!MIME_OK.has(String(person.type || ""))) {
+    return errorJson(415, { error: "unsupported_format", detail: "Use a JPG, PNG or WebP photo." }, extra);
+  }
+  const garment = form.get("garfile");
+  const hasGarment = isFile(garment);
+  if (hasGarment) {
+    if (garment.size > MAX_UPLOAD) return errorJson(413, { error: "file_too_large", detail: "The garment image is over 15 MB." }, extra);
+    if (!MIME_OK.has(String(garment.type || ""))) {
+      return errorJson(415, { error: "unsupported_format", detail: "The garment image must be a JPG, PNG or WebP photo." }, extra);
+    }
+  }
+  const prompt = textValue(form.get("prompt"), 400);
+  if (prompt === undefined) return errorJson(400, { error: "invalid_input", detail: "The description is too long (400 characters at most)." }, extra);
+  const presetRaw = textValue(form.get("outfitpreset"), 40);
+  const preset = presetRaw && Object.prototype.hasOwnProperty.call(PRESETS, presetRaw) ? presetRaw : null;
+  const sc = numberValue(form.get("sc"), 30, 160);
+  const vy = numberValue(form.get("vy"), 10, 90);
+  const op = numberValue(form.get("op"), 40, 90);
+
+  // Allowance first (the contract's order), then the key check. A run that
+  // fails anywhere below here has consumed nothing.
+  let kind = anon ? "daily" : "monthly";
+  let period = anon ? dayKey() : monthKey();
+  let limit = anon ? ALLOW_ANON_DAILY : ALLOW_FREE_MONTHLY;
+  let used = await getCount(env.DB, subject, kind, period);
+  if (!anon && used >= limit) {
+    const packUsed = await getCount(env.DB, subject, "pack", "pack");
+    if (packUsed < ALLOW_PACK_TOTAL) {
+      kind = "pack";
+      period = "pack";
+      limit = ALLOW_PACK_TOTAL;
+      used = packUsed;
+    }
+  }
+  if (used >= limit) {
+    return errorJson(
+      402,
+      {
+        error: "allowance_exhausted",
+        plan: anon ? "free-anonymous" : "free",
+        resets: kind === "daily" ? nextDayKey() : nextMonthKey(),
+        tiers: [
+          { name: "Pro", price_usd: 10, generations: 80 },
+          { name: "Studio", price_usd: 22, generations: 200 },
+          { name: "Swap Pack", price_usd: 10, generations: 40 },
+        ],
+      },
+      extra
+    );
+  }
+  if (!env.OPENAI_API_KEY) {
+    return errorJson(503, { error: "openai_not_connected", detail: "The owner has not added OPENAI_API_KEY yet, so swaps are paused." }, extra);
+  }
+
+  const personBytes = new Uint8Array(await person.arrayBuffer());
+  const dims = imageDims(personBytes);
+  const garmentBytes = hasGarment ? new Uint8Array(await garment.arrayBuffer()) : null;
+  const result = await generateSwap(env, {
+    personBytes,
+    personType: person.type,
+    garmentBytes,
+    garmentType: hasGarment ? garment.type : null,
+    prompt: composePrompt({ preset, prompt, hasGarment, sc, vy, op }),
+    size: sizeFor(dims),
+  });
+  if (result.error) {
+    return errorJson(502, { error: "generation_failed", detail: String(result.detail || "The image service failed.").slice(0, 300) }, extra);
+  }
+
+  const jobId = randomId("g");
+  const key = `r/${jobId}.png`;
+  try {
+    await env.MEDIA.put(key, result.bytes, { httpMetadata: { contentType: "image/png" } });
+  } catch {
+    return errorJson(500, { error: "storage_unavailable", detail: "Storing the result failed; nothing was charged." }, extra);
+  }
+  await env.DB
+    .prepare("INSERT INTO generations (id, subject, status, r2_key, created_at, expires_at) VALUES (?1, ?2, 'done', ?3, ?4, ?5)")
+    .bind(jobId, subject, key, nowIso(), new Date(Date.now() + 7 * 86400000).toISOString())
+    .run();
+  await bumpCount(env.DB, subject, kind, period);
+  try {
+    await cleanupExpired(env);
+  } catch {
+    /* cleanup is best effort */
+  }
+  const sig = await hmacHex(String(env.MEDIA_SIGNING_KEY || ""), key);
+  return json({ job_id: jobId, status: "done", result_url: `/api/media/${key}?sig=${sig}`, remaining: Math.max(0, limit - used - 1) }, 200, extra);
+}
+
+export async function handleGenerateGet(request, env, id) {
+  if (!rateLimit(request, "generate-get", 60)) return errorJson(429, { error: "rate_limited", detail: "Too many requests." });
+  const info = await subjectInfo(request, env);
+  if (!info.subject) return errorJson(404, { error: "not_found" });
+  const row = await env.DB.prepare("SELECT id, subject, status, r2_key FROM generations WHERE id = ?1").bind(id).all();
+  const generation = row.results?.[0];
+  if (!generation || generation.subject !== info.subject) return errorJson(404, { error: "not_found" });
+  const out = { job_id: generation.id, status: generation.status, result_url: null, error: null };
+  if (generation.status === "done" && generation.r2_key) {
+    const sig = await hmacHex(String(env.MEDIA_SIGNING_KEY || ""), generation.r2_key);
+    out.result_url = `/api/media/${generation.r2_key}?sig=${sig}`;
+  }
+  return json(out);
+}
+
+/** Serve a signed result PNG. Possession of the signed URL is the capability; the URL is only ever handed to its submitter. */
+export async function handleMedia(request, env, key) {
+  if (!/^r\/g_[0-9a-f]+\.png$/.test(key)) return errorJson(404, { error: "not_found" });
+  const sig = new URL(request.url).searchParams.get("sig") || "";
+  const expected = await hmacHex(String(env.MEDIA_SIGNING_KEY || ""), key);
+  if (!sig || !timingSafeEq(sig, expected)) return errorJson(403, { error: "bad_signature" });
+  const object = await env.MEDIA.get(key);
+  if (!object) return errorJson(404, { error: "not_found" });
+  return new Response(object.body, {
+    status: 200,
+    headers: {
+      "content-type": object.httpMetadata?.contentType || "image/png",
+      "cache-control": "private, max-age=3600",
+    },
+  });
+}
+
+/** The retention promise, enforced: results older than 7 days are deleted from R2 and the table. */
+export async function cleanupExpired(env) {
+  const now = nowIso();
+  const expired = await env.DB.prepare("SELECT id, r2_key FROM generations WHERE expires_at < ?1 LIMIT 50").bind(now).all();
+  for (const row of expired.results || []) {
+    if (row.r2_key) {
+      try { await env.MEDIA.delete(row.r2_key); } catch { /* best effort */ }
+    }
+  }
+  if (expired.results?.length) {
+    await env.DB.prepare("DELETE FROM generations WHERE expires_at < ?1").bind(now).run();
+  }
+}

@@ -1,47 +1,25 @@
 {
-  "title": "Cookie Notice – Clothes Swap",
-  "description": "Clothes Swap uses only the cookies sign-in, checkout and your free daily allowance need. No advertising or tracking cookies, and how to withdraw consent.",
-  "h1": "Cookie notice",
-  "heroText": "This page lists every cookie Clothes Swap sets and how to clear them.",
+  "title": "Cookie Policy — Clothes Swap",
+  "description": "Cookie Policy for Clothes Swap: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Clothes Swap. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookie-categories",
-      "title": "The cookies this site uses",
-      "body": "Only the ones the site needs to work.",
-      "items": [
-        {
-          "title": "Sign-in and checkout",
-          "body": "When you sign in or buy a plan, the sign-in service and the hosted checkout set the cookies they need to keep you signed in and complete the payment."
-        },
-        {
-          "title": "Your daily allowance",
-          "body": "A small cookie remembers that you have used today's free swap, so the count is honest between visits."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "no-tracking",
-      "title": "No advertising or tracking cookies",
-      "body": "Clothes Swap runs no advertising cookies and no cross-site tracking. Nothing here follows you to other websites."
-    },
-    {
-      "id": "withdrawal",
-      "title": "How to withdraw",
-      "body": "Clear this site's cookies in your browser settings at any time; the site keeps working, and your free daily allowance simply starts from zero on the next visit. Data handling is described on the [privacy policy](/privacy/) page."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Notice – Clothes Swap",
-    "author": {
-      "@type": "Organization",
-      "name": "Clothes Swap"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Clothes Swap"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-13"
   }
 }

@@ -1,0 +1,609 @@
+/* Clothes Swap's own sheet: the structure that frame.css and
+   recipe-styles.ts do not draw — the chrome's layout, the tool's split
+   grid and its states, the mirror with the before/after compare, the
+   staged progress, the soft wait note, the how-it-works figure, the
+   footer's link groups. Imported after globals.css so the site's own
+   look wins on every overlap. Tokens (colours, steps, spaces, radii)
+   come from the design's recipe; nothing here invents a second palette. */
+
+/* Skip link — the first focusable element on every page. */
+.ss-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 80;
+  transform: translateY(-220%);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 18px;
+  border-radius: var(--radius-l);
+  font-weight: 700;
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition: transform 140ms ease-out;
+}
+.ss-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* Header — brand on the left, the nav grouped beside it, one quiet
+   action at the right end (the approved drawing's Contact slot). */
+.ss-header {
+  background: var(--bg);
+}
+.ss-header .ss-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs-s);
+  padding-block: var(--space-2xs-xs);
+}
+.ss-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-size: var(--step-0);
+}
+.ss-brand svg {
+  color: var(--accent);
+}
+.ss-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.ss-header-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--step--1);
+  padding: 10px 14px;
+  border-radius: var(--radius-l);
+}
+.ss-header-nav a:hover {
+  color: var(--accent);
+}
+.ss-header-nav a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--surface-alt);
+}
+.ss-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs-xs);
+}
+.ss-header-actions .ss-choose {
+  min-height: 40px;
+  padding-block: 0;
+  padding-inline: var(--space-s);
+  font-size: var(--step--1);
+}
+
+/* Hero — one compact line, set left, as the design's own rule has it. */
+.ss-hero-head h1 {
+  text-align: left;
+  justify-self: start;
+}
+.ss-hero-intro {
+  max-width: 62ch;
+}
+
+/* Tool surface — the comp's split: the inputs left, the mirror right. */
+.ss-tool-body[data-split] {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+  align-items: start;
+}
+@container (max-width: 880px) {
+  .ss-tool-body[data-split] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+/* Field rows: label, control, hint. */
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-field-label {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-hint {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+
+/* Photo drop zone internals and the chosen photo's preview. */
+.ss-drop {
+  min-height: 176px;
+  padding: var(--space-m) var(--space-s);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs-2xs);
+  text-align: center;
+}
+.ss-drop svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+.cs-drop-text {
+  font-weight: 600;
+  color: var(--text);
+}
+.ss-file input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.cs-drop-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  display: block;
+}
+
+/* The outfit picker: one select for the presets (the site's own chevron),
+   a garment-image picker beside it, and the description field. */
+.cs-select {
+  width: 100%;
+  min-height: 48px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23f2b8c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 44px;
+}
+.cs-field textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+}
+.cs-garment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3xs-2xs);
+}
+.cs-garment-row .ss-choose {
+  min-height: 44px;
+}
+
+/* Sliders in the folded options: label, track, and the value as text. */
+.cs-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.cs-sliders label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: var(--space-3xs-2xs);
+  align-items: center;
+}
+.cs-sliders input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.cs-slider-out {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  text-align: right;
+}
+
+/* The staged working state: stage line, one bar, step dots, ETA. */
+.cs-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2xs-xs);
+}
+.cs-stage {
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-progress-pct {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.cs-bar {
+  height: 8px;
+  border-radius: var(--radius-l);
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.cs-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 500ms ease;
+}
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cs-chip {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-l);
+  padding: 3px 10px;
+}
+.cs-chip[aria-current="step"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The soft wait note: one quiet line under the progress, dismissible,
+   tracked as the wait-list moment (nothing sells in this launch). */
+.ss-wait-note {
+  margin-top: var(--space-3xs-2xs);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: var(--space-3xs-2xs) var(--space-2xs-xs);
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  display: flex;
+  gap: var(--space-3xs-2xs);
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.ss-wait-note strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.cs-wait-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-quiet);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 6px;
+  min-height: 24px;
+}
+.cs-wait-dismiss:hover {
+  color: var(--text);
+}
+
+/* Errors render next to the control that caused them. */
+.cs-error {
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-3xs-2xs) var(--space-2xs-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--step--1);
+  color: var(--text);
+}
+.cs-error-title {
+  font-weight: 700;
+}
+
+.cs-privacy,
+.cs-allowance {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.cs-privacy a {
+  color: var(--text-quiet);
+}
+
+/* The mirror: where the result lands, with the before/after compare. */
+.cs-mirror {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.cs-mirror-frame {
+  width: 100%;
+  max-height: 560px;
+  aspect-ratio: 3 / 4;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.cs-compare {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.cs-compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cs-compare-after {
+  transition: clip-path 700ms ease;
+}
+.cs-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  transition: left 700ms ease;
+}
+.cs-compare-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-l);
+  background: var(--accent);
+  border: 3px solid var(--bg);
+}
+.cs-compare-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  background: rgb(36 26 18 / 0.78);
+  color: var(--text);
+  padding: 3px 10px;
+  border-radius: var(--radius-l);
+}
+.cs-compare-tag-after {
+  left: auto;
+  right: 10px;
+}
+.cs-compare-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2xs-xs);
+  align-items: center;
+}
+.cs-compare-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.cs-result-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-caption {
+  font-size: var(--step--1);
+  color: var(--text);
+}
+.cs-dims {
+  color: var(--text-quiet);
+}
+.cs-remaining {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.cs-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs-xs);
+}
+.cs-result-actions .ss-secondary {
+  min-height: 48px;
+}
+.cs-mirror-empty {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2xs-xs);
+  padding: var(--space-l) var(--space-m);
+  color: var(--text-quiet);
+}
+.cs-mirror-empty svg {
+  width: 44px;
+  height: 44px;
+  color: var(--line);
+}
+.cs-mirror-title {
+  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-size: var(--step-1);
+  color: var(--text);
+}
+@container (max-width: 880px) {
+  .cs-mirror-empty {
+    min-height: 300px;
+  }
+  .cs-mirror-frame {
+    max-height: 480px;
+  }
+}
+
+/* The how-it-works figure, drawn in code from the tool's real flow. */
+.cs-how-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-how-figure svg {
+  width: 100%;
+  height: auto;
+}
+.cs-how-figure figcaption {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+
+/* Footer: the config's groups as columns, the note as smallprint. */
+.ss-footer {
+  background: var(--surface);
+  margin-top: var(--space-xl-2xl);
+}
+.ss-footer .ss-container {
+  padding-block: var(--space-l-xl);
+}
+.ss-footer-title {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--space-3xs-2xs);
+}
+.ss-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.ss-footer-list a {
+  color: var(--text-quiet);
+  text-decoration: none;
+}
+.ss-footer-list a:hover {
+  color: var(--accent);
+}
+.ss-footer small,
+.ss-footer-small {
+  display: block;
+  color: var(--text-quiet);
+  font-size: var(--step--1);
+  max-width: 72ch;
+  padding-block: var(--space-m) 0;
+}
+
+/* The contact form. */
+.cs-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-width: 34rem;
+}
+.cs-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-form input,
+.cs-form textarea {
+  width: 100%;
+  min-height: 48px;
+}
+.cs-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.cs-form [data-shipsite-status] {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  min-height: 1.2em;
+}
+
+/* Pricing: the paused-sales note, the regular price struck beside an intro
+   price, the recommended column in the comparison table, and the checked
+   line under it. */
+.cs-paused-note {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  max-width: 70ch;
+}
+.cs-checked {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.ss-plan-price s {
+  color: var(--text-quiet);
+  font-weight: 400;
+}
+.cs-col-featured {
+  background: var(--surface-alt);
+}
+
+/* Contact: the form in its panel beside the guidance column. */
+.cs-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+@container (max-width: 880px) {
+  .cs-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+.cs-contact-form {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+}
+.cs-contact-form h2 {
+  margin: 0;
+}
+.cs-contact-form .cs-form {
+  max-width: none;
+  margin-top: var(--space-s);
+}
+.cs-contact-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.cs-contact-aside h2 {
+  margin: 0 0 var(--space-3xs-2xs);
+}
+.cs-write-list {
+  list-style: none;
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.cs-write-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cs-write-list li span {
+  color: var(--text);
+}
+.cs-contact-limits {
+  color: var(--text-quiet);
+}
+.cs-contact-back {
+  margin-top: var(--space-l);
+}

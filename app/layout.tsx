@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import "./site.css";
 
 export const metadata = {
   title: "Shipsite Generated Site",
