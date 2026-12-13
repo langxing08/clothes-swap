@@ -54,10 +54,12 @@ export const en = {
     mirrorEmpty: "The result lands here — same person, new outfit.",
     download: "Download PNG",
     compareLabel: "Compare before and after",
-    compareReadout: (n: number) => `${n}% before · ${100 - n}% after`,
-    resultPresetCaption: (preset: string) => `Swapped into the ${preset} preset`,
+    // Serializable templates ({placeholder} filled by the client) — a strings
+    // object crosses the server→client boundary, so it holds no functions.
+    compareReadout: "{before}% before · {after}% after",
+    resultPresetCaption: "Swapped into the {preset} preset",
     resultGarmentCaption: "Wearing the garment from your reference image",
-    resultPromptCaption: (prompt: string) => `Swapped into: “${prompt}”`,
+    resultPromptCaption: "Swapped into: “{prompt}”",
     startOver: "Start over",
     allowanceLine: "1 free swap a day without an account — 30 a month once you sign in.",
     errorTitle: "The swap did not run",
@@ -76,7 +78,11 @@ export const en = {
     waitDismiss: "Hide this note",
     compareBefore: "Before",
     compareAfter: "After",
-    remainingAfter: (n: number) => (n === 0 ? "That was your free swap for today — the result stays downloadable." : n === 1 ? "1 free swap left today." : `${n} free swaps left today.`),
+    remainingAfter: {
+      zero: "That was your free swap for today — the result stays downloadable.",
+      one: "1 free swap left today.",
+      many: "{n} free swaps left today.",
+    },
   },
   pricing: {
     pausedNote: "Buying is paused while payment setup finishes — the plans below show exactly what each tier includes, at the prices listed.",

@@ -22,6 +22,9 @@ type Phase = "empty" | "ready" | "working" | "done" | "error";
 const PRESETS = ["t-shirt", "hoodie", "dress", "jacket"] as const;
 /** The swap runs on the server; a stalled run stops instead of hanging (P49). */
 const RUN_CAP_MS = 240_000;
+/** Fill {key} placeholders in a serializable string template. */
+const fill = (template: string, values: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_match, key: string) => values[key] ?? "");
 
 export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
@@ -253,7 +256,13 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
         setProgress(100);
         setStage(3);
         setResultUrl(data.result_url);
-        setCaption(garFile ? s.tool.resultGarmentCaption : prompt.trim() ? s.tool.resultPromptCaption(prompt.trim()) : s.tool.resultPresetCaption(s.tool.presets[preset as keyof typeof s.tool.presets] ?? preset));
+        setCaption(
+          garFile
+            ? s.tool.resultGarmentCaption
+            : prompt.trim()
+              ? fill(s.tool.resultPromptCaption, { prompt: prompt.trim() })
+              : fill(s.tool.resultPresetCaption, { preset: s.tool.presets[preset as keyof typeof s.tool.presets] ?? preset }),
+        );
         setRemaining(typeof data.remaining === "number" ? data.remaining : null);
         const img = new Image();
         img.onload = () => setResultDims(`${img.naturalWidth}×${img.naturalHeight}`);
@@ -414,11 +423,15 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
           <label className="cs-compare-row">
             <span className="cs-field-label">{s.tool.compareLabel}</span>
             <input type="range" min={0} max={100} value={split} onChange={(event) => setSplit(Number(event.target.value))} aria-label={s.tool.compareLabel} />
-            <output className="cs-slider-out">{s.tool.compareReadout(split)}</output>
+            <output className="cs-slider-out">{fill(s.tool.compareReadout, { before: String(split), after: String(100 - split) })}</output>
           </label>
           <div className="cs-result-meta">
             {caption ? <p className="cs-caption">{caption}{resultDims ? <span className="cs-dims"> · {resultDims}</span> : null}</p> : null}
-            {remaining !== null ? <p className="cs-remaining">{s.tool.remainingAfter(remaining)}</p> : null}
+            {remaining !== null ? (
+              <p className="cs-remaining">
+                {remaining === 0 ? s.tool.remainingAfter.zero : remaining === 1 ? s.tool.remainingAfter.one : fill(s.tool.remainingAfter.many, { n: String(remaining) })}
+              </p>
+            ) : null}
             <div className="cs-result-actions">
               <a className="ss-secondary" href={resultUrl} download data-shipsite-export="png" onClick={() => reportJob("download", "success", { fmt: "png" })}>
                 {s.tool.download}
@@ -449,7 +462,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   );
 
   return (
-    <div data-capability="clothes-swap">
+    <div data-capability="clothes-swap" data-operation="swap" data-state={state}>
       <ToolFrame id="swap" label={s.tool.regionLabel} state={state} error={phase === "error" ? errorCode || "error" : undefined} input={input} result={mirror} options={sliders} optionsLabel={s.tool.moreOptions} />
     </div>
   );

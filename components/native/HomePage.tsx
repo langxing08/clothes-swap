@@ -19,9 +19,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
-          <div data-capability="clothes-swap">
-            <ClothesSwapTool strings={s} />
-          </div>
+          <ClothesSwapTool strings={s} />
         </HeroTool>
         {sections.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
