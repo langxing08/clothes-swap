@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Pick a plan below; secure checkout takes card, Apple Pay and Google Pay, and you can cancel anytime. The refund terms are in the questions below.",
+      "body": "Every plan downloads results in full resolution with no watermark, and all three outfit inputs — preset, garment photo, description — work on every tier. Buying is paused while payment setup finishes; the cards below show exactly what each tier includes, at the prices listed.",
       "items": [
         {
           "title": "Free – $0",
@@ -116,7 +116,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How billing, cancelling and refunds work – the answers are in the questions below the plans and the table."
+      "body": "Billing, cancelling and refunds, answered below."
     }
   ],
   "faq": [
@@ -138,7 +138,7 @@
     },
     {
       "question": "What happens when my swaps run out?",
-      "answer": "The tool tells you plainly and offers the next step: sign in for the free monthly allowance, subscribe, or buy the one-time pack. It never fails silently."
+      "answer": "The tool says so plainly and shows when the free allowance resets — no silent failure. Signing in raises the daily swap to 30 a month; the paid tiers add 80 or 200 swaps a month, and the one-time pack adds 40 that never expire."
     }
   ],
   "schema": {

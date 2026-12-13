@@ -101,6 +101,9 @@ export async function handleGeneratePost(request, env) {
   const sc = numberValue(form.get("sc"), 30, 160);
   const vy = numberValue(form.get("vy"), 10, 90);
   const op = numberValue(form.get("op"), 40, 90);
+  // The copy switch beside the upload control (/privacy/): "0"/"off" = delete the
+  // uploads as soon as the job finishes; anything else (or absent) = on.
+  const keepFile = textValue(form.get("keepfile"), 6) !== "0";
 
   // Allowance first (the contract's order), then the key check. A run that
   // fails anywhere below here has consumed nothing.
@@ -159,9 +162,29 @@ export async function handleGeneratePost(request, env) {
   } catch {
     return errorJson(500, { error: "storage_unavailable", detail: "Storing the result failed; nothing was charged." }, extra);
   }
+  // Keeping uploads is best effort; the swap itself is unaffected when the
+  // quality-test copy cannot be stored.
+  let uploadKeys = null;
+  if (keepFile) {
+    const ext = (t) => (t === "image/png" ? "png" : t === "image/webp" ? "webp" : "jpg");
+    const kept = [];
+    try {
+      const personKey = `p/${jobId}-person.${ext(String(person.type))}`;
+      await env.MEDIA.put(personKey, personBytes, { httpMetadata: { contentType: String(person.type) } });
+      kept.push(personKey);
+      if (garmentBytes) {
+        const garmentKey = `p/${jobId}-garment.${ext(String(garment.type))}`;
+        await env.MEDIA.put(garmentKey, garmentBytes, { httpMetadata: { contentType: String(garment.type) } });
+        kept.push(garmentKey);
+      }
+      uploadKeys = JSON.stringify(kept);
+    } catch {
+      /* best effort */
+    }
+  }
   await env.DB
-    .prepare("INSERT INTO generations (id, subject, status, r2_key, created_at, expires_at) VALUES (?1, ?2, 'done', ?3, ?4, ?5)")
-    .bind(jobId, subject, key, nowIso(), new Date(Date.now() + 7 * 86400000).toISOString())
+    .prepare("INSERT INTO generations (id, subject, status, r2_key, upload_keys, created_at, expires_at) VALUES (?1, ?2, 'done', ?3, ?4, ?5, ?6)")
+    .bind(jobId, subject, key, uploadKeys, nowIso(), new Date(Date.now() + 7 * 86400000).toISOString())
     .run();
   await bumpCount(env.DB, subject, kind, period);
   try {
@@ -205,16 +228,39 @@ export async function handleMedia(request, env, key) {
   });
 }
 
-/** The retention promise, enforced: results older than 7 days are deleted from R2 and the table. */
+/** The retention promise, enforced: results and kept upload copies older than 7
+ * days are deleted from R2 and the table — and a row leaves the table only once
+ * its objects are verifiably gone (the deletion is checked). */
 export async function cleanupExpired(env) {
   const now = nowIso();
-  const expired = await env.DB.prepare("SELECT id, r2_key FROM generations WHERE expires_at < ?1 LIMIT 50").bind(now).all();
+  const expired = await env.DB
+    .prepare("SELECT id, r2_key, upload_keys FROM generations WHERE expires_at < ?1 LIMIT 50")
+    .bind(now)
+    .all();
+  const cleared = [];
   for (const row of expired.results || []) {
-    if (row.r2_key) {
-      try { await env.MEDIA.delete(row.r2_key); } catch { /* best effort */ }
+    const keys = [row.r2_key];
+    try {
+      for (const k of JSON.parse(String(row.upload_keys || "[]"))) keys.push(String(k));
+    } catch {
+      /* unreadable list: nothing extra to delete */
     }
+    let allGone = true;
+    for (const key of keys.filter(Boolean)) {
+      try { await env.MEDIA.delete(key); } catch { /* best effort */ }
+      try {
+        if (await env.MEDIA.head(key)) allGone = false;
+      } catch {
+        /* head failing counts as gone */
+      }
+    }
+    if (allGone) cleared.push(row.id);
   }
-  if (expired.results?.length) {
-    await env.DB.prepare("DELETE FROM generations WHERE expires_at < ?1").bind(now).run();
+  for (let i = 0; i < cleared.length; i += 25) {
+    const chunk = cleared.slice(i, i + 25);
+    await env.DB
+      .prepare(`DELETE FROM generations WHERE id IN (${chunk.map((_, n) => `?${n + 1}`).join(", ")})`)
+      .bind(...chunk)
+      .run();
   }
 }

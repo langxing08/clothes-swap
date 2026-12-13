@@ -33,6 +33,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   const [garFile, setGarFile] = useState<File | null>(null);
   const [garUrl, setGarUrl] = useState("");
   const [prompt, setPrompt] = useState("");
+  const [keepFile, setKeepFile] = useState(true);
   const [sc, setSc] = useState(80);
   const [vy, setVy] = useState(50);
   const [op, setOp] = useState(90);
@@ -244,6 +245,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     if (garFile) form.append("garfile", garFile);
     if (prompt.trim()) form.append("prompt", prompt.trim());
     if (preset) form.append("outfitpreset", preset);
+    form.append("keepfile", keepFile ? "1" : "0");
     form.append("sc", String(sc));
     form.append("vy", String(vy));
     form.append("op", String(op));
@@ -290,7 +292,13 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   const input = (
     <div className="cs-inputs">
       <div className="cs-field">
-        <span className="cs-field-label" id="person-label">{s.tool.photoLabel}</span>
+        <div className="cs-field-head">
+          <span className="cs-field-label" id="person-label">{s.tool.photoLabel}</span>
+          <label className="cs-switch">
+            <input type="checkbox" name="keepfile" checked={keepFile} onChange={(event) => setKeepFile(event.target.checked)} />
+            <span className="cs-switch-text">{s.tool.keepFileLabel}</span>
+          </label>
+        </div>
         <div
           className="cs-drop-wrap"
           onDragOver={(event) => { event.preventDefault(); setDragOver(true); }}
