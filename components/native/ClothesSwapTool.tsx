@@ -322,6 +322,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
                 className="ss-file-input"
                 type="file"
                 name="personfile"
+                data-tool-input="personfile"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => onPersonPicked(event.target.files)}
               />
@@ -375,6 +376,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
               className="ss-file-input"
               type="file"
               name="garfile"
+              data-tool-input="garfile"
               accept="image/jpeg,image/png,image/webp"
               onChange={(event) => onGarmentPicked(event.target.files)}
             />
