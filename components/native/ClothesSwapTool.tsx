@@ -394,7 +394,10 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       </div>
       </div>
 
+      <div className="capability-actions">
       <PrimaryAction
+        className="primary"
+        data-jtbd-action="generate-swap"
         hint={ready || working ? undefined : s.tool.notReadyToast}
         aria-disabled={ready || working ? undefined : "true"}
         aria-busy={working || undefined}
@@ -402,6 +405,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       >
         {working ? s.tool.primaryWorking : phase === "done" ? s.tool.primaryAgain : ready ? s.tool.primaryReady : s.tool.primaryNotReady}
       </PrimaryAction>
+      </div>
 
       {working ? (
         <div className="cs-progress">
