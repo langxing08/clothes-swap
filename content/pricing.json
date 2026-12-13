@@ -8,14 +8,6 @@
       "label": "Start free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Pro – $4 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
     }
   ],
   "sections": [

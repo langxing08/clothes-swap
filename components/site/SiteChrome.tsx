@@ -1,16 +1,31 @@
-// The site's shared chrome: the skip link, the header row (the brand, the
-// config's nav, Contact at the right end where the approved drawing put it)
-// and the footer (the config's link groups and its smallprint). The kit's
-// Header and Footer (components/Layout.tsx) draw the structure and mount
-// SiteEvents; this file only chooses what goes into them. Free-first launch
-// (owner-accounts.md): no sign-in control anywhere, not even a disabled one,
-// so the header's right end carries the Contact link.
+"use client";
+// The site's shared chrome: the skip link, the header row (the brand from the
+// config, painted as its logo image when the config sets one, the config's nav
+// with aria-current from the real pathname) and the footer (the config's link
+// groups and its smallprint). The kit's Header and Footer (components/Layout.tsx)
+// draw the structure and mount SiteEvents; this file only chooses what goes into
+// them. Free-first launch (owner-accounts.md): no sign-in control anywhere, not
+// even a disabled one, so the header's right end carries the Contact link.
+import { usePathname } from "next/navigation";
+
 import { Header, Footer, Brand } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
-export function SiteHeader({ config, path }: { config: SiteConfig; path: string }) {
+export type SiteHeaderProps = {
+  config: SiteConfig;
+  /** The page's route, when the page knows it; the real pathname answers otherwise. */
+  path?: string;
+  currentPath?: string;
+};
+
+const withoutTrailingSlash = (value: string): string =>
+  value === "/" ? "/" : value.replace(/\/+$/, "") || "/";
+
+export function SiteHeader({ config, path, currentPath }: SiteHeaderProps) {
   const s = uiStringsFor();
+  const pathname = usePathname() ?? "";
+  const active = withoutTrailingSlash(currentPath || path || pathname || "");
   return (
     <>
       <a className="ss-skip" href="#main">{s.chrome.skipToContent}</a>
@@ -20,15 +35,23 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
             name={config.brandName}
             href="/"
             logo={
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3.2a2.1 2.1 0 1 1 2.1 2.1c-.8.3-2.1 1-2.1 2.6v.9" />
-                <path d="M12 8.8 3.1 14.9c-1 .7-.5 2.3.7 2.3h16.4c1.2 0 1.7-1.6.7-2.3L12 8.8Z" />
-              </svg>
+              config.brandLogo ? (
+                <img className="brand-logo" src={config.brandLogo} alt="" width={22} height={22} />
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3.2a2.1 2.1 0 1 1 2.1 2.1c-.8.3-2.1 1-2.1 2.6v.9" />
+                  <path d="M12 8.8 3.1 14.9c-1 .7-.5 2.3.7 2.3L12 8.8Z" />
+                </svg>
+              )
             }
           />
         }
         links={config.nav.map((item) => (
-          <a key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}>
+          <a
+            key={item.href}
+            href={item.href}
+            aria-current={active === withoutTrailingSlash(item.href) ? "page" : undefined}
+          >
             {item.label}
           </a>
         ))}
