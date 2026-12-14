@@ -959,6 +959,7 @@
     }
   ],
   "footerNote": "Clothes Swap is an independent tool run by its owner. It is not affiliated with Fotor, iFoto, WeShop or any other service named on this site. Your uploads are sent to our server to generate the swap and are kept for 7 days.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -966,7 +967,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-YL9N2FLT8R"
   },

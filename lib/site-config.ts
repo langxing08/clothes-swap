@@ -201,6 +201,22 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics tags (Shipsite keeps this current). The production
+   *  build loads them via components/SiteAnalytics.tsx; a preview build never
+   *  does. Each entry is optional: only what is configured loads. */
+  analyticsTags?: {
+    /** GA4 measurement id, e.g. "G-XXXXXXX". */
+    ga4?: string | null;
+    /** Google Tag Manager container id, e.g. "GTM-XXXXXXX". */
+    gtm?: string | null;
+    /** Microsoft Clarity project id. */
+    clarity?: string | null;
+    /** Cloudflare Web Analytics beacon token. */
+    cloudflare?: string | null;
+    /** Plausible: the script src comes from the config (never written here),
+     *  data-domain is the site to attribute hits to. */
+    plausible?: { src?: string | null; domain?: string | null } | null;
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
