@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-14 · Clothes Swap 设计阶段 render_draft 无法出图：owner_browser_unavailable（站长云浏览器额度用尽），首屏完整 HTML 已随 check_design 存档交付，待浏览器恢复后由构建/QA 出图核对首屏（工具一屏主路、软尺接缝、未就绪主按钮「Add your photo to start」）。 — why: run 设计回合 render_draft 两次被 owner_browser_unavailable 拒绝；首屏从未被渲染验证过，构建阶段出图时应对照存档草稿核对。 (from run_9a32c12c-8e4-design)
 
 ## Lessons
 - 2026-12-13 · finish 会拒绝仅因 todo 未清空的收尾；设计回合结束时把 todo 全部标 done/deferred 再调 finish，并先调 self_review（这次还要求了 remember）。 — why: 上一回合工作全部完成，仅因 6 条 todo 处于 open 状态被 finish 拒绝一次。 (from run_b927773b-860-design)

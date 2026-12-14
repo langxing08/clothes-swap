@@ -1,11 +1,11 @@
 {
   "name": "Clothes Swap",
   "short_name": "Clothes Swap",
-  "description": "Swap clothes on any photo with AI — free, no sign-up for your first swap. Upload a photo, choose or describe an outfit, download the result in seconds.",
+  "description": "Swap clothes in a photo online. Upload your picture, choose a preset, a reference garment or a prompt, and download a realistic result. Free daily swaps, no sign-up.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#241a12",
-  "theme_color": "#241a12",
+  "background_color": "#f4efe7",
+  "theme_color": "#f4efe7",
   "icons": [
     {
       "src": "/favicon.svg",

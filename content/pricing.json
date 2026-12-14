@@ -1,183 +1,175 @@
 {
-  "title": "Clothes Swap Pricing – Free Credits & Paid Plans",
-  "description": "One free swap a day without an account, 30 a month signed in, and paid plans from $10 a month. See exactly what each Clothes Swap plan includes.",
+  "title": "Clothes Swap Pricing – Free Daily Swaps & Paid Plans",
+  "description": "Start free: one swap a day with no account, 30 a month signed in. Starter and Pro add monthly swaps, reference garments and a commercial licence.",
   "h1": "Clothes Swap pricing",
-  "heroText": "Plans for everyone from a curious first swap to a daily habit. Every plan downloads results in full resolution with no watermark.",
+  "heroText": "Plans for people who try on clothes once, and for people who produce outfit photos every week.",
   "ctas": [
     {
       "label": "Start free",
       "href": "/",
       "primary": false
+    },
+    {
+      "label": "Get Starter",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "starter",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Every plan downloads results in full resolution with no watermark, and all three outfit inputs — preset, garment photo, description — work on every tier. Buying is paused while payment setup finishes; the cards below show exactly what each tier includes, at the prices listed.",
+      "body": "Every swap on every plan downloads at 1024×1024 with no watermark.",
       "items": [
         {
-          "title": "Free – $0",
-          "body": "One swap a day without an account, 30 a month once you sign in. All three outfit inputs work: a preset, your own garment photo, or a description."
+          "title": "Free",
+          "body": "Try it without an account: 1 swap a day, or 30 a month with a free Google sign-in. Watermark-free downloads, personal use."
         },
         {
-          "title": "Pro – $4 for your first month, then $10/mo",
-          "body": "80 swaps every month and priority on busy days. New customers pay $4 for the first month (regular price $10), then $10/mo. Cancel anytime."
+          "title": "Starter",
+          "body": "Swap all month without watching a counter and reference several garments at once. $4.99 for your first month — new customers only, then $9.99/mo, cancel anytime. 100 swaps a month, up to 3 reference garments per swap, commercial licence, priority in the queue."
         },
         {
-          "title": "Pro yearly – $8.33/mo",
-          "body": "The same 80 swaps a month, save 17% against paying monthly. Billed $100 yearly."
+          "title": "Starter, billed yearly",
+          "body": "Same Starter entitlements, one payment a year: $9.08/mo equivalent — save 9% against monthly, billed $109 yearly."
         },
         {
-          "title": "Studio – $22/mo",
-          "body": "200 swaps every month, and your swap starts first in the queue before everyone else's."
+          "title": "Pro",
+          "body": "For heavy swappers and small sellers: jump the line. $25.99/mo, cancel anytime. 250 swaps a month, up to 6 reference garments per swap, commercial licence, first in the queue."
         },
         {
-          "title": "Studio yearly – $18.33/mo",
-          "body": "The same 200 swaps and first place in the queue, save 17% against paying monthly. Billed $220 yearly."
+          "title": "Pro, billed yearly",
+          "body": "Same Pro entitlements, one payment a year: $22.42/mo equivalent — save 14% against monthly, billed $269 yearly."
         },
         {
-          "title": "40 Swap Pack – $10 once",
-          "body": "40 swaps in one purchase, and they never expire. No subscription, no recurring charge – made for one outfit on one occasion."
+          "title": "60 Swap Pack",
+          "body": "No subscription to remember: $12.99 once buys 60 swaps ($0.22 per swap) that never expire. Up to 3 reference garments per swap, commercial licence."
         }
       ],
-      "steps": []
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "The differences, row by row.",
       "table": {
-        "caption": "Clothes Swap plans compared",
+        "caption": "What separates the plans",
         "columns": [
-          "Free",
-          "Pro",
-          "Studio",
-          "40 Swap Pack"
+          "Plan",
+          "Swaps",
+          "Reference garments",
+          "Licence",
+          "Queue"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$10/mo ($4 first month)",
-              "$22/mo"
+              "Free",
+              "30/mo signed in (1/day anonymous)",
+              "1",
+              "Personal",
+              "Standard"
             ],
             "status": "working",
-            "recordKey": "row-price",
-            "observedAt": "2026-12-13"
+            "recordKey": "free",
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "Yearly option",
-              "–",
-              "$100/yr ($8.33/mo)",
-              "$220/yr ($18.33/mo)"
+              "Starter",
+              "100/mo",
+              "3",
+              "Commercial",
+              "Priority"
             ],
             "status": "working",
-            "recordKey": "row-annual",
-            "observedAt": "2026-12-13"
+            "recordKey": "starter",
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "Swaps",
-              "1/day, 30/mo signed in",
-              "80/mo",
-              "200/mo"
+              "Starter yearly",
+              "100/mo",
+              "3",
+              "Commercial",
+              "Priority"
             ],
             "status": "working",
-            "recordKey": "row-swaps",
-            "observedAt": "2026-12-13"
+            "recordKey": "starter-annual",
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "Queue",
-              "Standard",
-              "Priority on busy days",
-              "First place"
+              "Pro",
+              "250/mo",
+              "6",
+              "Commercial",
+              "First"
             ],
             "status": "working",
-            "recordKey": "row-queue",
-            "observedAt": "2026-12-13"
+            "recordKey": "pro",
+            "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "When swaps run out",
-              "Allowance resets",
-              "Allowance resets",
-              "Allowance resets"
+              "Pro yearly",
+              "250/mo",
+              "6",
+              "Commercial",
+              "First"
             ],
             "status": "working",
-            "recordKey": "row-expiry",
-            "observedAt": "2026-12-13"
+            "recordKey": "pro-annual",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "60 Swap Pack",
+              "60 once, never expire",
+              "3",
+              "Commercial",
+              "Standard"
+            ],
+            "status": "working",
+            "recordKey": "pack-60",
+            "observedAt": "2026-12-14"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-14"
       }
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, answered below.",
-      "steps": []
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Secure checkout by card, Apple Pay or Google Pay. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "What does the $4 first month mean?",
-      "answer": "A first-time customer pays $4 for the first month of Pro, then $10 a month from the second month on. The intro price never re-applies: if you cancel and come back, the regular price applies."
-    },
-    {
-      "question": "How do I cancel a subscription?",
-      "answer": "Cancel from your account, any time, with no reason required. The plan stays active until the end of the period you paid for and does not renew after that."
+      "question": "When does my subscription renew and how do I cancel?",
+      "answer": "Paid plans renew on the same day of the month you first paid. You can cancel anytime; your allowance stays available until the end of the period you have already paid for."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the [refund policy](/refund/). If a purchase went wrong, write through the [contact page](/contact/) with your receipt and what happened."
+      "answer": "Refund eligibility, the process and the timing are set out on the [refund policy page](/refund/). If a charge looks wrong, write to us with the email on your account and we will check it."
     },
     {
-      "question": "Do the pack's swaps expire?",
-      "answer": "No. The 40 Swap Pack is a one-time purchase: its 40 swaps never expire, and no recurring charge follows it."
+      "question": "Does any tax get added to the price?",
+      "answer": "The plan prices are before tax. The hosted checkout shows any tax that applies to your payment before you confirm it, so the amount you see is the amount you pay."
     },
     {
-      "question": "What happens when my swaps run out?",
-      "answer": "The tool says so plainly and shows when the free allowance resets — no silent failure. Signing in raises the daily swap to 30 a month; the paid tiers add 80 or 200 swaps a month, and the one-time pack adds 40 that never expire."
+      "question": "What happens if I run out of swaps mid-month?",
+      "answer": "The meter beside the Generate button always shows what you have left. When it reaches zero you can wait for the reset, or move up a plan — the new allowance is available as soon as checkout completes."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Product",
-        "name": "Clothes Swap Pro",
-        "description": "AI clothes swap plan: 80 outfit swaps a month on your own photos, full-resolution downloads with no watermark.",
-        "offers": {
-          "@type": "Offer",
-          "price": "10.00",
-          "priceCurrency": "USD",
-          "category": "subscription"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I cancel a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel from your account, any time. The plan stays active until the end of the period you paid for and does not renew after that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do the pack's swaps expire?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The 40 Swap Pack is a one-time purchase: its 40 swaps never expire, and no recurring charge follows it."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "Article",
+    "headline": "Clothes Swap pricing",
+    "author": {
+      "@type": "Organization",
+      "name": "Clothes Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap"
+    }
   }
 }

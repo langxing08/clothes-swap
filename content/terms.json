@@ -1,40 +1,40 @@
 {
-  "title": "Terms of Use – Clothes Swap",
-  "description": "The rules for using Clothes Swap: use your own photos or ones you have permission for, no guarantees on results, and how the service can be ended.",
-  "h1": "Terms of use",
-  "heroText": "These terms cover what you may do with Clothes Swap and what the service promises.",
+  "title": "Terms of Service – Clothes Swap",
+  "description": "The rules for using Clothes Swap: your own photos only, results without guarantee, and no affiliation with the garment brands shown.",
+  "h1": "Terms of Service",
+  "heroText": "The rules for using Clothes Swap, in plain words.",
   "ctas": [],
   "sections": [
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Swap clothes only on your own photos, or on photos you have permission to use. Do not upload photos of other people without their consent, and do not use the tool to mislead anyone about who a photo shows."
+      "body": "Swap outfits only on your own photos or photos of people who asked you to.",
+      "items": [
+        {
+          "title": "Refused uses",
+          "body": "Non-consensual swaps, sexualized swaps, and photos of people who have not agreed are refused and can end your access."
+        },
+        {
+          "title": "Respect the garments",
+          "body": "Garment designs and brand names stay the property of their owners; this site is independent and not affiliated with any brand it shows."
+        }
+      ]
     },
     {
-      "id": "no-guarantee",
-      "title": "No guarantee of results",
-      "body": "Clothes Swap works to produce a realistic result, but no swap is guaranteed: lighting, pose and clothing affect the outcome. The service is provided as it is, without warranties."
+      "id": "results-and-liability",
+      "title": "Results and liability",
+      "body": "The tool does not guarantee that any particular swap looks right: results vary by photo and outfit, and every attempt uses your allowance. The service is provided as is, and Clothes Swap is not liable for losses arising from how you use a result."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the extent the law allows, Clothes Swap is not liable for indirect losses arising from your use of the tool or from the photos you make with it."
-    },
-    {
-      "id": "termination",
-      "title": "Ending the service",
-      "body": "You can stop using Clothes Swap at any time and cancel a paid plan whenever you like. The owner can suspend accounts that break these terms."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Clothes Swap is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any brand or product named anywhere on the site."
+      "id": "accounts-and-termination",
+      "title": "Accounts and termination",
+      "body": "Accounts that break these rules can be suspended. You can stop using the service at any time; cancellations and refunds follow the [refund policy](/refund/), and your data is handled under the [privacy policy](/privacy/). Questions go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Use – Clothes Swap",
+    "headline": "Terms of Service",
     "author": {
       "@type": "Organization",
       "name": "Clothes Swap"

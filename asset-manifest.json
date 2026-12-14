@@ -1,10 +1,13 @@
 {
   "available": [
-    "/images/entities/row-price.svg",
-    "/images/entities/row-annual.svg",
-    "/images/entities/row-swaps.svg",
-    "/images/entities/row-queue.svg",
-    "/images/entities/row-expiry.svg"
+    "/images/outfit-rack.png",
+    "/images/vision-manifest.json",
+    "/images/entities/free.svg",
+    "/images/entities/starter.svg",
+    "/images/entities/starter-annual.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/pro-annual.svg",
+    "/images/entities/pack-60.svg"
   ],
   "missing": []
 }

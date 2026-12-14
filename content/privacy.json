@@ -1,38 +1,38 @@
 {
   "title": "Privacy Policy – Clothes Swap",
-  "description": "What Clothes Swap collects: the photo you upload, your sign-in email, and payment records held by the checkout provider. What is kept, and for how long.",
-  "h1": "Privacy policy",
-  "heroText": "This page says what Clothes Swap collects, where it goes, and how long it is kept.",
+  "description": "What Clothes Swap collects: your photos for the swap only, your account email, and payment details held by the payment provider.",
+  "h1": "Privacy Policy",
+  "heroText": "This page says what Clothes Swap collects, who processes it, and how to have it removed.",
   "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What is collected",
-      "body": "Three categories, nothing else.",
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Three kinds of data, nothing else.",
       "items": [
         {
           "title": "What you give the tool",
-          "body": "The photo you upload, the outfit you chose, and any description you typed. These are used only to make your result and are not kept after the request finishes."
+          "body": "Your photo, reference garments and any text you type. They are used only for the request you made and are not kept after it, unless you save the result yourself."
         },
         {
           "title": "Your account email",
-          "body": "If you sign in, your email is used for the account, purchases, receipts and notices. It is kept while the account is open and deleted on request."
+          "body": "Taken at Google sign-in, used for sign-in, purchases, receipts and notices. Kept while your account is open, then deleted on request."
         },
         {
           "title": "Payment details",
-          "body": "Card details are held by the hosted payment provider, never by this site. The site sees only the record that a payment happened."
+          "body": "Held by the payment provider at checkout, never by this site."
         }
       ]
     },
     {
-      "id": "processors",
-      "title": "Where your photo goes",
-      "body": "Every swap is processed on this site's server by an AI image model, so your photo travels to the server for the request. Sign-in runs through Google's sign-in service, and checkout runs through the hosted payment provider."
+      "id": "who-processes-it",
+      "title": "Who processes it",
+      "body": "The image generation runs on a server-side model provider; sign-in runs on Google; payments run on the hosted payment provider. None of them use your data for advertising."
     },
     {
-      "id": "choices",
-      "title": "Your choices and rights",
-      "body": "You can ask for your account email to be deleted at any time, and cookies can be cleared in your browser (see the cookie notice). For any request, write through the [contact page](/contact/) and say what you want done."
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask for access to or deletion of your data at any time through the [contact page](/contact/). How cookies are used is on the [cookie policy](/cookies/), and the rules for using the tool are in the [terms](/terms/)."
     },
     {
       "id": "your-files",
@@ -43,7 +43,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Privacy Policy – Clothes Swap",
+    "headline": "Privacy Policy",
     "author": {
       "@type": "Organization",
       "name": "Clothes Swap"

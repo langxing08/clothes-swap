@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-14T05:12:27.326Z",
+  "assets": {
+    "/images/outfit-rack.png": {
+      "path": "/images/outfit-rack.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Shirts, jackets, and a gray hoodie hanging on wooden and metal hangers along a white clothing rail against a plain light wall.",
+      "subjectTags": [
+        "clothing",
+        "hangers",
+        "wardrobe",
+        "jackets",
+        "minimal",
+        "indoor"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-14T05:12:27.326Z",
+      "sourceEtag": "d1aa728022ad82bb05ff9e0f2c9db362"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-14T05:12:27.326Z"
+  }
+}
