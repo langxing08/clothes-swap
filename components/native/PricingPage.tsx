@@ -3,8 +3,9 @@
 // and Pro's figures in place), then the comparison table with the recommended
 // rows tinted, the checkout trust strip and the FAQ. The card builder below
 // splits each plan's approved copy across name, price, terms and features
-// without changing a word; the tier ids in the checkout branch are the
-// contract's, and while public sales are paused no checkout control renders.
+// without changing a word. Free-first launch (done-criteria): no checkout
+// control renders anywhere — the paid plans stay on the board with nothing to
+// buy today; a later change adds the checkout links when sales open.
 import { Fragment, type ReactNode } from "react";
 
 import { Faq, PlanCard, Plans, Section } from "../Layout";
@@ -58,7 +59,7 @@ type CardSpec = {
 };
 
 /** One plan card's figure and bullets, split out of that plan's own approved words. */
-function cardFor(item: PlanItem, s: UiStrings, selling: boolean): CardSpec {
+function cardFor(item: PlanItem, s: UiStrings): CardSpec {
   const lines = sentences(item.body);
   switch (item.title) {
     case "Free":
@@ -73,11 +74,10 @@ function cardFor(item: PlanItem, s: UiStrings, selling: boolean): CardSpec {
         features: asFeatures(lines[0] ?? "", lines[2] ?? ""),
         billing: "month",
         featured: true,
-        action: selling ? checkoutAction("starter", "starter-intro", true, s) : undefined,
       };
     }
     case "Starter, billed yearly":
-      return { ...yearlyCard(item, true), action: selling ? checkoutAction("starter-annual", undefined, true, s) : undefined };
+      return yearlyCard(item, true);
     case "Pro": {
       const parts = (lines[1] ?? "").split(", ");
       return {
@@ -86,18 +86,16 @@ function cardFor(item: PlanItem, s: UiStrings, selling: boolean): CardSpec {
         terms: parts.slice(1).join(", "),
         features: asFeatures(lines[0] ?? "", lines[2] ?? ""),
         billing: "month",
-        action: selling ? checkoutAction("pro", undefined, false, s) : undefined,
       };
     }
     case "Pro, billed yearly":
-      return { ...yearlyCard(item, false), action: selling ? checkoutAction("pro-annual", undefined, false, s) : undefined };
+      return yearlyCard(item, false);
     case "60 Swap Pack": {
       const pack = asFeatures(lines[0] ?? "", lines[1] ?? "");
       return {
         price: (lines[0] ?? "").match(/\$\d[\d.]*/)?.[0] ?? "",
         period: "once",
         features: pack,
-        action: selling ? checkoutAction("pack-60", undefined, false, s) : undefined,
       };
     }
     default: {
@@ -110,23 +108,6 @@ function cardFor(item: PlanItem, s: UiStrings, selling: boolean): CardSpec {
 
 function ctaLabel(fallback: string, _item: PlanItem, _s: UiStrings): string {
   return fallback;
-}
-
-/** The checkout link for one tier — rendered only while public sales are allowed. */
-function checkoutAction(tierId: string, offerId: string | undefined, filled: boolean, s: UiStrings): ReactNode {
-  return (
-    <a
-      className={filled ? "ss-primary" : "ss-secondary"}
-      href={`/api/pay/checkout?plan=${tierId}`}
-      data-shipsite-checkout=""
-      data-product={tierId}
-      data-shipsite-cta=""
-      data-shipsite-moment="page"
-      data-shipsite-offer={offerId ?? ""}
-    >
-      {tierId === "starter" ? s.pricing.getStarter : s.pricing.choosePlan}
-    </a>
-  );
 }
 
 /** The comparison table, its rows grouped Monthly / Yearly / One-time, the recommended rows tinted. */
@@ -200,7 +181,6 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
   const planItems = (plansSection?.items ?? []) as PlanItem[];
   const planTable = (plansSection as unknown as { table?: PlanTableData } | undefined)?.table;
   const trust = sections.find((section) => section.id === "trust");
-  const selling = config.publicSalesAllowed === true;
   const getStarter = content.ctas?.find((cta) => cta.label === "Get Starter") ?? content.ctas?.[1];
   const startFree = content.ctas?.find((cta) => cta.label === "Start free") ?? content.ctas?.[0];
 
@@ -216,30 +196,16 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               </a>
             ) : null}
             {getStarter ? (
-              selling ? (
-                <a
-                  className="ss-secondary"
-                  href="/api/pay/checkout?plan=starter"
-                  data-shipsite-checkout=""
-                  data-product="starter"
-                  data-shipsite-cta=""
-                  data-shipsite-moment="page"
-                  data-shipsite-offer="starter-intro"
-                >
-                  {getStarter.label}
-                </a>
-              ) : (
-                <a className="ss-secondary" href="#plans">
-                  {getStarter.label}
-                </a>
-              )
+              <a className="ss-secondary" href="#plans">
+                {getStarter.label}
+              </a>
             ) : null}
           </p>
         </Section>
         <Section id="plans" title={plansSection?.title} lead={plansSection?.body}>
           <Plans periods={{ month: s.pricing.billingMonthly, year: s.pricing.billingYearly }}>
             {planItems.map((item) => {
-              const spec = cardFor(item, s, selling);
+              const spec = cardFor(item, s);
               return (
                 <PlanCard
                   key={item.title}

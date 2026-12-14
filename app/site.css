@@ -875,6 +875,7 @@
 /* The contact form's honeypot: in the form for bots, out of sight for
    people — an empty field with no label reads as an unfinished form. */
 .cs-hp {
+  display: none;
   position: absolute;
   width: 1px;
   height: 1px;
