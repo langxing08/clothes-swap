@@ -319,7 +319,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
                 className="ss-file-input"
                 type="file"
                 name="personfile"
-                data-tool-input="cs-person"
+                data-tool-input="person"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => onPersonPicked(event.target.files)}
               />
@@ -341,40 +341,13 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       <div className="cs-field">
         <label className="cs-field-label" htmlFor="cs-preset">{s.tool.presetsLabel}</label>
         <span className="cs-select-wrap">
-          <select id="cs-preset" name="outfitpreset" data-tool-input="cs-preset" value={preset} onChange={(event) => setPreset(event.target.value)}>
+          <select id="cs-preset" name="outfitpreset" data-tool-input="preset" value={preset} onChange={(event) => setPreset(event.target.value)}>
             {PRESET_KEYS.map((key) => (
               <option key={key} value={key}>{s.tool.presets[key]}</option>
             ))}
           </select>
         </span>
         <span className="cs-hint">{s.tool.presetHint}</span>
-      </div>
-
-      <div className="cs-custom">
-      <div className="cs-field">
-        <div className="cs-garment-row">
-          <label className="ss-file cs-preset cs-preset-garment">
-            <input
-              id="cs-garment"
-              className="ss-file-input"
-              type="file"
-              name="garfile"
-              data-tool-input="cs-garment"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(event) => onGarmentPicked(event.target.files)}
-            />
-            {garFile ? s.tool.changeGarment : s.tool.garmentLabel}
-          </label>
-          {garUrl ? <img className="cs-drop-thumb" src={garUrl} alt="The garment image you chose" /> : null}
-          {garFile ? <span className="cs-hint">{garFile.name}</span> : <span className="cs-hint">{s.tool.garmentHint}</span>}
-        </div>
-      </div>
-
-      <div className="cs-field">
-        <label className="cs-field-label" htmlFor="cs-description">{s.tool.promptLabel}</label>
-        <textarea id="cs-description" name="prompt" data-tool-input="cs-description" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
-        <span className="cs-hint">{s.tool.promptHint}</span>
-      </div>
       </div>
 
       <div className="capability-actions">
@@ -473,6 +446,35 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     </div>
   );
 
+  const custom = (
+    <div className="cs-custom">
+      <div className="cs-field">
+        <div className="cs-garment-row">
+          <label className="ss-file cs-preset cs-preset-garment">
+            <input
+              id="cs-garment"
+              className="ss-file-input"
+              type="file"
+              name="garfile"
+              data-tool-input="reference"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(event) => onGarmentPicked(event.target.files)}
+            />
+            {garFile ? s.tool.changeGarment : s.tool.garmentLabel}
+          </label>
+          {garUrl ? <img className="cs-drop-thumb" src={garUrl} alt="The garment image you chose" /> : null}
+          {garFile ? <span className="cs-hint">{garFile.name}</span> : <span className="cs-hint">{s.tool.garmentHint}</span>}
+        </div>
+      </div>
+
+      <div className="cs-field">
+        <label className="cs-field-label" htmlFor="cs-description">{s.tool.promptLabel}</label>
+        <textarea id="cs-description" name="prompt" data-tool-input="description" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
+        <span className="cs-hint">{s.tool.promptHint}</span>
+      </div>
+    </div>
+  );
+
   const sliders = (
     <div className="cs-sliders">
       {sliderRow("size", s.tool.sliders.size.label, s.tool.sliders.size.hint, 30, 160, size, setSize)}
@@ -483,7 +485,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
 
   return (
     <div data-capability="clothes-swap" data-operation="swap" data-state={state}>
-      <ToolFrame id="swap" label={s.tool.regionLabel} state={state} error={phase === "error" ? errorCode || "error" : undefined} input={input} result={mirror} options={sliders} optionsLabel={s.tool.moreOptions} />
+      <ToolFrame id="swap" label={s.tool.regionLabel} state={state} error={phase === "error" ? errorCode || "error" : undefined} input={input} result={mirror} options={<>{custom}{sliders}</>} optionsLabel={s.tool.moreOptions} />
       <p className="cs-smallprint">{s.tool.privacyLine} {s.tool.allowanceLine}</p>
     </div>
   );
