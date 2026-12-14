@@ -61,6 +61,28 @@ export async function hmacHex(key, message) {
   return Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** HMAC-SHA256 over mixed parts (Uint8Array buffers or strings), hex — the image fingerprint's helper. */
+export async function hmacBytesHex(key, parts) {
+  if (!key) return "";
+  const enc = new TextEncoder();
+  const material = await crypto.subtle.importKey("raw", enc.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const chunks = [];
+  let total = 0;
+  for (const part of parts) {
+    const bytes = part instanceof Uint8Array ? part : enc.encode(String(part));
+    chunks.push(bytes);
+    total += bytes.length;
+  }
+  const joined = new Uint8Array(total);
+  let offset = 0;
+  for (const bytes of chunks) {
+    joined.set(bytes, offset);
+    offset += bytes.length;
+  }
+  const mac = await crypto.subtle.sign("HMAC", material, joined);
+  return Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export function timingSafeEq(a, b) {
   const left = String(a);
   const right = String(b);

@@ -23,6 +23,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.d
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "false"
+# Generation provider: "openai" (default) or "fal". One env var switches provider.
+GENERATE_PROVIDER = "openai"
+# Global hard cap on free generations per day (cost ceiling, owner-requested).
+FREE_DAILY_GENERATION_CAP = "50"
 
 [env.preview]
 name = "ai-clothes-swap-cloth-swap-ai-what-to-wea-preview"
@@ -45,6 +49,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.d
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "false"
+GENERATE_PROVIDER = "openai"
+FREE_DAILY_GENERATION_CAP = "50"
 
 # QA data stays separate from production's: preview has its own database and bucket.
 [[env.preview.d1_databases]]
@@ -77,6 +83,8 @@ NEXT_PUBLIC_SITE_URL = "https://ai-clothes-swap-cloth-swap-ai-what-to-wea.dennis
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "false"
+GENERATE_PROVIDER = "openai"
+FREE_DAILY_GENERATION_CAP = "50"
 
 [[env.production.d1_databases]]
 binding = "DB"

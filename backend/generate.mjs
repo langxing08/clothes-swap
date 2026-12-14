@@ -7,11 +7,11 @@
 // ever returned to the visitor who submitted the job.
 
 import {
-  json, errorJson, randomId, hmacHex, timingSafeEq, textValue, numberValue, imageDims,
+  json, errorJson, randomId, hmacHex, hmacBytesHex, timingSafeEq, textValue, numberValue, imageDims,
   nowIso, dayKey, monthKey, nextDayKey, nextMonthKey, rateLimit, getCount, bumpCount,
 } from "./util.mjs";
 import { subjectInfo, newAnonId, anonSetCookie } from "./auth.mjs";
-import { generateSwap } from "./openai.mjs";
+import { generateSwap } from "./provider.mjs";
 
 const ALLOW_ANON_DAILY = 1;
 const ALLOW_FREE_MONTHLY = 30;
@@ -145,20 +145,74 @@ export async function handleGeneratePost(request, env) {
       extra
     );
   }
-  if (!env.OPENAI_API_KEY) {
-    return errorJson(503, { error: "openai_not_connected", detail: "The owner has not added OPENAI_API_KEY yet, so swaps are paused." }, extra);
+  // Provider connection: the engine is switchable (GENERATE_PROVIDER = openai | fal),
+  // and fal falls back to OpenAI when its key is not connected yet.
+  const paid = kind === "pack";
+  const quality = paid ? "medium" : "low"; // free tier always runs the lowest quality tier
+  const provider = env.GENERATE_PROVIDER === "fal" ? "fal" : "openai";
+  const connected = provider === "fal" ? Boolean((env.FAL_API_KEY && env.FAL_BASE_URL) || env.OPENAI_API_KEY) : Boolean(env.OPENAI_API_KEY);
+  if (!connected) {
+    return errorJson(
+      503,
+      provider === "fal"
+        ? { error: "provider_not_connected", detail: "The owner has not added FAL_API_KEY or OPENAI_API_KEY yet, so swaps are paused." }
+        : { error: "openai_not_connected", detail: "The owner has not added OPENAI_API_KEY yet, so swaps are paused." },
+      extra
+    );
+  }
+
+  // Owner's cost ceiling: a global hard cap on free generations per day,
+  // checked before any provider call is made. Paid packs do not consume it
+  // (a pack carries its own revenue, and a paid run must never 402).
+  if (!paid) {
+    const capRaw = Number(env.FREE_DAILY_GENERATION_CAP);
+    const cap = Number.isFinite(capRaw) && capRaw >= 0 ? Math.floor(capRaw) : 50;
+    const globalUsed = await getCount(env.DB, "all", "global", dayKey());
+    if (globalUsed >= cap) {
+      return errorJson(
+        402,
+        { error: "daily_cap_reached", detail: "Today's free generation quota is used up — please come back tomorrow.", resets: nextDayKey() },
+        extra
+      );
+    }
   }
 
   const personBytes = new Uint8Array(await person.arrayBuffer());
   const dims = imageDims(personBytes);
   const garmentBytes = hasGarment ? new Uint8Array(await garment.arrayBuffer()) : null;
+  const composedPrompt = composePrompt({ preset, prompt, hasGarment, sc, vy, op });
+
+  // Fingerprint dedupe (owner cost hardening): identical inputs — person +
+  // garment + prompt + quality — return the stored result with no second
+  // provider call and no allowance spent. Rows die with the 7-day R2 retention.
+  const fp = await hmacBytesHex(String(env.MEDIA_SIGNING_KEY || ""), [
+    personBytes, "\u0000", garmentBytes || new Uint8Array(0), "\u0000", composedPrompt, "\u0000", quality,
+  ]);
+  if (fp) {
+    const hit = await env.DB
+      .prepare("SELECT result_key, created_at FROM fingerprint_cache WHERE fp = ?1")
+      .bind(fp)
+      .first()
+      .catch(() => null);
+    if (hit && hit.result_key && /^r\//.test(String(hit.result_key)) && new Date(String(hit.created_at)).getTime() > Date.now() - 7 * 86400000) {
+      const sig = await hmacHex(String(env.MEDIA_SIGNING_KEY || ""), hit.result_key);
+      return json(
+        { job_id: null, status: "done", cached: true, result_url: `/api/media/${hit.result_key}?sig=${sig}`, remaining: Math.max(0, limit - used) },
+        200,
+        extra
+      );
+    }
+  }
+
   const result = await generateSwap(env, {
     personBytes,
     personType: person.type,
     garmentBytes,
     garmentType: hasGarment ? garment.type : null,
-    prompt: composePrompt({ preset, prompt, hasGarment, sc, vy, op }),
+    prompt: composedPrompt,
     size: sizeFor(dims),
+    quality,
+    paid,
   });
   if (result.error) {
     return errorJson(502, { error: "generation_failed", detail: String(result.detail || "The image service failed.").slice(0, 300) }, extra);
@@ -167,7 +221,7 @@ export async function handleGeneratePost(request, env) {
   const jobId = randomId("g");
   const key = `r/${jobId}.png`;
   try {
-    await env.MEDIA.put(key, result.bytes, { httpMetadata: { contentType: "image/png" } });
+    await env.MEDIA.put(key, result.bytes, { httpMetadata: { contentType: result.contentType || "image/png" } });
   } catch {
     return errorJson(500, { error: "storage_unavailable", detail: "Storing the result failed; nothing was charged." }, extra);
   }
@@ -196,13 +250,28 @@ export async function handleGeneratePost(request, env) {
     .bind(jobId, subject, key, uploadKeys, nowIso(), new Date(Date.now() + 7 * 86400000).toISOString())
     .run();
   await bumpCount(env.DB, subject, kind, period);
+  // The global free cap counts free runs only (paid packs carry their own
+  // revenue), and it is bumped only after the result is stored — a failed run
+  // consumes nothing.
+  if (!paid) await bumpCount(env.DB, "all", "global", dayKey());
+  // The fingerprint is cached only after success, so a failed run dedupes nothing.
+  if (fp) {
+    try {
+      await env.DB
+        .prepare("INSERT INTO fingerprint_cache (fp, result_key, created_at) VALUES (?1, ?2, ?3) ON CONFLICT (fp) DO UPDATE SET result_key = ?2, created_at = ?3")
+        .bind(fp, key, nowIso())
+        .run();
+    } catch {
+      /* dedupe cache is best effort */
+    }
+  }
   try {
     await cleanupExpired(env);
   } catch {
     /* cleanup is best effort */
   }
   const sig = await hmacHex(String(env.MEDIA_SIGNING_KEY || ""), key);
-  return json({ job_id: jobId, status: "done", result_url: `/api/media/${key}?sig=${sig}`, remaining: Math.max(0, limit - used - 1) }, 200, extra);
+  return json({ job_id: jobId, status: "done", result_url: `/api/media/${key}?sig=${sig}`, remaining: Math.max(0, limit - used - 1), ...(result.note ? { note: String(result.note).slice(0, 200) } : {}) }, 200, extra);
 }
 
 export async function handleGenerateGet(request, env, id) {
@@ -271,5 +340,14 @@ export async function cleanupExpired(env) {
       .prepare(`DELETE FROM generations WHERE id IN (${chunk.map((_, n) => `?${n + 1}`).join(", ")})`)
       .bind(...chunk)
       .run();
+  }
+  // The dedupe cache dies with the same 7-day retention as its results.
+  try {
+    await env.DB
+      .prepare("DELETE FROM fingerprint_cache WHERE created_at < ?1")
+      .bind(new Date(Date.now() - 7 * 86400000).toISOString())
+      .run();
+  } catch {
+    /* best effort */
   }
 }
