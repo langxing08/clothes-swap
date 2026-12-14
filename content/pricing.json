@@ -3,6 +3,11 @@
   "description": "One free swap a day without an account, 30 a month signed in, and paid plans from $10 a month. See exactly what each Clothes Swap plan includes.",
   "h1": "Clothes Swap pricing",
   "heroText": "Plans for everyone from a curious first swap to a daily habit. Every plan downloads results in full resolution with no watermark.",
+  "refundCancel": "Cancel any paid plan at any time — cancelling stops the next charge, and the plan runs to the end of the period you already paid for. What can and cannot be refunded is set out in the [refund policy](/refund/).",
+  "resultsCount": {
+    "one": "1 swap finished on this site in the last 7 days — a live count of real, finished results, read straight from the server.",
+    "other": "{n} swaps finished on this site in the last 7 days — a live count of real, finished results, read straight from the server."
+  },
   "ctas": [
     {
       "label": "Start free",

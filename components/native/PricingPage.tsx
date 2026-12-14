@@ -12,6 +12,7 @@ import { Faq, PlanCard, Plans, Section, inline } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
+import { ResultsCounter } from "./ResultsCounter";
 
 type PlanItem = { title: string; body: string };
 type ComparisonTable = {
@@ -108,6 +109,12 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               );
             })}
           </Plans>
+          {content.refundCancel ? (
+            <p className="cs-paused-note">{inline(content.refundCancel)}</p>
+          ) : null}
+          {content.resultsCount ? (
+            <ResultsCounter one={content.resultsCount.one} other={content.resultsCount.other} />
+          ) : null}
         </Section>
         {comparison ? (
           <Section id="comparison" title={comparison.title} lead={comparison.body}>

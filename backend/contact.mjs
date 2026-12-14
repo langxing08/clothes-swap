@@ -104,3 +104,23 @@ export async function handleEvents(request, env) {
 export function contactOrEventsGet(request) {
   return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
 }
+
+// GET /api/_site/stats — the trust numbers the pricing page shows beside the
+// offer: how many swaps really finished here in the last 7 days. A
+// generations row is written only after a swap succeeded, so the count is
+// real results only; rows expire with the 7-day retention, so the window
+// stays honest even between cleanups. One aggregate number, no PII.
+export async function handleStats(env) {
+  let results7d = 0;
+  try {
+    const row = await env.DB
+      .prepare("SELECT COUNT(*) AS c FROM generations WHERE created_at >= ?1")
+      .bind(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+      .first();
+    if (row && typeof row.c === "number") results7d = row.c;
+  } catch {
+    // The counter is honest by omission: with storage down it reports 0 and
+    // the page simply hides it rather than showing a made-up number.
+  }
+  return json({ results7d }, 200, { "cache-control": "public, max-age=300" });
+}

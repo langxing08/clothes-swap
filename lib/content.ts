@@ -78,6 +78,12 @@ export type PageContent = {
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  // Trust copy pages render beside the offer: the honest refund/cancel line,
+  // the real last-7-days results count, and the page's checked date.
+  refundCancel?: string;
+  resultsCount?: { one: string; other: string };
+  factsLabel?: string;
+  factsChecked?: string;
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;

@@ -56,6 +56,14 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
+        {content.factsChecked ? (
+          <p className="cs-checked">
+            {content.factsLabel}{" "}
+            <time dateTime={content.factsChecked}>
+              {new Date(`${content.factsChecked}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

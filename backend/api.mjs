@@ -6,7 +6,7 @@ import { errorJson, wantsHtml, redirectToHome } from "./util.mjs";
 import { handleAuth } from "./auth.mjs";
 import { handleGeneratePost, handleGenerateGet, handleMedia } from "./generate.mjs";
 import { handlePay } from "./pay.mjs";
-import { handleContact, handleEvents } from "./contact.mjs";
+import { handleContact, handleEvents, handleStats } from "./contact.mjs";
 
 export async function handleApiRequest(request, env, url) {
   const path = url.pathname.replace(/^\/api/, "") || "/";
@@ -32,6 +32,11 @@ export async function handleApiRequest(request, env, url) {
 
   if (path === "/_site/events") {
     if (method === "POST") return handleEvents(request, env);
+    return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
+  }
+
+  if (path === "/_site/stats") {
+    if (method === "GET") return handleStats(env);
     return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
   }
 

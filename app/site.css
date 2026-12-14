@@ -762,6 +762,11 @@
   color: var(--text-quiet);
   max-width: 70ch;
 }
+.cs-results-count {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  max-width: 70ch;
+}
 .cs-checked {
   font-size: var(--step--1);
   color: var(--text-quiet);
