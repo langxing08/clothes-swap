@@ -1,0 +1,61 @@
+{
+  "title": "Contact Clothes Swap – Support & Feedback",
+  "description": "Write to Clothes Swap about a result that looks wrong, a billing question, or a privacy request. The form on this page reaches the site's owner.",
+  "h1": "Contact Clothes Swap",
+  "heroText": "The form on this page reaches the owner of Clothes Swap directly. Tell me what you need and what you expected, and you will get an answer.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Three kinds of message are most useful.",
+      "items": [
+        {
+          "body": "Say what photo you uploaded, which outfit you chose, and what you expected instead. That is enough to reproduce the swap.",
+          "title": "A result that looks wrong"
+        },
+        {
+          "body": "Name the plan and the date of the charge. The [pricing page](/pricing/) lists what each plan includes, and the refund policy is linked from there.",
+          "title": "A billing question"
+        },
+        {
+          "body": "Say what to delete and the email on the account. Requests about your data are described on the [privacy policy](/privacy/) page.",
+          "title": "A privacy or deletion request"
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The form asks for your email so a reply can reach you, an optional name, a topic, and the message itself. The photo, the outfit you picked, and the result you got are the three details that make a report answerable; for anything about money, add roughly when it happened. Messages are answered within two working days.",
+      "steps": []
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "Swapping clothes onto a photo of someone else without their permission, and requests the tool was not built for, such as video. These are outside what Clothes Swap does.",
+      "steps": []
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Clothes Swap – Support & Feedback",
+    "author": {
+      "@type": "Organization",
+      "name": "Clothes Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap"
+    }
+  },
+  "faq": []
+}

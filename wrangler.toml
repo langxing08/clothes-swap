@@ -1,0 +1,96 @@
+name = "ai-clothes-swap-cloth-swap-ai-what-to-wea"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
+PUBLIC_SALES_ALLOWED = "false"
+# Generation provider: "openai" (default) or "fal". One env var switches provider.
+GENERATE_PROVIDER = "openai"
+# Global hard cap on free generations per day (cost ceiling, owner-requested).
+FREE_DAILY_GENERATION_CAP = "50"
+
+[env.preview]
+name = "ai-clothes-swap-cloth-swap-ai-what-to-wea-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
+PUBLIC_SALES_ALLOWED = "false"
+GENERATE_PROVIDER = "openai"
+FREE_DAILY_GENERATION_CAP = "50"
+
+# QA data stays separate from production's: preview has its own database and bucket.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "clothes-swap-db-preview"
+database_id = "e3a1ab0c-177e-476b-8a23-3ce66eaed3b6"
+
+[[env.preview.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "clothes-swap-media-preview"
+
+[env.production]
+name = "ai-clothes-swap-cloth-swap-ai-what-to-wea"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://ai-clothes-swap-cloth-swap-ai-what-to-wea.dennis-donght.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
+PUBLIC_SALES_ALLOWED = "false"
+GENERATE_PROVIDER = "openai"
+FREE_DAILY_GENERATION_CAP = "50"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "clothes-swap-db-production"
+database_id = "d0481324-807c-4b89-8b8a-495d9fa63a0c"
+
+[[env.production.r2_buckets]]
+binding = "MEDIA"
+bucket_name = "clothes-swap-media-production"

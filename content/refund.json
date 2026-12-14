@@ -1,0 +1,128 @@
+{
+  "title": "Refunds & Cancellations – Clothes Swap",
+  "description": "How to cancel a Clothes Swap plan and request a refund. Covers subscriptions, the 40 Swap Pack and what we can and cannot refund.",
+  "h1": "Refunds and cancellations",
+  "heroText": "This page explains how to cancel a paid plan on Clothes Swap, how to ask for a refund, and which purchases we can and cannot refund. It sits beside our Terms of Use and does not replace them.",
+  "ctas": [
+    {
+      "label": "Manage plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Contact us about an order",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel any subscription at any time. Cancelling stops the next charge; your plan, with its full monthly or yearly generation allowance, stays active until the period you already paid for ends.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "$10 a month, 80 generations a month. New customers pay $4 for the first month, then $10/mo. Cancel anytime; no refund is owed for a month you already started."
+        },
+        {
+          "title": "Studio",
+          "body": "$22 a month, 200 generations a month, or $220 billed yearly. Cancelling mid-cycle keeps the plan live to the end of the paid period."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "Pro yearly is $100 a year and Studio yearly is $220 a year, both with 80 and 200 generations a month respectively. A cancelled yearly plan runs to the end of its year."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "We review every refund request ourselves and answer through the message form on our contact page, so write to us there rather than anywhere else.",
+      "steps": [
+        {
+          "title": "Write through the contact form",
+          "body": "Include the email address the purchase was made with, the date of the charge, the plan or pack you bought, and what went wrong or changed your mind. A clear description lets us decide quickly."
+        },
+        {
+          "title": "We review the request",
+          "body": "Payments are processed by Stripe and never stored by us, so we match your request against the order details Stripe shares with us. We reply with a decision, usually within a few business days."
+        },
+        {
+          "title": "If it is approved",
+          "body": "Approved refunds go back to the original payment method through Stripe. Your bank may take a few more days to show the money."
+        }
+      ]
+    },
+    {
+      "id": "what-we-refund",
+      "title": "What we refund",
+      "body": "Each case is judged on its own, and these are the situations where a refund is normally straightforward.",
+      "items": [
+        {
+          "title": "A charge you did not expect",
+          "body": "If a subscription renewed and you meant to cancel earlier, tell us. A renewal shortly after a missed cancellation is the clearest refund case we handle."
+        },
+        {
+          "title": "The tool never worked for you",
+          "body": "If your photos never produced a usable result on your plan, say so with an example photo and the result you got. If the fault was ours, we refund."
+        },
+        {
+          "title": "An unused pack",
+          "body": "The 40 Swap Pack costs $10 once and its 40 generations never expire. If you have not used any of them, we refund the pack in full."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-refund",
+      "title": "What we cannot refund",
+      "body": "Some situations fall outside what we can return, and we say so plainly rather than leave you guessing.",
+      "items": [
+        {
+          "title": "Allowances already used",
+          "body": "Generations are spent the moment a swap runs, whether you kept the result or not. A partially used month, and a pack with some generations used, cannot be refunded in full."
+        },
+        {
+          "title": "Photos you are not allowed to use",
+          "body": "Our terms require photo consent: upload only photos of yourself or of people who agreed. Where a request breaks the terms of use, the purchase is not refunded."
+        },
+        {
+          "title": "Results you simply dislike",
+          "body": "An AI clothes swapper returns an interpretation, not a guarantee. If the first result misses the target outfit, change the outfit swap prompts or try another preset before concluding the tool cannot do the job; a result that worked but is not to taste is not a refund case."
+        }
+      ]
+    },
+    {
+      "id": "trying-before-paying",
+      "title": "Trying before you pay",
+      "body": "You do not have to pay to find out whether the virtual try on results work for you. The tool runs with no sign up, one generation a day, and a free account raises that to 30 generations a month. Pro raises the allowance to 80 generations a month beyond that. Most refund questions disappear when the first month is spent learning what the tool does well."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get my money back after using part of my allowance?",
+      "answer": "Not in full. Generations are consumed as each swap runs, so a month or pack that was partly used can only be reviewed for a partial refund at our discretion. Write through the contact form with the order details and we will look at it."
+    },
+    {
+      "question": "Does cancelling delete my photos or results?",
+      "answer": "No. Cancelling only stops future charges and ends the paid allowance when the current period runs out. What happens to your photos afterwards follows our privacy policy, not the billing terms."
+    },
+    {
+      "question": "Who processes the payment and the refund?",
+      "answer": "Stripe processes both. We never see or store your card details, and an approved refund is issued back to the same payment method Stripe charged."
+    },
+    {
+      "question": "What if I was charged twice?",
+      "answer": "Send us both charge dates through the contact form. A duplicated charge is refunded once we can match both orders, without argument."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellations – Clothes Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap"
+    }
+  }
+}

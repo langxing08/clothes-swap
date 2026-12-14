@@ -1,0 +1,839 @@
+/* Clothes Swap's own sheet: the structure that frame.css and
+   recipe-styles.ts do not draw — the chrome's layout, the tool's split
+   grid and its states, the mirror with the before/after compare, the
+   staged progress, the soft wait note, the how-it-works figure, the
+   footer's link groups. Imported after globals.css so the site's own
+   look wins on every overlap. Tokens (colours, steps, spaces, radii)
+   come from the design's recipe; nothing here invents a second palette. */
+
+/* Skip link — the first focusable element on every page. */
+.ss-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 80;
+  transform: translateY(-220%);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 18px;
+  border-radius: var(--radius-l);
+  font-weight: 700;
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition: transform 140ms ease-out;
+}
+.ss-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* Header — brand on the left, the nav grouped beside it, one quiet
+   action at the right end (the approved drawing's Contact slot). */
+.ss-header {
+  background: var(--bg);
+}
+.ss-header .ss-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs-s);
+  padding-block: var(--space-2xs-xs);
+}
+.ss-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-size: var(--step-0);
+}
+.ss-brand svg {
+  color: var(--accent);
+}
+.ss-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  margin-inline-start: 0;
+}
+/* The kit hides the nav behind its drawer below 64rem, but its rule is
+   layered and this sheet is not — hide it here as well so the phone
+   header is one row: brand, drawer, Contact. */
+@container ss-header (max-width: 63.99rem) {
+  .ss-header-nav {
+    display: none;
+  }
+}
+.ss-header-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--step--1);
+  padding: 10px 14px;
+  border-radius: var(--radius-l);
+}
+.ss-header-nav a:hover {
+  color: var(--accent);
+}
+.ss-header-nav a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--surface-alt);
+}
+.ss-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs-xs);
+}
+.ss-header-actions .ss-choose {
+  min-height: 40px;
+  padding-block: 0;
+  padding-inline: var(--space-s);
+  font-size: var(--step--1);
+}
+
+/* Hero — one compact line, set left, as the design's own rule has it. */
+.ss-hero-head h1 {
+  text-align: left;
+  justify-self: start;
+}
+.ss-hero-intro {
+  max-width: 62ch;
+}
+
+/* The comp's stage: the content edge is the hero's 1200px (frame.css's
+   reading container is narrower; the header, hero, sections and footer
+   share this wider edge, and the kit's own measures keep prose readable). */
+:root {
+  --ss-feature: 75rem;
+}
+
+/* Tool surface — the comp's split: the inputs left, the mirror right.
+   With the photo drop on board the tool card owns the first screen. */
+.ss-tool-body[data-split] {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+}
+@container (max-width: 880px) {
+  .ss-tool-body[data-split] {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .ss-hero-tool .ss-tool:has(.ss-drop) {
+    min-block-size: calc(100svh - var(--ss-first-screen-top, 13rem));
+  }
+}
+/* The loop on one screen: the frame's vertical padding and the folded
+   options' gap tighten so inputs, the swap button and the mirror sit
+   inside the first 900px at 1440x900. */
+.ss-hero-tool .ss-tool {
+  padding-block: 20px;
+}
+.ss-hero-tool .ss-tool-more {
+  margin-block-start: 14px;
+}
+.cs-inputs > .cs-field:has(> .ss-drop) {
+  flex: 1 1 auto;
+}
+.cs-inputs > .cs-field > .ss-drop {
+  flex: 1;
+}
+
+.cs-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Field rows: label, control, hint. */
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-field-label {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-hint {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+
+/* The copy switch beside the upload control (the /privacy/ retention
+   switch): a styled checkbox, one control family with the fields. */
+.cs-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xs-2xs, 8px);
+  flex-wrap: wrap;
+}
+.cs-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  cursor: pointer;
+}
+.cs-switch input {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  position: relative;
+  cursor: pointer;
+  transition: background 140ms ease-out, border-color 140ms ease-out;
+}
+.cs-switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 140ms ease-out;
+}
+.cs-switch input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cs-switch input:checked::after {
+  transform: translateX(14px);
+  background: var(--on-accent);
+}
+.cs-switch input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Photo drop zone internals and the chosen photo's preview. */
+.ss-drop {
+  min-height: 148px;
+  padding: var(--space-s) var(--space-s);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs-2xs);
+  text-align: center;
+}
+.ss-drop svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+.cs-drop-text {
+  font-weight: 600;
+  color: var(--text);
+}
+.ss-file input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.cs-drop-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  display: block;
+}
+
+/* The outfit picker: the comp's preset pills — real radio inputs styled
+   as pills in the Female/Male rows, the garment upload as the custom
+   group's pill, and the description field under them. */
+.cs-presets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+/* Each group is a transparent wrapper: label and row join the grid. */
+.cs-preset-group {
+  display: contents;
+}
+/* Wide containers: each group's label sits left of its row of pills, so
+   the eight presets take two lines instead of four and the whole loop
+   keeps to the first screen. */
+@container (min-width: 640px) {
+  .cs-presets {
+    grid-template-columns: max-content 1fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+}
+.cs-presets .cs-group-label {
+  margin: 0;
+  align-self: center;
+}
+.cs-smallprint {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  margin: 10px 0 0;
+}
+.cs-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cs-preset {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+.cs-preset:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-quiet);
+}
+.cs-preset:active {
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+.cs-preset.cs-preset-on {
+  background: var(--surface-alt);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cs-preset-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.cs-preset:has(.cs-preset-input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cs-preset-garment {
+  border-style: dashed;
+  min-height: 44px;
+}
+.cs-field textarea {
+  width: 100%;
+  min-height: 64px;
+  min-block-size: 4rem;
+  resize: vertical;
+}
+/* Garment upload beside the description on wide containers (one row
+   saved on the desktop first screen), stacked on a phone. */
+.cs-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@container (min-width: 640px) {
+  .cs-custom {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px;
+    align-items: start;
+  }
+}
+@media (max-width: 480px) {
+  .ss-drop svg {
+    width: 24px;
+    height: 24px;
+  }
+  .ss-drop {
+    min-height: 132px;
+    --ss-related: 8px;
+  }
+  .cs-inputs {
+    gap: 10px;
+  }
+  .cs-preset {
+    min-height: 30px;
+    padding: 2px 10px;
+  }
+  .cs-preset-garment {
+    min-height: 40px;
+  }
+  .cs-field textarea {
+    min-height: 52px;
+    min-block-size: 3.25rem;
+  }
+}
+.cs-garment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3xs-2xs);
+}
+.cs-garment-row .ss-choose {
+  min-height: 44px;
+}
+
+/* Sliders in the folded options: label, track, and the value as text. */
+.cs-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.cs-sliders label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: var(--space-3xs-2xs);
+  align-items: center;
+}
+.cs-sliders input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.cs-slider-out {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  text-align: right;
+}
+
+/* The staged working state: stage line, one bar, step dots, ETA. */
+.cs-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2xs-xs);
+}
+.cs-stage {
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-progress-pct {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.cs-bar {
+  height: 8px;
+  border-radius: var(--radius-l);
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.cs-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 500ms ease;
+}
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cs-chip {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-l);
+  padding: 3px 10px;
+}
+.cs-chip[aria-current="step"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The soft wait note: one quiet line under the progress, dismissible,
+   tracked as the wait-list moment (nothing sells in this launch). */
+.ss-wait-note {
+  margin-top: var(--space-3xs-2xs);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: var(--space-3xs-2xs) var(--space-2xs-xs);
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  display: flex;
+  gap: var(--space-3xs-2xs);
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.ss-wait-note strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.cs-wait-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-quiet);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 6px;
+  min-height: 24px;
+}
+.cs-wait-dismiss:hover {
+  color: var(--text);
+}
+
+/* Errors render next to the control that caused them. */
+.cs-error {
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-3xs-2xs) var(--space-2xs-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--step--1);
+  color: var(--text);
+}
+.cs-error-title {
+  font-weight: 700;
+}
+
+.cs-smallprint a {
+  color: var(--text-quiet);
+}
+
+/* The mirror: where the result lands, with the before/after compare. */
+.cs-mirror {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+.cs-mirror-frame {
+  width: 100%;
+  max-height: 560px;
+  aspect-ratio: 3 / 4;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+/* The comp's arch-top mirror frame wraps whatever the right column holds —
+   the empty state before a run, the comparison once the result is in. */
+.cs-mirror > :first-child {
+  border: 1.5px solid var(--accent);
+  border-radius: 160px 160px 14px 14px;
+  overflow: hidden;
+}
+.cs-mirror > .cs-mirror-empty {
+  border: none;
+  background: var(--surface-alt);
+}
+.cs-compare {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.cs-compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cs-compare-after {
+  transition: clip-path 700ms ease;
+}
+.cs-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  transition: left 700ms ease;
+}
+.cs-compare-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-l);
+  background: var(--accent);
+  border: 3px solid var(--bg);
+}
+.cs-compare-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  background: rgb(36 26 18 / 0.78);
+  color: var(--text);
+  padding: 3px 10px;
+  border-radius: var(--radius-l);
+}
+.cs-compare-tag-after {
+  left: auto;
+  right: 10px;
+}
+.cs-compare-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2xs-xs);
+  align-items: center;
+}
+.cs-compare-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.cs-result-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-caption {
+  font-size: var(--step--1);
+  color: var(--text);
+}
+.cs-dims {
+  color: var(--text-quiet);
+}
+.cs-remaining {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.cs-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs-xs);
+}
+.cs-result-actions .ss-secondary {
+  min-height: 48px;
+}
+.cs-mirror-empty {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2xs-xs);
+  padding: var(--space-l) var(--space-m);
+  color: var(--text-quiet);
+}
+.cs-mirror-empty svg {
+  width: 44px;
+  height: 44px;
+  color: var(--line);
+}
+.cs-mirror-title {
+  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-size: var(--step-1);
+  color: var(--text);
+}
+@container (max-width: 880px) {
+  .cs-mirror-empty {
+    min-height: 300px;
+  }
+  .cs-mirror-frame {
+    max-height: 480px;
+  }
+}
+
+/* FAQ rows separate by space, not hairlines — the system draws no
+   divider lines between content. */
+.ss-faq {
+  border-block-start: none;
+  gap: var(--space-2xs-xs);
+}
+.ss-faq-item {
+  border-block-end: none;
+}
+
+/* The how-it-works figure, drawn in code from the tool's real flow. */
+.cs-how-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.cs-how-figure svg {
+  width: 100%;
+  height: auto;
+}
+.cs-how-figure figcaption {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+
+/* Footer: the config's groups as columns, the note as smallprint. */
+.ss-footer {
+  background: var(--surface);
+  margin-top: var(--space-xl-2xl);
+}
+.ss-footer .ss-container {
+  padding-block: var(--space-l-xl);
+}
+.ss-footer-title {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 var(--space-3xs-2xs);
+}
+.ss-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+}
+.ss-footer-list a {
+  color: var(--text-quiet);
+  text-decoration: none;
+}
+.ss-footer-list a:hover {
+  color: var(--accent);
+}
+.ss-footer small,
+.ss-footer-small {
+  display: block;
+  color: var(--text-quiet);
+  font-size: var(--step--1);
+  max-width: 72ch;
+  padding-block: var(--space-m) 0;
+}
+
+/* The contact form. */
+.cs-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-width: 34rem;
+}
+.cs-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-form input,
+.cs-form textarea {
+  width: 100%;
+  min-height: 48px;
+}
+.cs-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.cs-form [data-shipsite-status] {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  min-height: 1.2em;
+}
+
+/* Pricing: the paused-sales note, the regular price struck beside an intro
+   price, the recommended column in the comparison table, and the checked
+   line under it. */
+.cs-paused-note {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  max-width: 70ch;
+}
+.cs-checked {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.ss-plan-price s {
+  color: var(--text-quiet);
+  font-weight: 400;
+}
+.cs-col-featured {
+  background: var(--surface-alt);
+}
+
+/* Contact: the form in its panel beside the guidance column. */
+.cs-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+/* The contact page has no container ancestor, so its stack point is a
+   media query (the tool's own container queries stay as they are). */
+@media (max-width: 880px) {
+  .cs-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+.cs-contact-form {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+}
+.cs-contact-form h2 {
+  margin: 0;
+}
+.cs-contact-form .cs-form {
+  max-width: none;
+  margin-top: var(--space-s);
+}
+.cs-contact-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.cs-contact-aside h2 {
+  margin: 0 0 var(--space-3xs-2xs);
+}
+.cs-write-list {
+  list-style: none;
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.cs-write-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cs-write-list li span {
+  color: var(--text);
+}
+.cs-contact-limits {
+  color: var(--text-quiet);
+}
+.cs-contact-back {
+  margin-top: var(--space-l);
+}
+
+/* The Custom group label between the preset list and its two inputs. */
+.cs-group-label {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+  margin: 0 0 8px;
+}

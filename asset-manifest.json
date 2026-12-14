@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/row-price.svg",
+    "/images/entities/row-annual.svg",
+    "/images/entities/row-swaps.svg",
+    "/images/entities/row-queue.svg",
+    "/images/entities/row-expiry.svg"
+  ],
+  "missing": []
+}
