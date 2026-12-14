@@ -1,8 +1,11 @@
-// The contact page: the working form in its panel on the left (it posts to
-// this site's own Worker, which stores the message in D1), the guidance for
-// what to write beside it on the right, and the way back to the tool. The
-// form's words come from lib/ui-strings; every other word is the approved
-// copy in content/contact.json, mapped in its array order.
+// The contact page as its role draws it: the working form is the page's
+// protagonist, visible at once on the left (it posts to this site's own
+// Worker, which keeps the message in D1 and answers in the status line),
+// with what to write for each kind of message beside it on the right, and
+// the honest close on what the site cannot help with as the quiet band
+// under the row. The form's words come from lib/ui-strings as props; every
+// other word is the approved copy in content/contact.json, mapped by its
+// section ids in the copy's own order.
 import { Section, inline } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -13,9 +16,8 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
   const sections = content.sections ?? [];
   const byId = (id: string) => sections.find((section) => section.id === id);
-  const whatToWrite = byId("what-to-write");
-  const whatToInclude = byId("what-to-include");
-  const limits = byId("limits");
+  const whatToWrite = byId("what-to-write-about");
+  const cannotHelp = byId("cannot-help-with");
   const cta = content.ctas?.[0];
 
   return (
@@ -23,6 +25,13 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <Section id="contact" level={1} title={content.h1} lead={content.heroText}>
+          {cta ? (
+            <p className="cs-contact-cta">
+              <a className="ss-secondary" href={cta.href}>
+                {cta.label}
+              </a>
+            </p>
+          ) : null}
           <div className="cs-contact-row">
             <div className="cs-contact-form">
               <h2>{s.contact.formTitle}</h2>
@@ -44,28 +53,14 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
                   </ul>
                 </div>
               ) : null}
-              {whatToInclude ? (
-                <div>
-                  <h2>{whatToInclude.title}</h2>
-                  <p>{inline(whatToInclude.body)}</p>
-                </div>
-              ) : null}
-              {limits ? (
-                <div className="cs-contact-limits">
-                  <h2>{limits.title}</h2>
-                  <p>{inline(limits.body)}</p>
-                </div>
-              ) : null}
             </div>
           </div>
-          {cta ? (
-            <p className="cs-contact-back">
-              <a className="ss-primary" href={cta.href}>
-                {cta.label}
-              </a>
-            </p>
-          ) : null}
         </Section>
+        {cannotHelp ? (
+          <Section id={cannotHelp.id} title={cannotHelp.title} band>
+            {cannotHelp.body}
+          </Section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

@@ -31,7 +31,7 @@
         },
         {
           "title": "Free use is unaffected",
-          "body": "The free allowance is not a subscription, so there is nothing to cancel: 1 outfit swap a day without signing in, or 30 generations a month once you sign in with Google."
+          "body": "The free allowance is not a subscription, so there is nothing to cancel: 1 outfit swap a day, with no account involved."
         }
       ]
     },
@@ -69,7 +69,7 @@
       "items": [
         {
           "title": "Describe the garment clearly",
-          "body": "Name the type, colour and fabric of the clothing in plain words. If writing it out is hard, use a garment from the prompt library instead of a free-text description."
+          "body": "Name the type, colour and fabric of the clothing in plain words. If writing it out is hard, pick one of the five outfit presets instead of a free-text description."
         },
         {
           "title": "Use a well-lit photo",

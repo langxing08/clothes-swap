@@ -16,7 +16,7 @@
   background: var(--accent);
   color: var(--on-accent);
   padding: 10px 18px;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius);
   font-weight: 700;
   font-size: var(--step--1);
   text-decoration: none;
@@ -29,7 +29,7 @@
 /* Header — brand on the left, the nav grouped beside it, one quiet
    action at the right end (the approved drawing's Contact slot). */
 .ss-header {
-  background: var(--bg);
+  background: var(--surface-alt);
 }
 .ss-header .ss-container {
   display: flex;
@@ -43,7 +43,7 @@
   gap: 10px;
   color: var(--text);
   text-decoration: none;
-  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-family: "Epilogue", "Avenir Next", sans-serif;
   font-size: var(--step-0);
 }
 .ss-brand svg {
@@ -70,7 +70,7 @@
   font-weight: 600;
   font-size: var(--step--1);
   padding: 10px 14px;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius);
 }
 .ss-header-nav a:hover {
   color: var(--accent);
@@ -90,6 +90,24 @@
   padding-block: 0;
   padding-inline: var(--space-s);
   font-size: var(--step--1);
+}
+/* The header's one action, quiet but operable: an outlined pill in the
+   accent that fills on hover — the far-right slot the drawing gives it. */
+.ss-header-contact {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  background: transparent;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.ss-header-contact:hover,
+.ss-header-contact:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Hero — one compact line, set left, as the design's own rule has it. */
@@ -438,8 +456,8 @@
 }
 .cs-bar {
   height: 8px;
-  border-radius: var(--radius-l);
-  background: var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--line);
   overflow: hidden;
 }
 .cs-bar-fill {
@@ -458,8 +476,8 @@
 .cs-chip {
   font-size: var(--step--1);
   color: var(--text-quiet);
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-l);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 3px 10px;
 }
 .cs-chip[aria-current="step"] {
@@ -471,7 +489,7 @@
    tracked as the wait-list moment (nothing sells in this launch). */
 .ss-wait-note {
   margin-top: var(--space-3xs-2xs);
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--line);
   background: var(--surface-alt);
   border-radius: var(--radius);
   padding: var(--space-3xs-2xs) var(--space-2xs-xs);
@@ -577,9 +595,9 @@
   transform: translate(-50%, -50%);
   width: 26px;
   height: 26px;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius);
   background: var(--accent);
-  border: 3px solid var(--bg);
+  border: 3px solid var(--surface);
 }
 .cs-compare-tag {
   position: absolute;
@@ -590,7 +608,7 @@
   background: rgb(36 26 18 / 0.78);
   color: var(--text);
   padding: 3px 10px;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius);
 }
 .cs-compare-tag-after {
   left: auto;
@@ -647,7 +665,7 @@
   color: var(--line);
 }
 .cs-mirror-title {
-  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-family: "Epilogue", "Avenir Next", sans-serif;
   font-size: var(--step-1);
   color: var(--text);
 }
@@ -754,6 +772,15 @@
   min-height: 1.2em;
 }
 
+/* The legal pages' opening actions (the refund page's two). */
+.ss-legal-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs-xs);
+  align-items: center;
+  margin: var(--space-s) 0 0;
+}
+
 /* Pricing: the paused-sales note, the regular price struck beside an intro
    price, the recommended column in the comparison table, and the checked
    line under it. */
@@ -836,4 +863,54 @@
   font-size: var(--step--1);
   color: var(--text-quiet);
   margin: 0 0 8px;
+}
+
+/* The page index's label reads as words, not a tracked-caps ribbon
+   (quiet chrome): the kit uppercases it, this sheet puts it back. */
+.ss-index-label {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* The contact form's honeypot: in the form for bots, out of sight for
+   people — an empty field with no label reads as an unfinished form. */
+.cs-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The buyers' board: the four plans of one billing period in a
+   two-by-two — the kit's auto-fit leaves 60 Swap Pack alone on row two
+   of three. One column on a phone. */
+#plans .ss-plans {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 699.99px) {
+  #plans .ss-plans {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Legal pages: policy items read in the prose column (a plain list, so the
+   section joins the page's "On this page" index), same voice as Points. */
+.ss-legal-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--ss-related, 0.9rem) * 1.4);
+}
+.ss-legal-points li {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-related, 0.9rem);
+}
+.ss-legal-points strong {
+  font-size: inherit;
+  font-weight: 600;
 }

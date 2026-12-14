@@ -48,7 +48,7 @@
     "path": "/pricing/",
     "contentKey": "pricing",
     "title": "Clothes Swap Pricing – Free Daily Swaps & Paid Plans",
-    "description": "Start free: one swap a day with no account, 30 a month signed in. Starter and Pro add monthly swaps, reference garments and a commercial licence.",
+    "description": "Start free: one swap a day with no account needed. Starter and Pro add monthly swaps, reference garments and a commercial licence.",
     "index": true,
     "canonical": "/pricing/",
     "navLabel": "Pricing",
@@ -689,7 +689,7 @@
     ],
     "output": {
       "label": "Swapped photo",
-      "description": "A 1024×1024 watermark-free PNG of the same person in the chosen outfit, shown beside the original on the tape-seam before/after comparison, with a Download result control. While generating, the result"
+      "description": "A watermark-free PNG at 1024 px on the short edge of the same person in the chosen outfit, shown beside the original on the tape-seam before/after comparison, with a Download result control. While generating, the result"
     },
     "acceptance": [
       {

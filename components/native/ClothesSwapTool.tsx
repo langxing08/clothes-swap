@@ -19,12 +19,9 @@ import type { UiStrings } from "../../lib/ui-strings";
 
 type Phase = "empty" | "ready" | "working" | "done" | "error";
 
-/** The preset library: eight outfits in two groups; a garment image or a
- * description (the Custom group, just below) covers everything else. */
-const PRESET_GROUPS: { group: "female" | "male"; keys: readonly string[] }[] = [
-  { group: "female", keys: ["dress", "blouse", "skirt", "gown"] },
-  { group: "male", keys: ["t-shirt", "hoodie", "jacket", "suit"] },
-];
+/** The preset library: five outfits in one select; a garment image or a
+ * description (just below) covers everything else. */
+const PRESET_KEYS = ["white-tshirt", "black-tshirt", "grey-hoodie", "navy-dress", "brown-jacket"] as const;
 /** The swap runs on the server; a stalled run stops instead of hanging (P49). */
 const RUN_CAP_MS = 240_000;
 /** Fill {key} placeholders in a serializable string template. */
@@ -34,14 +31,14 @@ const fill = (template: string, values: Record<string, string>) =>
 export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
   const [personUrl, setPersonUrl] = useState("");
-  const [preset, setPreset] = useState("t-shirt");
+  const [preset, setPreset] = useState<string>("white-tshirt");
   const [garFile, setGarFile] = useState<File | null>(null);
   const [garUrl, setGarUrl] = useState("");
   const [prompt, setPrompt] = useState("");
   const [keepFile, setKeepFile] = useState(true);
-  const [sc, setSc] = useState(80);
-  const [vy, setVy] = useState(50);
-  const [op, setOp] = useState(90);
+  const [size, setSize] = useState(80);
+  const [rotation, setRotation] = useState(0);
+  const [blend, setBlend] = useState(90);
   const [phase, setPhase] = useState<Phase>("empty");
   const [errorText, setErrorText] = useState("");
   const [errorCode, setErrorCode] = useState("");
@@ -165,7 +162,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     setPersonUrl("");
     setGarFile(null);
     setGarUrl("");
-    setPreset("t-shirt");
+    setPreset("white-tshirt");
     setPrompt("");
     setPhase("empty");
     setErrorText("");
@@ -214,7 +211,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     if (!ready) {
       // Not ready: the press still answers — the hint under the button and
       // the dropzone's focus say what is missing.
-      document.getElementById("personfile-input")?.focus();
+      document.getElementById("cs-person")?.focus();
       return;
     }
     const thisRun = signature();
@@ -251,9 +248,9 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     if (prompt.trim()) form.append("prompt", prompt.trim());
     if (preset) form.append("outfitpreset", preset);
     form.append("keepfile", keepFile ? "1" : "0");
-    form.append("sc", String(sc));
-    form.append("vy", String(vy));
-    form.append("op", String(op));
+    form.append("size", String(size));
+    form.append("rotation", String(rotation));
+    form.append("blend", String(blend));
     try {
       const res = await fetch("/api/generate", { method: "POST", body: form, signal: abort.signal, credentials: "same-origin" });
       const data: { status?: string; result_url?: string; remaining?: number; error?: string } = await res.json().catch(() => ({}));
@@ -287,7 +284,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     }
   };
 
-  const sliderRow = (id: "sc" | "vy" | "op", label: string, hint: string, min: number, max: number, value: number, set: (n: number) => void): ReactNode => (
+  const sliderRow = (id: "size" | "rotation" | "blend", label: string, hint: string, min: number, max: number, value: number, set: (n: number) => void): ReactNode => (
     <Field key={id} label={label} htmlFor={id} value={<output className="cs-slider-out">{value}</output>}>
       <input id={id} name={id} type="range" min={min} max={max} value={value} onChange={(event) => set(Number(event.target.value))} aria-describedby={`${id}-hint`} />
       <span className="cs-hint" id={`${id}-hint`}>{hint}</span>
@@ -318,11 +315,11 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
             over={dragOver}
             file={
               <input
-                id="personfile-input"
+                id="cs-person"
                 className="ss-file-input"
                 type="file"
                 name="personfile"
-                data-tool-input="personfile"
+                data-tool-input="cs-person"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => onPersonPicked(event.target.files)}
               />
@@ -342,41 +339,27 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       </div>
 
       <div className="cs-field">
-        <span className="cs-field-label" id="outfitpreset-label">{s.tool.presetsLabel}</span>
-        <div role="radiogroup" aria-labelledby="outfitpreset-label" data-tool-input="outfitpreset" className="cs-presets">
-          {PRESET_GROUPS.map(({ group, keys }) => (
-            <div key={group} className="cs-preset-group">
-              <p className="cs-group-label" id={`preset-group-${group}`}>{s.tool.presetGroups[group]}</p>
-              <div className="cs-preset-row">
-                {keys.map((key) => (
-                  <label key={key} className={preset === key ? "cs-preset cs-preset-on" : "cs-preset"}>
-                    <input
-                      className="cs-preset-input"
-                      type="radio"
-                      name="outfitpreset"
-                      value={key}
-                      checked={preset === key}
-                      onChange={() => setPreset(key)}
-                    />
-                    {s.tool.presets[key]}
-                  </label>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <label className="cs-field-label" htmlFor="cs-preset">{s.tool.presetsLabel}</label>
+        <span className="cs-select-wrap">
+          <select id="cs-preset" name="outfitpreset" data-tool-input="cs-preset" value={preset} onChange={(event) => setPreset(event.target.value)}>
+            {PRESET_KEYS.map((key) => (
+              <option key={key} value={key}>{s.tool.presets[key]}</option>
+            ))}
+          </select>
+        </span>
+        <span className="cs-hint">{s.tool.presetHint}</span>
       </div>
 
       <div className="cs-custom">
-      <div className="cs-field" aria-describedby="custom-group">
-        <p className="cs-group-label" id="custom-group">{s.tool.customGroupLabel}</p>
+      <div className="cs-field">
         <div className="cs-garment-row">
           <label className="ss-file cs-preset cs-preset-garment">
             <input
+              id="cs-garment"
               className="ss-file-input"
               type="file"
               name="garfile"
-              data-tool-input="garfile"
+              data-tool-input="cs-garment"
               accept="image/jpeg,image/png,image/webp"
               onChange={(event) => onGarmentPicked(event.target.files)}
             />
@@ -388,8 +371,8 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       </div>
 
       <div className="cs-field">
-        <label className="cs-field-label" htmlFor="prompt">{s.tool.promptLabel}</label>
-        <textarea id="prompt" name="prompt" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
+        <label className="cs-field-label" htmlFor="cs-description">{s.tool.promptLabel}</label>
+        <textarea id="cs-description" name="prompt" data-tool-input="cs-description" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
         <span className="cs-hint">{s.tool.promptHint}</span>
       </div>
       </div>
@@ -398,6 +381,8 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
       <PrimaryAction
         className="primary"
         data-jtbd-action="generate-swap"
+        data-tool-primary="primary"
+        data-tool-action="primary"
         hint={ready || working ? undefined : s.tool.notReadyToast}
         aria-disabled={ready || working ? undefined : "true"}
         aria-busy={working || undefined}
@@ -443,7 +428,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   );
 
   const mirror = (
-    <div className="cs-mirror" data-tool-output={phase === "done" ? "result" : undefined}>
+    <div className="cs-mirror" data-tool-output={phase === "done" ? "result" : "pending"} data-state={state}>
       {phase === "done" && resultUrl ? (
         <>
           <div className="mirror-frame cs-mirror-frame">
@@ -490,9 +475,9 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
 
   const sliders = (
     <div className="cs-sliders">
-      {sliderRow("sc", s.tool.sliders.sc.label, s.tool.sliders.sc.hint, 30, 160, sc, setSc)}
-      {sliderRow("vy", s.tool.sliders.vy.label, s.tool.sliders.vy.hint, 10, 90, vy, setVy)}
-      {sliderRow("op", s.tool.sliders.op.label, s.tool.sliders.op.hint, 40, 100, op, setOp)}
+      {sliderRow("size", s.tool.sliders.size.label, s.tool.sliders.size.hint, 30, 160, size, setSize)}
+      {sliderRow("rotation", s.tool.sliders.rotation.label, s.tool.sliders.rotation.hint, -45, 45, rotation, setRotation)}
+      {sliderRow("blend", s.tool.sliders.blend.label, s.tool.sliders.blend.hint, 40, 90, blend, setBlend)}
     </div>
   );
 

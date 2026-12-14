@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "What you give the tool",
-          "body": "Your photo, reference garments and any text you type. They are used only for the request you made and are not kept after it, unless you save the result yourself."
+          "body": "Your photo, reference garments and any text you type. They are used only for the request you made. The switch beside the upload control decides whether an upload is kept for at most 7 days to test and improve quality, or deleted as soon as the job finishes. The finished result is kept on the site's storage for at most 7 days, never published, then deleted automatically."
         },
         {
           "title": "Your account email",

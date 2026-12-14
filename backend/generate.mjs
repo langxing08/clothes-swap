@@ -12,13 +12,19 @@ import {
 } from "./util.mjs";
 import { subjectInfo, newAnonId, anonSetCookie } from "./auth.mjs";
 import { generateSwap } from "./provider.mjs";
+import { PLANS, LIMITS, refLimitFor } from "./pay.mjs";
 
 const ALLOW_ANON_DAILY = 1;
 const ALLOW_FREE_MONTHLY = 30;
-const ALLOW_PACK_TOTAL = 40;
 const MAX_UPLOAD = 15 * 1024 * 1024;
 const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
 const PRESETS = {
+  "white-tshirt": "plain white cotton T-shirt",
+  "black-tshirt": "plain black T-shirt",
+  "grey-hoodie": "grey hoodie",
+  "navy-dress": "navy dress",
+  "brown-jacket": "brown jacket",
+  // Older preset names still resolve for calls made before the 2026-12 rework.
   "t-shirt": "plain cotton T-shirt",
   hoodie: "hoodie",
   jacket: "jacket",
@@ -42,16 +48,16 @@ function sizeFor(dims) {
 }
 
 /** The visitor's three inputs fold into one edit prompt. The sliders keep their comp meanings. */
-function composePrompt({ preset, prompt, hasGarment, sc, vy, op }) {
+function composePrompt({ preset, prompt, hasGarment, sc, vy, op, rotation }) {
   const parts = [];
   if (hasGarment) {
     parts.push("Replace the clothing of the person in the first image with the outfit shown in the second image (a garment reference). Match that garment's cut, colour and details.");
     if (prompt) parts.push(`Extra style note from the visitor: "${prompt}".`);
+  } else if (prompt) {
+    // A written description is the outfit itself when no garment image is given.
+    parts.push(`Replace the person's clothing with: ${prompt}.`);
   } else if (preset) {
     parts.push(`Replace the person's clothing with a well-fitting ${PRESETS[preset]}.`);
-    if (prompt) parts.push(`Style note: "${prompt}".`);
-  } else if (prompt) {
-    parts.push(`Replace the person's clothing with: ${prompt}.`);
   } else {
     parts.push("Replace the person's clothing with a smart casual outfit of good quality.");
   }
@@ -64,6 +70,11 @@ function composePrompt({ preset, prompt, hasGarment, sc, vy, op }) {
     else if (vy < 30) parts.push("Stay very close to the original photo's mood and style.");
   }
   if (op != null && op < 65) parts.push("Blend the boundary between the outfit and the photo conservatively.");
+  if (hasGarment && rotation != null && rotation !== 0) {
+    parts.push(
+      `Tilt the reference garment in the result by about ${Math.abs(rotation)} degrees ${rotation > 0 ? "clockwise" : "counter-clockwise"}.`
+    );
+  }
   parts.push("Keep the same person: identical face, hair, pose, expression, body and background. Photorealistic, natural light, no text or watermark.");
   return parts.join(" ");
 }
@@ -87,7 +98,7 @@ export async function handleGeneratePost(request, env) {
   } catch {
     return errorJson(400, { error: "invalid_input", detail: "Send the photo as multipart form data." }, extra);
   }
-  const person = form.get("personfile");
+  const person = form.get("personfile") ?? form.get("person");
   if (!isFile(person)) {
     return errorJson(400, { error: "invalid_input", detail: "personfile: a photo of the person is required." }, extra);
   }
@@ -95,7 +106,7 @@ export async function handleGeneratePost(request, env) {
   if (!MIME_OK.has(String(person.type || ""))) {
     return errorJson(415, { error: "unsupported_format", detail: "Use a JPG, PNG or WebP photo." }, extra);
   }
-  const garment = form.get("garfile");
+  const garment = form.get("garfile") ?? form.get("reference");
   const hasGarment = isFile(garment);
   if (hasGarment) {
     if (garment.size > MAX_UPLOAD) return errorJson(413, { error: "file_too_large", detail: "The garment image is over 15 MB." }, extra);
@@ -103,13 +114,14 @@ export async function handleGeneratePost(request, env) {
       return errorJson(415, { error: "unsupported_format", detail: "The garment image must be a JPG, PNG or WebP photo." }, extra);
     }
   }
-  const prompt = textValue(form.get("prompt"), 400);
+  const prompt = textValue(form.get("prompt") ?? form.get("description"), 400);
   if (prompt === undefined) return errorJson(400, { error: "invalid_input", detail: "The description is too long (400 characters at most)." }, extra);
-  const presetRaw = textValue(form.get("outfitpreset"), 40);
+  const presetRaw = textValue(form.get("outfitpreset") ?? form.get("preset"), 40);
   const preset = presetRaw && Object.prototype.hasOwnProperty.call(PRESETS, presetRaw) ? presetRaw : null;
-  const sc = numberValue(form.get("sc"), 30, 160);
+  const sc = numberValue(form.get("sc") ?? form.get("size"), 30, 160);
   const vy = numberValue(form.get("vy"), 10, 90);
-  const op = numberValue(form.get("op"), 40, 90);
+  const op = numberValue(form.get("op") ?? form.get("blend"), 40, 90);
+  const rotation = numberValue(form.get("rotation"), -45, 45);
   // The copy switch beside the upload control (/privacy/): "0"/"off" = delete the
   // uploads as soon as the job finishes; anything else (or absent) = on.
   const keepFile = textValue(form.get("keepfile"), 6) !== "0";
@@ -136,11 +148,13 @@ export async function handleGeneratePost(request, env) {
         error: "allowance_exhausted",
         plan: anon ? "free-anonymous" : "free",
         resets: kind === "daily" ? nextDayKey() : nextMonthKey(),
-        tiers: [
-          { name: "Pro", price_usd: 10, generations: 80 },
-          { name: "Studio", price_usd: 22, generations: 200 },
-          { name: "Swap Pack", price_usd: 10, generations: 40 },
-        ],
+        tiers: ["starter", "pro", "pack-60"].map((id) => ({
+          id,
+          name: PLANS[id].label,
+          price_usd: PLANS[id].price_usd,
+          intro_price_usd: PLANS[id].intro_offer ? PLANS[id].intro_offer.price_usd : undefined,
+          generations: PLANS[id].swaps_per_month ?? PLANS[id].swaps,
+        })),
       },
       extra
     );
@@ -180,7 +194,7 @@ export async function handleGeneratePost(request, env) {
   const personBytes = new Uint8Array(await person.arrayBuffer());
   const dims = imageDims(personBytes);
   const garmentBytes = hasGarment ? new Uint8Array(await garment.arrayBuffer()) : null;
-  const composedPrompt = composePrompt({ preset, prompt, hasGarment, sc, vy, op });
+  const composedPrompt = composePrompt({ preset, prompt, hasGarment, sc, vy, op, rotation });
 
   // Fingerprint dedupe (owner cost hardening): identical inputs — person +
   // garment + prompt + quality — return the stored result with no second

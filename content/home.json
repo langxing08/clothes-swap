@@ -31,7 +31,7 @@
         },
         {
           "title": "Download the result",
-          "body": "Your swap comes back at 1024×1024 with no watermark, ready to download and share."
+          "body": "Your swap comes back at 1024 px on the short edge with no watermark, ready to download and share."
         }
       ]
     },
@@ -50,11 +50,11 @@
         },
         {
           "title": "Results vary by outfit",
-          "body": "Fussy patterns or unusual poses may need a second try, and every attempt counts toward your allowance — keep your best photo handy."
+          "body": "Fussy patterns or unusual poses may need a second try; each new attempt uses one of your day's swaps, while an unchanged re-run returns the saved result and uses none — keep your best photo handy."
         },
         {
           "title": "When the free swap is gone",
-          "body": "Sign in with Google for 30 swaps a month. If you need more, the paid plans add a bigger monthly allowance."
+          "body": "The free swap resets the next day — come back then with your best photo. The plans page describes the paid allowances for later."
         }
       ]
     },
@@ -80,7 +80,7 @@
     },
     {
       "question": "What happens to my photo after a swap?",
-      "answer": "Your photo is used only for the request you made and is not kept afterward, unless you save the result yourself. The [privacy policy](/privacy/) lists everything the site stores and why."
+      "answer": "The switch beside the upload control decides: on (default), your upload is kept for at most 7 days to test and improve quality, then deleted automatically; off, it is deleted as soon as the swap finishes. Your finished result is kept for at most 7 days, then deleted automatically. The [privacy policy](/privacy/) lists everything the site stores and why."
     },
     {
       "question": "Can I use my swapped photos for my shop or social accounts?",
@@ -88,7 +88,7 @@
     },
     {
       "question": "Why is there a limit on free swaps?",
-      "answer": "Each swap is generated on the site's server and costs real money, so free use is metered instead of unlimited. Signing in raises the monthly allowance, and paid plans raise it further; cancelled plans are handled under the [refund policy](/refund/)."
+      "answer": "Each swap is generated on the site's server and costs real money, so free use is metered instead of unlimited — one swap a day, no account needed, and the meter resets the next day."
     }
   ],
   "schema": {
@@ -143,7 +143,7 @@
             "name": "What happens to my photo after a swap?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your photo is used only for the request you made and is not kept afterward, unless you save the result yourself."
+              "text": "The switch beside the upload control decides whether your upload is kept for at most 7 days to improve quality, or deleted as soon as the swap finishes; your result is kept for at most 7 days, then deleted automatically."
             }
           },
           {
@@ -159,7 +159,7 @@
             "name": "Why is there a limit on free swaps?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Each swap is generated on the site's server and costs real money, so free use is metered instead of unlimited. Signing in raises the monthly allowance, and paid plans raise it further."
+              "text": "Each swap is generated on the site's server and costs real money, so free use is metered instead of unlimited: one swap a day, no account needed, and the meter resets the next day."
             }
           }
         ]

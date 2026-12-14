@@ -7,10 +7,12 @@
 // or FAL_BASE_URL falls back to the OpenAI path and says so in a note.
 // The free tier always asks for the lowest quality tier of the active provider
 // (OpenAI quality "low"; fal's cheapest model flux-2-flash); paid packs get
-// "medium" / the higher fal model.
+// "medium" / the higher fal model. Garments: up to five reference images ride
+// along with the person photo (the sold entitlement is 1 / 3 / 6, capped here).
 
 const FAL_FREE_MODEL = "fal-ai/flux-2/flash/edit";
 const FAL_PAID_MODEL = "fal-ai/flux-2/edit";
+const FAL_GARMENT_KEYS = ["image2_url", "image3_url", "image4_url", "image5_url"];
 
 function dataUri(bytes, type) {
   let binary = "";
@@ -30,8 +32,8 @@ async function readErrorDetail(response) {
   }
 }
 
-/** OpenAI images/edits (gpt-image-1). Unchanged behaviour; quality is now chosen by tier. */
-async function openaiSwap(env, { personBytes, personType, garmentBytes, garmentType, prompt, size, quality }) {
+/** OpenAI images/edits (gpt-image-1). Quality is chosen by tier; garments[] ride along. */
+async function openaiSwap(env, { personBytes, personType, garments, prompt, size, quality }) {
   const form = new FormData();
   form.append("model", "gpt-image-1");
   form.append("prompt", prompt);
@@ -39,7 +41,9 @@ async function openaiSwap(env, { personBytes, personType, garmentBytes, garmentT
   form.append("quality", quality === "low" || quality === "high" ? quality : "medium");
   form.append("input_fidelity", "high");
   form.append("image", new Blob([personBytes], { type: personType || "image/png" }), "person.png");
-  if (garmentBytes) form.append("image[]", new Blob([garmentBytes], { type: garmentType || "image/png" }), "garment.png");
+  garments.slice(0, 5).forEach((garment, i) =>
+    form.append("image[]", new Blob([garment.bytes], { type: garment.type || "image/png" }), `garment-${i + 1}.png`)
+  );
   let response;
   try {
     response = await fetch("https://api.openai.com/v1/images/edits", {
@@ -67,12 +71,14 @@ async function openaiSwap(env, { personBytes, personType, garmentBytes, garmentT
 }
 
 /** FLUX.2 edit via the configured endpoint: JSON in, a hosted result image out, bytes fetched here. */
-async function falSwap(env, { personBytes, personType, garmentBytes, garmentType, prompt, paid }) {
+async function falSwap(env, { personBytes, personType, garments, prompt, paid }) {
   const base = String(env.FAL_BASE_URL || "").replace(/\/+$/, "");
   if (!base) return { error: true, detail: "provider endpoint not configured (FAL_BASE_URL missing)" };
   const model = paid ? FAL_PAID_MODEL : FAL_FREE_MODEL;
   const body = { prompt, image_url: dataUri(personBytes, personType) };
-  if (garmentBytes) body.image2_url = dataUri(garmentBytes, garmentType);
+  garments.slice(0, FAL_GARMENT_KEYS.length).forEach((garment, i) => {
+    body[FAL_GARMENT_KEYS[i]] = dataUri(garment.bytes, garment.type);
+  });
   let response;
   try {
     response = await fetch(`${base}/${model}`, {
@@ -115,14 +121,19 @@ async function falSwap(env, { personBytes, personType, garmentBytes, garmentType
 }
 
 export async function generateSwap(env, args) {
-  const { personBytes, personType, garmentBytes, garmentType, prompt, size } = args;
+  const { personBytes, personType, prompt, size } = args;
+  const garments = Array.isArray(args.garments)
+    ? args.garments
+    : args.garmentBytes
+      ? [{ bytes: args.garmentBytes, type: args.garmentType }]
+      : [];
   const quality = args.quality === "low" || args.quality === "high" ? args.quality : "medium";
   const paid = Boolean(args.paid);
   const provider = env.GENERATE_PROVIDER === "fal" ? "fal" : "openai";
   if (provider === "fal" && env.FAL_API_KEY && env.FAL_BASE_URL) {
-    return falSwap(env, { personBytes, personType, garmentBytes, garmentType, prompt, paid });
+    return falSwap(env, { personBytes, personType, garments, prompt, paid });
   }
-  const out = await openaiSwap(env, { personBytes, personType, garmentBytes, garmentType, prompt, size, quality });
+  const out = await openaiSwap(env, { personBytes, personType, garments, prompt, size, quality });
   if (provider === "fal" && !out.error) {
     out.note = "Configured provider not fully connected (FAL_API_KEY / FAL_BASE_URL); generated with OpenAI instead.";
   }

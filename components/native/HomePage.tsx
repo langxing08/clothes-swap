@@ -27,6 +27,15 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             title: item.title,
             text: item.body,
           }));
+          if (section.id === "faq") {
+            return (
+              <Section key={section.id} id="faq" title={section.title} lead={section.body}>
+                {content.faq?.length ? (
+                  <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
+                ) : null}
+              </Section>
+            );
+          }
           if (section.id === "start-swapping") {
             return (
               <Closing
@@ -51,11 +60,6 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             </Section>
           );
         })}
-        {content.faq?.length ? (
-          <Section id="faq" title={s.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
-          </Section>
-        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

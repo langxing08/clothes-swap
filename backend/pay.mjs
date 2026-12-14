@@ -12,10 +12,47 @@ import { SESSION_COOKIE } from "./auth.mjs";
 export const LIMITS = {
   anonymous_per_day: 1,
   free_per_month: 30,
-  pro_per_month: 80,
-  studio_per_month: 200,
-  pack_total: 40,
+  starter_per_month: 100,
+  pro_per_month: 250,
+  pack_total: 60,
 };
+
+// The pricing contract's tiers (pricing.md, monetization/1.3): one source of
+// truth for /api/pay/plan and for the over-limit card generate.mjs sends.
+export const PLANS = {
+  free: {
+    label: "Free", price_usd: 0, period: "month", checkout_enabled: false,
+    anonymous_per_day: 1, swaps_per_month: 30, reference_garments: 1, licence: "personal",
+  },
+  starter: {
+    label: "Starter", price_usd: 9.99, period: "month", checkout_enabled: true,
+    swaps_per_month: 100, reference_garments: 3, licence: "commercial", queue: "priority",
+    intro_offer: { offer_id: "starter-intro", price_usd: 4.99, period: "first_month", new_customers_only: true },
+  },
+  "starter-annual": {
+    label: "Starter yearly", price_usd: 109, period: "year", monthly_equivalent_usd: 9.08, checkout_enabled: true,
+    swaps_per_month: 100, reference_garments: 3, licence: "commercial", queue: "priority",
+  },
+  pro: {
+    label: "Pro", price_usd: 25.99, period: "month", checkout_enabled: true,
+    swaps_per_month: 250, reference_garments: 6, licence: "commercial", queue: "first",
+  },
+  "pro-annual": {
+    label: "Pro yearly", price_usd: 269, period: "year", monthly_equivalent_usd: 22.42, checkout_enabled: true,
+    swaps_per_month: 250, reference_garments: 6, licence: "commercial", queue: "first",
+  },
+  "pack-60": {
+    label: "60 Swap Pack", price_usd: 12.99, period: "one_time", checkout_enabled: true,
+    swaps: 60, reference_garments: 3, licence: "commercial",
+  },
+};
+
+/** Reference garments a tier may send with one swap (the sold entitlement). */
+export function refLimitFor(tier) {
+  if (tier === "pro" || tier === "pro-annual") return 6;
+  if (tier === "starter" || tier === "starter-annual" || tier === "pack-60") return 3;
+  return 1;
+}
 
 export function salesAllowed(env) {
   return String(env.PUBLIC_SALES_ALLOWED ?? "true").toLowerCase() === "true";
@@ -75,16 +112,37 @@ export async function handlePay(request, env, url, path) {
 async function planInfo(request, env) {
   const { subjectFor } = await import("./auth.mjs");
   const { subject, tier, anon } = await subjectFor(request, env);
-  const remaining = {};
+  const paidTier = await entitlementTier(env, subject);
+  const used = {};
   if (anon) {
-    if (subject) remaining.daily = Math.max(0, LIMITS.anonymous_per_day - (await getCount(env.DB, subject, "daily", dayKey())));
-    else remaining.daily = LIMITS.anonymous_per_day;
+    used.daily = subject ? await getCount(env.DB, subject, "daily", dayKey()) : 0;
   } else {
-    remaining.monthly = Math.max(0, LIMITS.free_per_month - (await getCount(env.DB, subject, "monthly", monthKey())));
-    const pack = Math.max(0, LIMITS.pack_total - (await getCount(env.DB, subject, "pack", "pack")));
-    if (pack > 0) remaining.pack = pack;
+    used.month = await getCount(env.DB, subject, "monthly", monthKey());
+    const pack = await getCount(env.DB, subject, "pack", "pack");
+    if (pack > 0) used.pack = pack;
   }
-  return json({ tier, remaining, limits: LIMITS });
+  return json({
+    paid: Boolean(paidTier),
+    plan: paidTier || null,
+    tier,
+    limits: { ...LIMITS, free_per_month: LIMITS.free_per_month, anonymous_per_day: LIMITS.anonymous_per_day },
+    used,
+    plans: PLANS,
+  });
+}
+
+/** The buyer's active entitlement (a pack or subscription the webhook granted). */
+async function entitlementTier(env, subject) {
+  if (!subject || subject.startsWith("anon:")) return null;
+  try {
+    const row = await env.DB
+      .prepare("SELECT tier FROM entitlements WHERE google_sub = ?1 AND (period_end IS NULL OR period_end > ?2) ORDER BY period_end DESC LIMIT 1")
+      .bind(subject, new Date().toISOString())
+      .first();
+    return row?.tier || null;
+  } catch {
+    return null; // the entitlements table arrives with the selling migration
+  }
 }
 
 async function webhook(request, env) {

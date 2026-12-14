@@ -1,6 +1,6 @@
 {
   "title": "Clothes Swap Pricing – Free Daily Swaps & Paid Plans",
-  "description": "Start free: one swap a day with no account, 30 a month signed in. Starter and Pro add monthly swaps, reference garments and a commercial licence.",
+  "description": "Start free: one swap a day with no account needed. Starter and Pro add monthly swaps, reference garments and a commercial licence.",
   "h1": "Clothes Swap pricing",
   "heroText": "Plans for people who try on clothes once, and for people who produce outfit photos every week.",
   "ctas": [
@@ -22,11 +22,11 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Every swap on every plan downloads at 1024×1024 with no watermark.",
+      "body": "Every swap on every plan downloads at 1024 px on the short edge with no watermark.",
       "items": [
         {
           "title": "Free",
-          "body": "Try it without an account: 1 swap a day, or 30 a month with a free Google sign-in. Watermark-free downloads, personal use."
+          "body": "Try it without an account: 1 swap a day, and the meter resets the next day. Watermark-free downloads, personal use."
         },
         {
           "title": "Starter",
@@ -62,7 +62,7 @@
           {
             "cells": [
               "Free",
-              "30/mo signed in (1/day anonymous)",
+              "1 swap a day (no account)",
               "1",
               "Personal",
               "Standard"
@@ -137,8 +137,8 @@
     },
     {
       "id": "trust",
-      "title": "Checkout",
-      "body": "Secure checkout by card, Apple Pay or Google Pay. Cancel anytime."
+      "title": "When checkout opens",
+      "body": "Buying stays paused while payment setup finishes. When it opens, checkout runs hosted — card, Apple Pay or Google Pay — and you can cancel anytime."
     }
   ],
   "faq": [
@@ -156,7 +156,7 @@
     },
     {
       "question": "What happens if I run out of swaps mid-month?",
-      "answer": "The meter beside the Generate button always shows what you have left. When it reaches zero you can wait for the reset, or move up a plan — the new allowance is available as soon as checkout completes."
+      "answer": "The line under the swap card always shows what you have left. When it reaches zero you can wait for the reset, or move up a plan — the new allowance is available as soon as checkout completes."
     }
   ],
   "schema": {
