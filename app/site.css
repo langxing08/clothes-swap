@@ -224,6 +224,14 @@
   outline-offset: 2px;
 }
 
+/* One alignment per component (post-launch review): the hero kit centres the
+   tool's action row and its hint, while the tool's own copy (group labels,
+   sliders, hints) reads left — so the action reads left too. */
+.ss-hero-tool .ss-tool .ss-action {
+  align-items: flex-start;
+  text-align: left;
+}
+
 /* Photo drop zone internals and the chosen photo's preview. */
 .ss-drop {
   min-height: 148px;
@@ -398,7 +406,9 @@
   min-height: 44px;
 }
 
-/* Sliders in the folded options: label, track, and the value as text. */
+/* Sliders in the folded options: label, track, and the value as text.
+   The value column hugs its short number instead of a fixed 64px, so the
+   label keeps room for its words on a narrow phone (post-launch review). */
 .cs-sliders {
   display: flex;
   flex-direction: column;
@@ -406,7 +416,7 @@
 }
 .cs-sliders label {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-3xs-2xs);
   align-items: center;
 }

@@ -345,21 +345,10 @@
           "children": [
             {
               "type": "group",
-              "span": 7,
+              "span": 12,
               "children": [
                 {
                   "type": "prose",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "the fitting-room photograph as an attributed figure, arch-to",
                   "source": "how-it-works"
                 }
               ]
@@ -556,21 +545,10 @@
             "children": [
               {
                 "type": "group",
-                "span": 7,
+                "span": 12,
                 "children": [
                   {
                     "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "the fitting-room photograph as an attributed figure, arch-to",
                     "source": "how-it-works"
                   }
                 ]

@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap – Change Clothes in a Photo Free | Clothes Swap",
   "description": "Swap clothes on your own photo with AI. Upload a photo, pick an outfit, and download the result – one free swap a day, no sign-up before your first photo.",
   "h1": "AI Clothes Swap",
-  "heroText": "Upload a photo of yourself, choose the outfit from a preset, a garment photo, or a short description, and this AI clothes swap returns a realistic photo of you wearing it, ready to download. Your first swap is free and needs no account: one swap a day without signing in, 30 a month once you do. Results download in full resolution with no watermark, on every plan. When you need more swaps, the [pricing page](/pricing/) lists the plans.",
+  "heroText": "Upload a photo of yourself, choose the outfit from a preset, a garment photo, or a short description, and this AI clothes swap returns a realistic photo of you wearing it, ready to download. Your first swap is free and needs no account, and results download in full resolution with no watermark, on every plan. When you need more swaps, the [pricing page](/pricing/) lists the plans.",
   "ctas": [
     {
       "label": "Swap my clothes",
@@ -21,7 +21,7 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Drop in a JPG, PNG or WebP photo of one person facing the camera — up to 15 MB. Clear, front-facing photos swap best.",
+          "body": "Drop in a JPG, PNG or WebP photo of one person facing the camera — up to 15 MB.",
           "title": "Upload a photo"
         },
         {
@@ -33,7 +33,7 @@
           "title": "Watch the swap run"
         },
         {
-          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one — and the result stays downloadable for exactly as long as the [privacy policy](/privacy/) states. Press Swap again to try another outfit on the same photo.",
+          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one. Your photo stays loaded, so you can press Swap again and try another outfit without uploading it twice.",
           "title": "Download the result"
         }
       ],
@@ -71,7 +71,7 @@
           "title": "Your photo stays yours"
         },
         {
-          "body": "Every swap runs on this site's server with an AI clothes changer model. Your photo travels to the server for the request and nowhere else; results wait behind a private link, then are deleted — the [privacy policy](/privacy/) states for how long.",
+          "body": "Every swap runs on this site's server with an AI clothes changer model ([OpenAI's gpt-image-1](https://platform.openai.com/docs/models/gpt-image-1), the same model family you can read about on OpenAI's own site). Your photo travels to the server for the request and nowhere else; results wait behind a private link, then are deleted — the [privacy policy](/privacy/) states for how long.",
           "title": "Where it runs"
         },
         {

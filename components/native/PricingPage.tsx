@@ -136,16 +136,21 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     </tr>
                   </thead>
                   <tbody>
-                    {(table.rows ?? []).map((row, rowIndex) => (
-                      <tr key={row.label ?? rowIndex}>
-                        <th scope="row">{row.label}</th>
-                        {(row.cells ?? []).map((cell, index) => (
-                          <td key={index} className={index === 1 ? "cs-col-featured" : undefined}>
-                            {inline(cell)}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
+                    {(table.rows ?? []).map((row, rowIndex) => {
+                      // The approved copy keeps the row label in cells[0]; render it as the row heading
+                      // so the header's columns (label column first) and each row's cells line up.
+                      const cells = row.cells ?? [];
+                      return (
+                        <tr key={row.label ?? cells[0] ?? rowIndex}>
+                          <th scope="row">{row.label ?? cells[0]}</th>
+                          {cells.slice(1).map((cell, index) => (
+                            <td key={index} className={index === 1 ? "cs-col-featured" : undefined}>
+                              {inline(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
                 </div>

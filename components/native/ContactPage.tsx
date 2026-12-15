@@ -31,7 +31,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
             </div>
             <div className="cs-contact-aside">
               {whatToWrite ? (
-                <div>
+                <div id="what-to-write">
                   <h2>{whatToWrite.title}</h2>
                   <p>{inline(whatToWrite.body)}</p>
                   <ul className="cs-write-list">
@@ -45,13 +45,13 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
                 </div>
               ) : null}
               {whatToInclude ? (
-                <div>
+                <div id="what-to-include">
                   <h2>{whatToInclude.title}</h2>
                   <p>{inline(whatToInclude.body)}</p>
                 </div>
               ) : null}
               {limits ? (
-                <div className="cs-contact-limits">
+                <div id="limits" className="cs-contact-limits">
                   <h2>{limits.title}</h2>
                   <p>{inline(limits.body)}</p>
                 </div>
