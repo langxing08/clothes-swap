@@ -97,6 +97,13 @@
   text-align: left;
   justify-self: start;
 }
+/* A section-level page h1 sits one step below the kit default (step-4 ≈ 44px
+   dwarfed the 18px copy, post-launch A23): the hero's own size (step-3) keeps
+   the title and its lead in proportion. Shared rule, so every page's h1 and
+   its copy keep the same relationship. */
+:where(.ss-section .ss-head > h1) {
+  font-size: var(--step-3);
+}
 .ss-hero-intro {
   max-width: 62ch;
 }
