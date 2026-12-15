@@ -120,6 +120,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
           <Section id="comparison" title={comparison.title} lead={comparison.body}>
             {table ? (
               <>
+                <div className="ss-scroll">
                 <table>
                   <thead>
                     <tr>
@@ -147,6 +148,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     ))}
                   </tbody>
                 </table>
+                </div>
                 {observedAt ? (
                   <p className="cs-checked">
                     {s.pricing.factsChecked}{" "}

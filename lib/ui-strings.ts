@@ -52,7 +52,7 @@ export const en = {
     workingTitle: "Swapping your outfit",
     stages: ["Reading your photo", "Preparing the outfit", "Generating the swap", "Finishing the photo"],
     workingMeta: "Takes about 30–60 seconds. Keep this tab open — the swap runs on the server.",
-    privacyLine: "Photos upload to this site's server, never publish, and delete when the swap finishes — the switch keeps a copy for 7 days.",
+    privacyLine: "Photos upload to this site's server, never publish, and delete when the swap finishes — what the switch keeps is set out in the [privacy policy](/privacy/).",
     mirrorTitle: "Your swapped photo",
     mirrorEmpty: "The result lands here — same person, new outfit.",
     download: "Download PNG",
