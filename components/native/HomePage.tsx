@@ -56,6 +56,9 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
+        <p className="cs-checked cs-related">
+          Already have a photo? Copy one of the <a href="/prompts/">AI clothes swap prompts</a> and paste it into the tool above.
+        </p>
         {content.factsChecked ? (
           <p className="cs-checked">
             {content.factsLabel}{" "}
