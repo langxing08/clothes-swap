@@ -1,5 +1,5 @@
 {
-  "title": "Clothes Swap Pricing – Free Credits & Paid Plans",
+  "title": "AI Clothes Swap Pricing – Free Credits & Paid Plans",
   "description": "One free swap a day without an account, 30 a month signed in, and paid plans from $10 a month. See exactly what each Clothes Swap plan includes.",
   "h1": "Clothes Swap pricing",
   "heroText": "Plans for everyone from a curious first swap to a daily habit. Every plan downloads results in full resolution with no watermark.",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Pro – $4 for your first month, then $10/mo",
-          "body": "80 swaps every month and priority on busy days. New customers pay $4 for the first month (regular price $10), then $10/mo. Cancel anytime."
+          "body": "80 swaps every month and priority on busy days. Cancel anytime; the billing questions below explain the first month."
         },
         {
           "title": "Pro yearly – $8.33/mo",
@@ -39,7 +39,7 @@
         },
         {
           "title": "Studio yearly – $18.33/mo",
-          "body": "The same 200 swaps and first place in the queue, save 17% against paying monthly. Billed $220 yearly."
+          "body": "The same 200 swaps and first place in the queue. Billed $220 yearly — one charge that covers the whole year, with nothing to renew monthly."
         },
         {
           "title": "40 Swap Pack – $10 once",
@@ -69,8 +69,7 @@
               "$22/mo"
             ],
             "status": "working",
-            "recordKey": "row-price",
-            "observedAt": "2026-12-13"
+            "recordKey": "row-price"
           },
           {
             "cells": [
@@ -80,8 +79,7 @@
               "$220/yr ($18.33/mo)"
             ],
             "status": "working",
-            "recordKey": "row-annual",
-            "observedAt": "2026-12-13"
+            "recordKey": "row-annual"
           },
           {
             "cells": [
@@ -91,8 +89,7 @@
               "200/mo"
             ],
             "status": "working",
-            "recordKey": "row-swaps",
-            "observedAt": "2026-12-13"
+            "recordKey": "row-swaps"
           },
           {
             "cells": [
@@ -102,8 +99,7 @@
               "First place"
             ],
             "status": "working",
-            "recordKey": "row-queue",
-            "observedAt": "2026-12-13"
+            "recordKey": "row-queue"
           },
           {
             "cells": [
@@ -113,8 +109,7 @@
               "Allowance resets"
             ],
             "status": "working",
-            "recordKey": "row-expiry",
-            "observedAt": "2026-12-13"
+            "recordKey": "row-expiry"
           }
         ]
       }

@@ -2,8 +2,6 @@
   "title": "AI Clothes Swap – Change Clothes in a Photo Free | Clothes Swap",
   "description": "Swap clothes on your own photo with AI. Upload a photo, pick an outfit, and download the result – one free swap a day, no sign-up before your first photo.",
   "h1": "AI Clothes Swap",
-  "factsLabel": "Page facts checked",
-  "factsChecked": "2026-12-14",
   "heroText": "Upload a photo of yourself, choose the outfit from a preset, a garment photo, or a short description, and this AI clothes swap returns a realistic photo of you wearing it, ready to download. Your first swap is free and needs no account: one swap a day without signing in, 30 a month once you do. Results download in full resolution with no watermark, on every plan. When you need more swaps, the [pricing page](/pricing/) lists the plans.",
   "ctas": [
     {
@@ -19,23 +17,23 @@
   ],
   "sections": [
     {
-      "body": "Clothes Swap works in four steps, from a photo you already have on your phone. The tool walks you through them in one place: it names its stages and counts the seconds while the swap runs on the server, and the result lands just below. Most swaps finish in about 30–60 seconds.",
+      "body": "Clothes Swap works in four steps, from a photo you already have on your phone. The tool walks you through them in one place — most swaps finish in about 30–60 seconds.",
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Drop in a JPG, PNG or WebP photo of one person facing the camera — up to 15 MB. Clear, front-facing photos swap best; strong shadows or a cropped body weaken the result. The upload box shows a small preview so you can check the photo the tool will use.",
+          "body": "Drop in a JPG, PNG or WebP photo of one person facing the camera — up to 15 MB. Clear, front-facing photos swap best.",
           "title": "Upload a photo"
         },
         {
-          "body": "Pick a preset from the list — eight outfits in two groups: Dress, Blouse, Skirt and Gown under Female; T-shirt, Hoodie, Jacket and Suit under Male — or use the Custom group below it: upload a photo of the garment, or describe it in your own words (400 characters at most). Any combination works: a garment photo sets the outfit, and a description adds a style note on top.",
+          "body": "Pick a preset — eight outfits in Female and Male groups — or use Custom: upload a garment photo, or describe it in your own words (400 characters at most).",
           "title": "Choose the outfit"
         },
         {
-          "body": "Press Generate swap and the tool names its stages — reading your photo, preparing the outfit, generating the swap, finishing the photo — with the seconds counted beside them. A swap that stalls stops itself after four minutes, and a failed swap never uses your allowance.",
+          "body": "Press Generate swap and the tool names its stages with the seconds counted beside them. A swap that stalls stops itself after four minutes, and a failed swap never uses your allowance.",
           "title": "Watch the swap run"
         },
         {
-          "body": "The finished photo arrives as a before/after slider below the progress bar. Download PNG saves it in full resolution with no watermark — a free swap downloads exactly like a paid one — and it stays downloadable for 7 days. Press Swap again to try a different outfit on the same photo.",
+          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one — and it stays downloadable for 7 days. Press Swap again to try another outfit on the same photo.",
           "title": "Download the result"
         }
       ],
