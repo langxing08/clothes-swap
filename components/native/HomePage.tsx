@@ -24,6 +24,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
           <ClothesSwapTool strings={s} />
         </HeroTool>
+        {content.trustBar?.length ? (
+          <ul className="cs-trust">
+            {content.trustBar.map((line, index) => (
+              <li key={`trust-${index}`}>{line}</li>
+            ))}
+          </ul>
+        ) : null}
         {flow.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
             key: `${section.id}-${index}`,
@@ -36,7 +43,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               id={section.id}
               title={section.title}
               lead={section.body}
-              band={section.id === "privacy-note" ? true : undefined}
+              band={section.id === "privacy-note" || section.id === "who-its-for" ? true : undefined}
             >
               {section.id === "how-it-works" ? <HowFigure /> : null}
               {items.length ? (

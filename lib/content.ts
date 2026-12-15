@@ -73,6 +73,8 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
+  // The short trust facts rendered as one strip right under the hero tool.
+  trustBar?: string[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
@@ -193,6 +195,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
+    trustBar: page.trustBar?.map((line) => sanitizeProse(line)).filter(Boolean),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };
 }

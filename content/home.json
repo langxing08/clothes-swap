@@ -15,6 +15,13 @@
       "primary": false
     }
   ],
+  "trustBar": [
+    "Private upload: your photo is never published and is auto-deleted within 7 days.",
+    "Every download is full resolution, with no watermark.",
+    "One free swap a day, no account needed."
+  ],
+  "factsLabel": "Page facts checked",
+  "factsChecked": "2026-12-14",
   "sections": [
     {
       "body": "Clothes Swap works in four steps, from a photo you already have on your phone. The tool walks you through them in one place — most swaps finish in about 30–60 seconds.",
@@ -33,11 +40,49 @@
           "title": "Watch the swap run"
         },
         {
-          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one. Your photo stays loaded, so you can press Swap again and try another outfit without uploading it twice.",
+          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one. The tool keeps your photo loaded in your browser, so you can press Swap again and try another outfit without uploading it twice.",
           "title": "Download the result"
         }
       ],
       "title": "How it works"
+    },
+    {
+      "body": "One swap can dress you head to toe. Describe the whole look in a single line, top, bottom, shoes and accessories, and the tool replaces all of it in one pass.",
+      "id": "whole-outfit",
+      "items": [
+        {
+          "body": "Type it into Custom: \"a cream knit sweater, straight-leg jeans, white sneakers and a tan belt\". One swap applies every piece together, so the outfit reads as one look.",
+          "title": "The full look in one line"
+        },
+        {
+          "body": "The 400-character description works like any other outfit input: it can name several garments in one go, and a garment photo can still be added beside it.",
+          "title": "Built on the describe-it path"
+        },
+        {
+          "body": "Because the pieces land together, colour and proportion stay consistent across the whole outfit. No stitching four separate swaps together yourself.",
+          "title": "One result to judge"
+        }
+      ],
+      "title": "Swap a whole outfit at once"
+    },
+    {
+      "body": "Skip the browsing: write what the occasion needs and let the swap do it. \"Beach vacation outfit\", \"black-tie gala gown\", \"smart-casual office look\": a sentence is the whole input.",
+      "id": "describe-occasion",
+      "items": [
+        {
+          "body": "Name the occasion and the tool reads it as the outfit brief: the fabrics, colours and cut that fit the setting you describe.",
+          "title": "Describe it, get it"
+        },
+        {
+          "body": "The swap keeps your face, hair and pose exactly as in the photo, so the described look lands on you in the picture you already have.",
+          "title": "Your photo stays your photo"
+        },
+        {
+          "body": "Not sure how to phrase it? Copy one of the [AI clothes swap prompts](/prompts/), occasion and garment lines written for this tool, and paste it straight into Custom.",
+          "title": "Ready-made lines to copy"
+        }
+      ],
+      "title": "Change the outfit, just by describing it"
     },
     {
       "body": "An outfit swap answers one question: how does this look on me?",
@@ -63,11 +108,30 @@
       "title": "What people use it for"
     },
     {
+      "body": "One tool, three jobs people actually bring to it.",
+      "id": "who-its-for",
+      "items": [
+        {
+          "body": "Put your catalog on one consistent model: swap each product's garment onto the same photo, so every listing shot matches without a reshoot.",
+          "title": "Online sellers"
+        },
+        {
+          "body": "Test looks on your own photo before the shoot. Try five outfits in less time than one change of clothes takes.",
+          "title": "Social creators"
+        },
+        {
+          "body": "See an outfit on yourself before you buy it, using the shop's product photo as the garment reference.",
+          "title": "Shoppers"
+        }
+      ],
+      "title": "Who it is for"
+    },
+    {
       "body": "Photo privacy is part of the job, not an afterthought.",
       "id": "privacy-note",
       "items": [
         {
-          "body": "Your photo is used to make your result. A copy is kept only to test and improve the tool's quality, and the switch beside the upload control decides: switch it off and the photo is deleted as soon as your swap finishes. Either way, it is never published.",
+          "body": "Your photo is used to make your result, and it is never published. Copies are deleted automatically within 7 days. The [privacy policy](/privacy/) states the details.",
           "title": "Your photo stays yours"
         },
         {
@@ -103,6 +167,18 @@
     {
       "question": "What if a result looks wrong?",
       "answer": "Clear, front-facing photos of one person give the best results. If a swap still comes out badly, send what you uploaded and what you expected through the [contact page](/contact/) and it will be looked at."
+    },
+    {
+      "question": "Can I change several garments at once?",
+      "answer": "Yes. Use Custom and describe the whole outfit in one sentence, top, bottom, shoes and accessories, and one swap applies all of it together. A garment photo can still be added beside the description."
+    },
+    {
+      "question": "Can I change the background or the pose?",
+      "answer": "No. The swap keeps your photo's pose, background and lighting exactly as they are, so the result stays true to the picture you uploaded; only the clothing changes. That keeps the photo recognisably you, in your own setting."
+    },
+    {
+      "question": "Can I use the results commercially?",
+      "answer": "Yes, on the paid plans, which cover commercial use such as product and listing photos; the free daily swap is for trying outfits on your own photos. The [terms of use](/terms/) set out the rules in full, and the [pricing page](/pricing/) lists the plans."
     }
   ],
   "schema": {
@@ -154,6 +230,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Clear, front-facing photos of one person give the best results. If a swap still comes out badly, send what you uploaded and what you expected through the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change several garments at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use Custom and describe the whole outfit in one sentence, top, bottom, shoes and accessories, and one swap applies all of it together. A garment photo can still be added beside the description."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change the background or the pose?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The swap keeps your photo's pose, background and lighting exactly as they are, so the result stays true to the picture you uploaded; only the clothing changes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the results commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, on the paid plans, which cover commercial use such as product and listing photos; the free daily swap is for trying outfits on your own photos. The terms of use set out the rules in full."
             }
           }
         ]
