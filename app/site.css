@@ -780,6 +780,12 @@
 .cs-col-featured {
   background: var(--surface-alt);
 }
+/* The comparison table reads on a phone too: each column keeps a phrase-wide
+   minimum (inside the page's .ss-scroll the table scrolls instead of
+   squeezing every cell to a few characters a line). */
+.ss-scroll > table :where(th, td) {
+  min-inline-size: 7rem;
+}
 
 /* Contact: the form in its panel beside the guidance column. */
 .cs-contact-row {
