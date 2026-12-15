@@ -767,9 +767,11 @@
   color: var(--text-quiet);
   max-width: 70ch;
 }
-.cs-checked {
+.cs-checked,
+.cs-related {
   font-size: var(--step--1);
   color: var(--text-quiet);
+  max-width: 70ch;
 }
 .ss-plan-price s {
   color: var(--text-quiet);

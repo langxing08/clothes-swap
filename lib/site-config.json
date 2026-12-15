@@ -210,6 +210,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/prompts/",
+      "contentKey": "prompts",
+      "role": "guide",
+      "title": "AI Clothes Swap Prompts: Free Copy-Paste Templates",
+      "description": "Copy-paste AI clothes swap prompts for outfit changes, virtual try-on previews and style variations. Ready-made templates to try free in Clothes Swap, no sign-up.",
+      "index": true,
+      "navLabel": "Prompts",
+      "lastModified": "2026-12-15",
+      "canonical": "/prompts/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Prompts",
+      "href": "/prompts/"
     }
   ],
   "navGroups": [],
@@ -924,6 +939,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Prompts",
+          "href": "/prompts/"
         }
       ]
     },
