@@ -12,7 +12,7 @@
 // tracked as paywall_shown with sells: false.
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Dropzone, Field, PrimaryAction, ToolFrame } from "../Layout";
+import { Dropzone, Field, inline, PrimaryAction, ToolFrame } from "../Layout";
 import type { Point } from "../Layout";
 import { track } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -367,33 +367,6 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
         </div>
       </div>
 
-      <div className="cs-custom">
-      <div className="cs-field" aria-describedby="custom-group">
-        <p className="cs-group-label" id="custom-group">{s.tool.customGroupLabel}</p>
-        <div className="cs-garment-row">
-          <label className="ss-file cs-preset cs-preset-garment">
-            <input
-              className="ss-file-input"
-              type="file"
-              name="garfile"
-              data-tool-input="garfile"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(event) => onGarmentPicked(event.target.files)}
-            />
-            {garFile ? s.tool.changeGarment : s.tool.garmentLabel}
-          </label>
-          {garUrl ? <img className="cs-drop-thumb" src={garUrl} alt="The garment image you chose" /> : null}
-          {garFile ? <span className="cs-hint">{garFile.name}</span> : <span className="cs-hint">{s.tool.garmentHint}</span>}
-        </div>
-      </div>
-
-      <div className="cs-field">
-        <label className="cs-field-label" htmlFor="prompt">{s.tool.promptLabel}</label>
-        <textarea id="prompt" name="prompt" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
-        <span className="cs-hint">{s.tool.promptHint}</span>
-      </div>
-      </div>
-
       <div className="capability-actions">
       <PrimaryAction
         className="primary"
@@ -488,18 +461,50 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     </div>
   );
 
+  // The custom-outfit inputs sit with the sliders behind "More options": the
+  // first screen shows the decisions that matter — photo, preset, run.
+  const custom = (
+    <div className="cs-custom">
+      <div className="cs-field" aria-describedby="custom-group">
+        <p className="cs-group-label" id="custom-group">{s.tool.customGroupLabel}</p>
+        <div className="cs-garment-row">
+          <label className="ss-file cs-preset cs-preset-garment">
+            <input
+              className="ss-file-input"
+              type="file"
+              name="garfile"
+              data-tool-input="garfile"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(event) => onGarmentPicked(event.target.files)}
+            />
+            {garFile ? s.tool.changeGarment : s.tool.garmentLabel}
+          </label>
+          {garUrl ? <img className="cs-drop-thumb" src={garUrl} alt="The garment image you chose" /> : null}
+          {garFile ? <span className="cs-hint">{garFile.name}</span> : <span className="cs-hint">{s.tool.garmentHint}</span>}
+        </div>
+      </div>
+
+      <div className="cs-field">
+        <label className="cs-field-label" htmlFor="prompt">{s.tool.promptLabel}</label>
+        <textarea id="prompt" name="prompt" rows={2} placeholder={s.tool.promptPlaceholder} value={prompt} onChange={(event) => setPrompt(event.target.value)} />
+        <span className="cs-hint">{s.tool.promptHint}</span>
+      </div>
+    </div>
+  );
+
   const sliders = (
     <div className="cs-sliders">
       {sliderRow("sc", s.tool.sliders.sc.label, s.tool.sliders.sc.hint, 30, 160, sc, setSc)}
       {sliderRow("vy", s.tool.sliders.vy.label, s.tool.sliders.vy.hint, 10, 90, vy, setVy)}
       {sliderRow("op", s.tool.sliders.op.label, s.tool.sliders.op.hint, 40, 100, op, setOp)}
+      {custom}
     </div>
   );
 
   return (
     <div data-capability="clothes-swap" data-operation="swap" data-state={state}>
       <ToolFrame id="swap" label={s.tool.regionLabel} state={state} error={phase === "error" ? errorCode || "error" : undefined} input={input} result={mirror} options={sliders} optionsLabel={s.tool.moreOptions} />
-      <p className="cs-smallprint">{s.tool.privacyLine} {s.tool.allowanceLine}</p>
+      <p className="cs-smallprint">{inline(s.tool.privacyLine)} {inline(s.tool.allowanceLine)}</p>
     </div>
   );
 }

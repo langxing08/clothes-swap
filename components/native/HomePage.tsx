@@ -13,6 +13,8 @@ import type { NativeRouteProps } from "./registry";
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
   const sections = content.sections ?? [];
+  const closing = sections.find((section) => section.id === "start-swapping");
+  const flow = sections.filter((section) => section.id !== "start-swapping");
   const cta = content.ctas?.[0];
   return (
     <>
@@ -21,23 +23,12 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
           <ClothesSwapTool strings={s} />
         </HeroTool>
-        {sections.map((section) => {
+        {flow.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
             key: `${section.id}-${index}`,
             title: item.title,
             text: item.body,
           }));
-          if (section.id === "start-swapping") {
-            return (
-              <Closing
-                key={section.id}
-                id={section.id}
-                title={section.title}
-                line={section.body}
-                action={<a className="ss-primary" href="#swap-tool">{cta?.label ?? s.tool.primaryReady}</a>}
-              />
-            );
-          }
           return (
             <Section
               key={section.id}
@@ -45,17 +36,12 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               title={section.title}
               lead={section.body}
               band={section.id === "privacy-note" ? true : undefined}
-              aside={section.id === "how-it-works" ? <HowFigure /> : undefined}
             >
+              {section.id === "how-it-works" ? <HowFigure /> : null}
               {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
             </Section>
           );
         })}
-        {content.faq?.length ? (
-          <Section id="faq" title={s.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
-          </Section>
-        ) : null}
         <p className="cs-checked cs-related">
           Already have a photo? Copy one of the <a href="/prompts/">AI clothes swap prompts</a> and paste it into the tool above.
         </p>
@@ -66,6 +52,19 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               {new Date(`${content.factsChecked}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
             </time>
           </p>
+        ) : null}
+        {content.faq?.length ? (
+          <Section id="faq" title={s.faqTitle}>
+            <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={<a className="ss-primary" href="#swap-tool">{cta?.label ?? s.tool.primaryReady}</a>}
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />

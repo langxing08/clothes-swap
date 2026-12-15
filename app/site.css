@@ -844,3 +844,6 @@
   color: var(--text-quiet);
   margin: 0 0 8px;
 }
+
+/* Reading prose keeps one measure (45-90 characters a line) in every section flow. */
+.ss-flow > :where(p, ul, ol) { max-inline-size: var(--ss-measure, 80ch); }

@@ -33,7 +33,7 @@
           "title": "Watch the swap run"
         },
         {
-          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one — and it stays downloadable for 7 days. Press Swap again to try another outfit on the same photo.",
+          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one — and the result stays downloadable for exactly as long as the [privacy policy](/privacy/) states. Press Swap again to try another outfit on the same photo.",
           "title": "Download the result"
         }
       ],
@@ -67,11 +67,11 @@
       "id": "privacy-note",
       "items": [
         {
-          "body": "Your photo is used to make your result. A copy is kept for at most 7 days to test and improve the tool's quality — the switch beside the upload control decides: switch it off and the photo is deleted as soon as your swap finishes. Either way, it is never published.",
+          "body": "Your photo is used to make your result. A copy is kept only to test and improve the tool's quality, and the switch beside the upload control decides: switch it off and the photo is deleted as soon as your swap finishes. Either way, it is never published.",
           "title": "Your photo stays yours"
         },
         {
-          "body": "Every swap runs on this site's server with an AI clothes changer model. Your photo travels to the server for the request and nowhere else; results wait behind a private link for 7 days, then are deleted.",
+          "body": "Every swap runs on this site's server with an AI clothes changer model. Your photo travels to the server for the request and nowhere else; results wait behind a private link, then are deleted — the [privacy policy](/privacy/) states for how long.",
           "title": "Where it runs"
         },
         {
