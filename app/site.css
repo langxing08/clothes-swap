@@ -692,6 +692,12 @@
   font-size: var(--step--1);
   color: var(--text-quiet);
 }
+/* The drawn icon beside each use-case point (HomeFigures' UseCaseList). */
+.cs-point-icon > svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
 
 /* Footer: the config's groups as columns, the note as smallprint. */
 .ss-footer {

@@ -8,6 +8,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { ClothesSwapTool } from "./ClothesSwapTool";
 import { HowFigure } from "./HowFigure";
+import { AllowanceTable, PrivacyFigure, SwapGlance, UseCaseList } from "./HomeFigures";
 import type { NativeRouteProps } from "./registry";
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
@@ -38,7 +39,11 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               band={section.id === "privacy-note" ? true : undefined}
             >
               {section.id === "how-it-works" ? <HowFigure /> : null}
-              {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
+              {items.length ? (
+                section.id === "use-cases" ? <UseCaseList items={items} /> : <Points items={items} ordered={Boolean(section.steps)} />
+              ) : null}
+              {section.id === "how-it-works" ? <SwapGlance /> : null}
+              {section.id === "privacy-note" ? <PrivacyFigure /> : null}
             </Section>
           );
         })}
@@ -55,6 +60,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         ) : null}
         {content.faq?.length ? (
           <Section id="faq" title={s.faqTitle}>
+            <AllowanceTable />
             <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
