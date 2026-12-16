@@ -2,7 +2,7 @@
 // line as the tool's title, the working tool, one line under it), then the
 // approved sections in content/home.json's order, the closing back to the
 // tool, and the FAQ. Every word below the tool is the approved copy.
-import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
+import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -25,6 +25,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
           <ClothesSwapTool strings={s} />
         </HeroTool>
+        <p className="cs-smallprint">{inline(s.tool.privacyLine)} {inline(s.tool.allowanceLine)}</p>
         <ul className="cs-trust">
           <li>Free to try — one swap a day, no account or sign-up</li>
           <li>Results in under a minute</li>

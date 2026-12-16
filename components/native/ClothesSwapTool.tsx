@@ -504,7 +504,6 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   return (
     <div data-capability="clothes-swap" data-operation="swap" data-state={state}>
       <ToolFrame id="swap" label={s.tool.regionLabel} state={state} error={phase === "error" ? errorCode || "error" : undefined} input={input} result={mirror} options={sliders} optionsLabel={s.tool.moreOptions} />
-      <p className="cs-smallprint">{inline(s.tool.privacyLine)} {inline(s.tool.allowanceLine)}</p>
     </div>
   );
 }
