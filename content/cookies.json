@@ -1,25 +1,40 @@
 {
   "title": "Cookie Policy — Clothes Swap",
-  "description": "Cookie Policy for Clothes Swap: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Clothes Swap. Practices change only after this page is updated.",
+  "description": "How Clothes Swap uses cookies and local storage on your device, and how to control or clear them in your own browser.",
+  "h1": "Cookie policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "Clothes Swap keeps a very small footprint. The free outfit swap runs in your browser: you upload a photo, choose an outfit, and get the result without the page sending either to a server. Your photo, the reference garment and the finished picture stay on your own device, and the tool needs no account or tracking cookie to work."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "how-it-works-on-your-device",
+      "title": "Local storage for the tool",
+      "body": "To make the tool work, the page stores a few entries in your browser's local storage: your preferences between visits, and, briefly, the working files for the swap you are running. That covers photo privacy in practice: your picture and the garment you choose never leave your device during a free swap. Clear them any time from your browser settings, and the tool will still work the next time you visit."
+    },
+    {
+      "id": "cloud-requests",
+      "title": "When a request leaves your device",
+      "body": "A paid cloud request sends your input to our server to process it, the same as any online shopping or virtual try on service. That transfer is handled by the server and standard security headers, not by cookies, and no photo is kept for advertising. For how uploads are handled, read our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every major browser lets you block or delete cookies and site data. Blocking strictly necessary storage may prevent the tool from remembering your settings, but the free swap itself does not depend on any tracking cookie."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-13"
+    "url": "https://swaptryon.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }

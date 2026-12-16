@@ -1,148 +1,163 @@
 {
   "title": "AI Clothes Swap Prompts: Free Copy-Paste Templates",
-  "description": "Copy-paste AI clothes swap prompts for outfit changes, virtual try-on previews and style variations. Ready-made templates to try free in Clothes Swap, no sign-up.",
-  "h1": "AI Clothes Swap Prompts: Copy-Paste Templates for Changing Clothes",
-  "heroText": "A good clothes swap prompt says four things: what the new garment is, what it's made of, how it fits, and what must stay the same. Below are ready-made templates built that way — paste one in, swap the bracketed words for your garment, and you have a working prompt.",
+  "description": "Free prompt templates for AI clothes swap results: copy a written outfit, paste it into the tool, and get the look you meant. Plus how to write your own.",
+  "h1": "AI clothes swap prompts to copy and paste",
+  "heroText": "The outfit description is the part you control most in an AI clothes changer. These templates cover the looks people ask for most; copy one, paste it into the tool on the [home page](/), and adjust the details to your own taste.",
   "ctas": [
     {
-      "label": "Try a template free — no sign-up",
+      "label": "Try a prompt now",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "garment-templates",
-      "title": "Prompt templates by garment",
-      "body": "These follow the garment presets in [Clothes Swap](/), so the wording matches what the tool expects. Paste the prompt, replace the color or fit if you like, and keep the keep-face instruction exactly as written. Each one is free to run, with no sign-up.",
-      "items": [
+      "id": "how-to-write",
+      "title": "Write your own",
+      "body": "A good outfit description names the garment, then narrows it. Four moves cover almost every case.",
+      "steps": [
         {
-          "title": "T-shirt",
-          "body": "\"Swap the top for a plain white cotton t-shirt, regular fit. Keep the face, hairstyle and pose exactly as in the original photo, and match the scene's lighting.\" Try it free, no sign-up → [Clothes Swap](/)"
+          "title": "Name the garment",
+          "body": "Say the exact piece: a turtleneck sweater, wide-leg trousers, a midi dress. One garment per swap gives the cleanest result."
         },
         {
-          "title": "Hoodie",
-          "body": "\"Swap the top for a heather-grey fleece hoodie, relaxed fit, hood down. Keep the hands and the background exactly as shot. Match the shadows of the original photo.\" Try it free, no sign-up → [Clothes Swap](/)"
+          "title": "Add fabric and colour",
+          "body": "Linen, wool, satin; forest green, oatmeal, black. Fabric words change how the result drapes more than any other detail."
         },
         {
-          "title": "Suit",
-          "body": "\"Swap the outfit for a navy two-piece suit with a white shirt, slim fit, natural fabric drape. Keep the face, hair and pose identical. Photorealistic, lighting consistent with the original.\" Try it free, no sign-up → [Clothes Swap](/)"
+          "title": "Set the occasion",
+          "body": "Office, summer wedding, gym, street. An occasion anchors the whole look so the pieces match each other."
+        },
+        {
+          "title": "Check and adjust",
+          "body": "If the result drifts from your words, cut detail before adding more. Shorter descriptions drift less."
         }
       ]
     },
     {
-      "id": "prompt-structure",
-      "title": "How an ai clothes swap prompt is built",
-      "body": "Every strong prompt on this page has the same five parts, in the same order. Learn the pattern once and you can write your own for any garment.",
+      "id": "templates",
+      "title": "Copy-paste templates",
+      "body": "Each line is written to drop straight into the description box.",
       "items": [
         {
-          "title": "1. The action",
-          "body": "Say what should happen in one verb phrase: \"Swap the top for…\" or \"Change the outfit to…\". No preamble, no scene-setting."
+          "title": "Smart casual office",
+          "body": "A charcoal wool blazer over a white crew-neck shirt, straight black trousers, brown leather loafers. Clean office look, tailored fit."
         },
         {
-          "title": "2. The garment",
-          "body": "Name it precisely: \"a plain white cotton t-shirt\", not \"something casual\". One named garment per swap keeps the result clean."
+          "title": "Summer weekend",
+          "body": "An oatmeal linen short-sleeve shirt, beige chino shorts, white canvas sneakers. Relaxed summer look, light and breathable."
         },
         {
-          "title": "3. Fabric and fit",
-          "body": "Fabric words — cotton, fleece, denim, silk — tell the model how the cloth should hang and fold. Fit words — slim, regular, relaxed, oversized — tell it how much body the garment takes up."
+          "title": "Evening out",
+          "body": "A black satin midi slip dress, thin straps, paired with black heeled sandals. Simple evening look, elegant drape."
         },
         {
-          "title": "4. Color",
-          "body": "Simple, definite colors work best: navy, heather grey, black. \"A muted earthy tone\" gives the model permission to guess."
+          "title": "Athleisure",
+          "body": "A fitted slate-grey zip-up training jacket, black tapered joggers, white running shoes. Sporty everyday look, comfortable fit."
         },
         {
-          "title": "5. The keep instructions",
-          "body": "The part people forget. \"Keep the face, hair and pose exactly as in the original photo\" protects identity, and \"match the lighting\" is what glues the new clothes into the scene."
+          "title": "Cold weather layers",
+          "body": "A camel wool overcoat over a cream cable-knit sweater, dark denim jeans, tan leather boots. Warm winter layers, classic cut."
         }
       ]
     },
     {
-      "id": "job-templates",
-      "title": "Templates for three jobs",
-      "body": "Beyond a single garment, most swaps fall into three jobs. Each template below is complete — paste it, fill the brackets, run it. Every one works free in Clothes Swap, no sign-up.",
+      "id": "photo-tips",
+      "title": "Photo tips",
+      "body": "The description is half the job; the photo is the other half.",
       "items": [
         {
-          "title": "Outfit swap — change the whole outfit",
-          "body": "\"Change the person's entire outfit to [a beige trench coat over a black turtleneck and dark jeans]. Keep the face, hair, hands and pose exactly as in the original photo. Blend the new clothes into the existing lighting and shadows.\" Run it in [Clothes Swap](/) free, no sign-up."
+          "title": "Even light",
+          "body": "Front-facing daylight without hard shadows gives the swap the cleanest body outline to work from."
         },
         {
-          "title": "Virtual try-on preview — how would it fit?",
-          "body": "\"Show how [a cropped denim jacket] would fit on the person in this photo, as a try-on preview. Keep body proportions, face and pose unchanged. Render natural fabric folds and a true-to-fit cut.\" Try the preview in [Clothes Swap](/) — free, no sign-up."
+          "title": "Plain background",
+          "body": "A simple wall or room keeps the outfit, not the setting, as the thing that changes."
         },
         {
-          "title": "Style variations — one photo, three looks",
-          "body": "Run the same photo three times, changing only the style line: \"Swap the outfit for [a casual look: grey sweatshirt and chinos]\" / \"…[a formal look: charcoal blazer and white shirt]\" / \"…[a streetwear look: black bomber jacket and cargo pants]\" — each time ending with \"Keep the face, hair and pose unchanged.\" Compare the three results side by side. Free to try in [Clothes Swap](/), no sign-up."
+          "title": "Fitted base layer",
+          "body": "Wear clothes that follow your shape. Baggy originals blur where your body ends and the new outfit begins."
         }
       ]
     },
     {
-      "id": "sliders-as-words",
-      "title": "Slider settings as prompt wording",
-      "body": "If you're writing a prompt for a tool with strength and coverage controls — or describing the result you want in words — each slider translates into a phrase.",
-      "items": [
-        {
-          "title": "Style strength",
-          "body": "Low: \"change only the garment, keep everything else in the photo untouched.\" High: \"full outfit transformation, keep only the face.\""
-        },
-        {
-          "title": "Garment coverage",
-          "body": "\"Swap only the top\", \"swap the top and bottoms\", or \"swap the outfit but keep the shoes\" — coverage is just a boundary you state in the prompt."
-        },
-        {
-          "title": "Realism",
-          "body": "\"Photorealistic, natural fabric texture, no stylization\" pushes toward photo-real output; leave it out and stylized interpretations creep in."
-        }
-      ]
-    },
-    {
-      "id": "mistakes",
-      "title": "Prompt mistakes that ruin a swap",
-      "body": "Most bad results trace back to one of five wording mistakes. Each has a one-line fix.",
-      "items": [
-        {
-          "title": "Describing the face",
-          "body": "Any sentence about the face — its shape, expression or features — invites the model to redraw it. Fix: never mention the face except to say \"keep the face unchanged\"."
-        },
-        {
-          "title": "Naming two garments ambiguously",
-          "body": "\"A suit or a blazer, something smart\" splits the result into a hybrid neither garment. Fix: commit to one garment per swap; run two swaps for two options."
-        },
-        {
-          "title": "Rewriting the pose",
-          "body": "\"Standing with arms crossed\" when the photo shows hands in pockets asks for a new body, and warped limbs follow. Fix: the pose belongs to the photo — instruct \"keep the pose\", don't describe a new one."
-        },
-        {
-          "title": "Overloading the prompt",
-          "body": "New clothes plus a new background, props, lighting effects and a mood in one prompt dilutes everything. Fix: one job per prompt — swap the clothes, leave the rest alone."
-        },
-        {
-          "title": "Vague color and fit",
-          "body": "\"Stylish and modern\" describes a shopping wish, not a garment. Fix: name the color, the fabric and the fit, even approximately."
-        }
-      ]
+      "id": "faq",
+      "title": "Prompt questions",
+      "body": "What people ask about wording."
     }
   ],
   "faq": [
     {
-      "answer": "Follow the five-part pattern from the structure section above: the action (\"swap the top for…\"), the garment named precisely, its fabric and fit, a definite color, and the keep instructions — \"keep the face, hair and pose unchanged\". The templates on this page are that pattern already filled in.",
-      "question": "How do I write an ai clothes swap prompt?"
+      "question": "How specific should a prompt be?",
+      "answer": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for."
     },
     {
-      "answer": "Often you don't. A preset names the garment for you, so a short prompt only needs the details the preset can't say: the color, the fabric or the fit — for example \"a heather-grey fleece hoodie, hood down\". A full five-part prompt earns its length when you use Custom with a description or a garment photo.",
-      "question": "The presets already match my outfit — do I still need a prompt?"
+      "question": "Can I name a brand in the description?",
+      "answer": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name."
     },
     {
-      "answer": "Yes, if the photos are comparable. The wording describes the new clothes and what to keep, so the same prompt works on any photo of a person in a similar pose. Re-run it on very different photos — side profile, group shot, unusual lighting — and expect to adjust the keep instructions.",
-      "question": "Can I reuse one prompt on different photos?"
+      "question": "The result ignored part of my description. Why?",
+      "answer": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the [contact page](/contact/)."
     },
     {
-      "answer": "A garment photo wins for looks: cut, color and print are copied exactly. A text description wins for control: you can say the fit and fabric precisely and add the keep instructions. On this site you can use both in one swap — the photo shows the garment, the description refines it.",
-      "question": "Which swaps more accurately: a text description or a garment photo?"
-    },
-    {
-      "answer": "Three things, all prompt-controlled: matching the original lighting (\"blend into the existing lighting and shadows\"), naming the fabric so the folds hang correctly, and locking the pose so nothing about the body moves. A result that fails usually breaks one of the three — see the mistakes section above.",
-      "question": "What makes a clothes swap look realistic?"
+      "question": "Do prompts change how long a swap takes?",
+      "answer": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the cloud uses on the [pricing page](/pricing/) move the work to a server."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI clothes swap prompts to copy and paste",
+        "url": "https://swaptryon.com/prompts/",
+        "author": {
+          "@type": "Organization",
+          "name": "Clothes Swap"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Clothes Swap"
+        },
+        "about": "Prompt templates for AI clothes swap results"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How specific should a prompt be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I name a brand in the description?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The result ignored part of my description. Why?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do prompts change how long a swap takes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the cloud uses on the pricing page move the work to a server."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
