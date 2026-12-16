@@ -33,7 +33,7 @@
           "title": "Watch the swap run"
         },
         {
-          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one. Your photo stays loaded, so you can press Swap again and try another outfit without uploading it twice.",
+          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one. Each swap uploads your photo to the server for processing, so trying another outfit runs the swap again.",
           "title": "Download the result"
         }
       ],
@@ -67,7 +67,7 @@
       "id": "privacy-note",
       "items": [
         {
-          "body": "Your photo is used to make your result. A copy is kept only to test and improve the tool's quality, and the switch beside the upload control decides: switch it off and the photo is deleted as soon as your swap finishes. Either way, it is never published.",
+          "body": "Your photo is used to make your result. A copy is kept only to test and improve the tool's quality, kept for at most 7 days, and then deleted automatically. It is never published.",
           "title": "Your photo stays yours"
         },
         {
