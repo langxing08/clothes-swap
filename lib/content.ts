@@ -71,6 +71,10 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** One short outcome line under the h1, above the tool (competitor hero head). */
+  heroSub?: string;
+  /** Who the tool is for, one muted line under the hero's trust chips. */
+  audienceLine?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

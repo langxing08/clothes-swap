@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-16 · 站长域名 swaptryon.com（Spaceship 注册）：Cloudflare zone 已建（pending），NS=dakota.ns.cloudflare.com / maria.ns.cloudflare.com，已设 SSL Full(strict)+TLS1.2+Always HTTPS；站长在注册商改 NS 激活后，下次生产部署自动绑 apex/www 并设 NEXT_PUBLIC_SITE_URL=https:/ — why: orq_r58qp8x14d：站长问非 Cloudflare 购买的域名名称服务器怎么配；zone 激活前不设站点 URL、不手动绑 apex/www（平台域名规则）。 (from run_8cbdd9db-e9b)
 
 ## Open issues
 - 2026-12-14 · Clothes Swap 设计阶段 render_draft 无法出图：owner_browser_unavailable（站长云浏览器额度用尽），首屏完整 HTML 已随 check_design 存档交付，待浏览器恢复后由构建/QA 出图核对首屏（工具一屏主路、软尺接缝、未就绪主按钮「Add your photo to start」）。 — why: run 设计回合 render_draft 两次被 owner_browser_unavailable 拒绝；首屏从未被渲染验证过，构建阶段出图时应对照存档草稿核对。 (from run_9a32c12c-8e4-design)

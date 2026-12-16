@@ -23,14 +23,20 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
+          {/* Competitor-style hero head, above the tool: outcome subhead, the
+              trust chips and the audience line — all inside the hero. */}
+          <div className="cs-hero-head">
+            {content.heroSub ? <p className="cs-hero-sub">{content.heroSub}</p> : null}
+            <ul className="cs-trust">
+              <li>Free to try — one swap a day, no account or sign-up</li>
+              <li>Results in under a minute</li>
+              <li>Private upload, auto-deleted within 7 days; full-resolution downloads with no watermark</li>
+            </ul>
+            {content.audienceLine ? <p className="cs-audience">{content.audienceLine}</p> : null}
+          </div>
           <ClothesSwapTool strings={s} />
         </HeroTool>
         <p className="cs-smallprint">{inline(s.tool.privacyLine)} {inline(s.tool.allowanceLine)}</p>
-        <ul className="cs-trust">
-          <li>Free to try — one swap a day, no account or sign-up</li>
-          <li>Results in under a minute</li>
-          <li>Private upload, auto-deleted within 7 days; full-resolution downloads with no watermark</li>
-        </ul>
         {flow.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
             key: `${section.id}-${index}`,

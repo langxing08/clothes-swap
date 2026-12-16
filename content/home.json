@@ -2,7 +2,9 @@
   "title": "AI Clothes Swap – Change Clothes in a Photo Free | Clothes Swap",
   "description": "Swap clothes on your own photo with AI. Upload a photo, pick an outfit, and download the result – one free swap a day, no sign-up before your first photo.",
   "h1": "AI Clothes Swap",
-  "heroText": "See any outfit on you before you buy it: upload a photo, choose the clothes, and this AI clothes swap returns a realistic photo of you wearing it — free to download, no watermark.",
+  "heroSub": "See the outfit before you wear it — upload your photo, pick the clothes, get a realistic result in under a minute.",
+  "heroText": "Upload a photo, choose an outfit, and download a realistic result — one free swap a day, no sign-up.",
+  "audienceLine": "Built for shoppers, stylists and social creators.",
   "factsLabel": "Facts checked",
   "factsChecked": "2026-12-16",
   "ctas": [
