@@ -997,8 +997,8 @@
     "privacyNote": "The free swap runs entirely on the visitor's device; the photo is never uploaded. Cloud swaps, sold on paid plans, send the input to the server and keep it for 7 days."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["vision-analyze"],"toolPromises":["Take the visitor's own person photo and a chosen preset, an uploaded reference garment, or a text description, and return a realistic photo of the same person wearing that outfit, ready to download."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["vision-analyze"],"toolPromises":["Take the visitor's own person photo and a chosen preset, an uploaded reference garment, or a text description, and return a realistic photo of the same person wearing that outfit, ready to download."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "0dfa2b5710c5bdee65a28ac68cae7e2ee24e640cc271fdeae3232d3b3f86b116",

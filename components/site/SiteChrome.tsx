@@ -55,7 +55,7 @@ export function SiteHeader({ config, path, currentPath }: SiteHeaderProps) {
             {item.label}
           </a>
         ))}
-        actions={<a className="ss-choose ss-header-contact" href="/contact/">Contact</a>}
+        actions={<a className="ss-choose ss-header-contact" href="/contact/">{s.chrome.contact}</a>}
         menuLabel={s.chrome.menuLabel}
       />
     </>

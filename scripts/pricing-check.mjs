@@ -1,12 +1,13 @@
 // Funnel step 4 (The offer) — the price-verification closure.
-// Cross-checks every price string the /pricing/ page renders (plan cards,
-// comparison table, schema offer) against the canonical plan prices in
-// backend/pricing.mjs (the same module backend/generate.mjs serves in its 402
-// tier card). Records a matched/mismatched verdict per tier in
-// lib/pricing-verdict.json and prints one summary line, so the funnel's step-4
-// record ends in a verdict instead of trailing off. Run by the build
-// (postbuild, against the exported page) and standalone: node scripts/pricing-check.mjs
-// Exits 1 when any tier mismatches, so a drifted price fails the build.
+// Cross-checks every price the /pricing/ page states (plan cards, comparison
+// table, schema offer) against the canonical prices in backend/pricing.mjs
+// (the same module backend/swap-cloud.mjs meters the paid lane against).
+// Records a matched/mismatched verdict per tier in lib/pricing-verdict.json
+// and prints one closed summary line, so the funnel's step-4 record ends in a
+// verdict instead of trailing off — the build's last line. Run by the build
+// (postbuild, against the exported page) and standalone:
+// node scripts/pricing-check.mjs — exits 1 when any tier mismatches, so a
+// drifted price fails the build.
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { PLAN_PRICING } from "../backend/pricing.mjs";
@@ -15,14 +16,14 @@ const CONTENT = new URL("../content/pricing.json", import.meta.url);
 const DIST_PAGE = new URL("../dist/pricing/index.html", import.meta.url);
 const VERDICT_FILE = new URL("../lib/pricing-verdict.json", import.meta.url);
 
-// The money token as the page renders it: $4, $10/mo, $8.33, $100/yr, 10.00 (schema price).
-const MONEY = /(?:US)?\$\s?(\d+(?:\.\d+)?)(?:\s?\/\s?(mo|yr))?|\b(\d+\.\d{2})\b/g;
+// The money token as the page renders it: $5, $5 / month, $4.17 / month, $50 / year, 2.99 (schema price).
+const MONEY = /(?:US)?\$\s?(\d+(?:\.\d+)?)(?:\s?\/\s?(?:mo|month|yr|year))?|\b(\d+\.\d{2})\b/g;
 
 function moneyTokens(text) {
   const out = [];
   for (const m of String(text).matchAll(MONEY)) {
-    const amount = Number(m[1] ?? m[3]);
-    if (!Number.isNaN(amount)) out.push({ amount, unit: m[2] ?? null });
+    const amount = Number(m[1] ?? m[2]);
+    if (!Number.isNaN(amount)) out.push({ amount, unit: m[2] ? null : (m[0].match(/(mo|month|yr|year)\)?$/)?.[1] ?? null) });
   }
   return out;
 }
@@ -30,74 +31,55 @@ function moneyTokens(text) {
 // What each tier is allowed to state, from the one source of truth.
 const EXPECTED = {
   free: new Set([PLAN_PRICING.free.price]),
-  pro: new Set([PLAN_PRICING.pro.intro, PLAN_PRICING.pro.monthly]),
-  "pro-yearly": new Set([PLAN_PRICING.pro.yearlyPerMonth, PLAN_PRICING.pro.yearly]),
-  studio: new Set([PLAN_PRICING.studio.monthly]),
-  "studio-yearly": new Set([PLAN_PRICING.studio.yearlyPerMonth, PLAN_PRICING.studio.yearly]),
   pack: new Set([PLAN_PRICING.pack.once]),
+  pro: new Set([PLAN_PRICING.pro.monthly]),
+  "pro-annual": new Set([PLAN_PRICING["pro-annual"].yearlyPerMonth, PLAN_PRICING["pro-annual"].yearly]),
 };
 
 // One rendered string per tier name, for the verdict record.
 const PAGE_SUMMARY = {
-  free: `$${PLAN_PRICING.free.price}`,
-  pro: `$${PLAN_PRICING.pro.intro} first month, then $${PLAN_PRICING.pro.monthly}/mo`,
-  "pro-yearly": `$${PLAN_PRICING.pro.yearly}/yr ($${PLAN_PRICING.pro.yearlyPerMonth}/mo)`,
-  studio: `$${PLAN_PRICING.studio.monthly}/mo`,
-  "studio-yearly": `$${PLAN_PRICING.studio.yearly}/yr ($${PLAN_PRICING.studio.yearlyPerMonth}/mo)`,
-  pack: `$${PLAN_PRICING.pack.once} once`,
+  free: `$${PLAN_PRICING.free.price} (unlimited device swaps)`,
+  pack: `$${PLAN_PRICING.pack.once} once (${PLAN_PRICING.pack.generations} uses)`,
+  pro: `$${PLAN_PRICING.pro.monthly}/mo (${PLAN_PRICING.pro.generations} uses/mo)`,
+  "pro-annual": `$${PLAN_PRICING["pro-annual"].yearly}/yr ($${PLAN_PRICING["pro-annual"].yearlyPerMonth}/mo, ${PLAN_PRICING["pro-annual"].generations} uses/mo)`,
 };
 
 const TIER_OF = (text) => {
   const s = String(text).toLowerCase();
-  if (s.includes("studio yearly") || s.includes("studio – yearly") || /studio.*\$220|\$220.*studio/i.test(s)) return "studio-yearly";
-  if (s.includes("studio")) return "studio";
-  if (s.includes("pro yearly") || /pro.*\$100|\$100.*pro/i.test(s)) return "pro-yearly";
+  if (s.includes("yearly")) return "pro-annual";
+  if (s.includes("pack")) return "pack";
   if (s.includes("pro")) return "pro";
-  if (s.includes("swap pack") || s.includes("pack")) return "pack";
   if (s.includes("free")) return "free";
   return null;
 };
 
 const pricing = JSON.parse(readFileSync(CONTENT, "utf8"));
 
-// Collect every money token the page renders, attributed to its tier.
-const found = { free: [], pro: [], "pro-yearly": [], studio: [], "studio-yearly": [], pack: [] };
-let unattributed = [];
+// Collect every money token the page states, attributed to its tier.
+const found = { free: [], pack: [], pro: [], "pro-annual": [] };
 
 for (const item of pricing.sections.find((s) => s.id === "plans")?.items ?? []) {
   const tier = TIER_OF(item.title) ?? TIER_OF(item.body) ?? "free";
   for (const token of moneyTokens(`${item.title} ${item.body}`)) found[tier].push(token.amount);
 }
 for (const row of pricing.sections.find((s) => s.id === "comparison")?.table?.rows ?? []) {
-  // Columns are [Free, Pro, Studio, 40 Swap Pack]; the Yearly option row belongs to the column's tier's yearly.
-  const yearlyRow = row.cells[0] === "Yearly option";
-  const tierByColumn = ["free", "pro", "studio", "pack"];
-  row.cells.slice(1).forEach((cell, i) => {
-    const base = tierByColumn[i];
-    for (const token of moneyTokens(cell)) {
-      if (yearlyRow && token.unit === "yr") {
-        if (base === "pro") found["pro-yearly"].push(token.amount);
-        else if (base === "studio") found["studio-yearly"].push(token.amount);
-      } else if (yearlyRow && token.unit === "mo") {
-        // the ($8.33/mo) equivalent inside the yearly cell
-        if (base === "pro") found["pro-yearly"].push(token.amount);
-        else if (base === "studio") found["studio-yearly"].push(token.amount);
-        else found[base].push(token.amount);
-      } else {
-        found[base].push(token.amount);
-      }
-    }
-  });
+  // Columns are [Plan, You pay, Cloud uses, Term, Suits]; the plan name leads each row.
+  const tier = TIER_OF(row.cells[0]);
+  if (!tier) continue;
+  for (const cell of row.cells.slice(1)) {
+    for (const token of moneyTokens(cell)) found[tier].push(token.amount);
+  }
 }
-// The schema Product offer states the Pro price.
 for (const node of pricing.schema?.["@graph"] ?? []) {
-  const price = Number(node?.offers?.price);
-  if (!Number.isNaN(price) && price > 0) found.pro.push(price);
-  else if (price === 0) found.free.push(price);
+  for (const offer of node?.offers ?? []) {
+    const price = Number(offer?.price);
+    if (Number.isNaN(price)) continue;
+    const tier = TIER_OF(offer.name) ?? (price === 0 ? "free" : null);
+    if (tier) found[tier].push(price);
+  }
 }
-// Standalone "–" cells and the monthly-equivalent in the Pro yearly card body carry no tier word but are covered above.
 
-const sameSet = (a, b) => a.length === b.length && new Set(a).size === b.length && a.every((x) => b.includes(x));
+const sameSet = (a, b) => new Set(a).size === new Set(b).size && [...new Set(a)].every((x) => new Set(b).has(x));
 const dedup = (xs) => [...new Set(xs)];
 
 const tiers = Object.keys(EXPECTED).map((tier) => {
@@ -116,7 +98,13 @@ const tiers = Object.keys(EXPECTED).map((tier) => {
 
 // Rendered-page pass: when the exported page exists, no price token may appear
 // on it that the source of truth does not state.
-const canonical = new Set([0, PLAN_PRICING.pro.intro, PLAN_PRICING.pro.monthly, PLAN_PRICING.pro.yearlyPerMonth, PLAN_PRICING.pro.yearly, PLAN_PRICING.studio.monthly, PLAN_PRICING.studio.yearlyPerMonth, PLAN_PRICING.studio.yearly, PLAN_PRICING.pack.once]);
+const canonical = new Set([
+  PLAN_PRICING.free.price,
+  PLAN_PRICING.pack.once,
+  PLAN_PRICING.pro.monthly,
+  PLAN_PRICING["pro-annual"].yearlyPerMonth,
+  PLAN_PRICING["pro-annual"].yearly,
+]);
 let renderedOffenders = [];
 let renderedChecked = false;
 if (existsSync(DIST_PAGE)) {
@@ -137,7 +125,7 @@ const allMatched = tiers.every((t) => t.verdict === "matched") && renderedOffend
 const matchedCount = tiers.filter((t) => t.verdict === "matched").length;
 
 const summary = allMatched
-  ? `Step-4 price verification closed: ${matchedCount}/${tiers.length} tiers matched against backend/pricing.mjs — Free $0; Pro $${PLAN_PRICING.pro.intro} first month then $${PLAN_PRICING.pro.monthly}/mo, $${PLAN_PRICING.pro.yearly}/yr ($${PLAN_PRICING.pro.yearlyPerMonth}/mo); Studio $${PLAN_PRICING.studio.monthly}/mo, $${PLAN_PRICING.studio.yearly}/yr ($${PLAN_PRICING.studio.yearlyPerMonth}/mo); 40 Swap Pack $${PLAN_PRICING.pack.once} once${renderedChecked ? `; rendered /pricing/ carries no off-canon price` : ""}.`
+  ? `Step-4 price verification closed: ${matchedCount}/${tiers.length} tiers matched against backend/pricing.mjs — Free ${PAGE_SUMMARY.free}; Credit pack ${PAGE_SUMMARY.pack}; Pro ${PAGE_SUMMARY.pro}; Pro yearly ${PAGE_SUMMARY["pro-annual"]}${renderedChecked ? "; rendered /pricing/ carries no off-canon price" : ""}.`
   : `Step-4 price verification MISMATCH: ${matchedCount}/${tiers.length} tiers matched${renderedOffenders.length ? `; rendered page states off-canon prices: ${renderedOffenders.join(", ")}` : ""}.`;
 
 writeFileSync(

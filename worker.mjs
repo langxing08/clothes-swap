@@ -162,14 +162,14 @@ export function cacheControlFor(pathname, status) {
 import { handleApiRequest } from "./backend/api.mjs";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
     const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
     let response;
     if (isApi) {
-      response = await handleApiRequest(request, env, url);
+      response = await handleApiRequest(request, env, url, ctx);
     } else {
       response = await env.ASSETS.fetch(request);
       const assetHeaders = new Headers(response.headers);

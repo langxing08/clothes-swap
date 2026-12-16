@@ -6,30 +6,42 @@ import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { ClothesSwapTool } from "./ClothesSwapTool";
+import { PLAN_PRICING } from "../../backend/pricing.mjs";
+import type { PaywallOffer } from "../Paywall";
+import { SwapTool } from "./SwapTool";
 import { HowFigure } from "./HowFigure";
-import { AllowanceTable, PrivacyFigure, SwapGlance, UseCaseList } from "./HomeFigures";
+import { AllowanceTable, SwapGlance } from "./HomeFigures";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
+
+// The entry offer — the pack, the lowest-friction paid way in the pricing
+// contract gives. Built once here from the contract's own numbers; the tool's
+// Paywall cards render it, never a price of their own.
+const packOffer: PaywallOffer = {
+  id: "pack-entry",
+  tierId: "pack",
+  button: `Get ${PLAN_PRICING.pack.generations} cloud swaps — $${PLAN_PRICING.pack.once.toFixed(2)}`,
+  terms: null,
+  href: "/api/pay/checkout?plan=pack",
+};
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
   const sections = content.sections ?? [];
-  const closing = sections.find((section) => section.id === "start-swapping");
-  const flow = sections.filter((section) => section.id !== "start-swapping");
+  const closing = sections.find((section) => section.id === "swap-now") ?? sections[sections.length - 1];
+  const flow = sections.filter((section) => section !== closing);
   const cta = content.ctas?.[0];
   return (
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
-          <ClothesSwapTool strings={s} />
+          <SwapTool strings={s} offer={packOffer} />
         </HeroTool>
-        <p className="cs-smallprint">{inline(s.tool.privacyLine)} {inline(s.tool.allowanceLine)}</p>
         <ul className="cs-trust">
-          <li>Free to try — one swap a day, no account or sign-up</li>
-          <li>Results in under a minute</li>
-          <li>Private upload, auto-deleted within 7 days; full-resolution downloads with no watermark</li>
+          <li>Free and unlimited on your device — no account</li>
+          <li>Your photo never leaves your browser</li>
+          <li>Full-resolution PNG downloads, no watermark</li>
         </ul>
         {flow.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
@@ -38,33 +50,16 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             text: item.body,
           }));
           return (
-            <Section
-              key={section.id}
-              id={section.id}
-              title={section.title}
-              lead={section.body}
-              band={section.id === "privacy-note" ? true : undefined}
-            >
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
               {section.id === "how-it-works" ? <HowFigure /> : null}
-              {items.length ? (
-                section.id === "use-cases" ? <UseCaseList items={items} /> : <Points items={items} ordered={Boolean(section.steps)} />
-              ) : null}
+              {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
               {section.id === "how-it-works" ? <SwapGlance /> : null}
-              {section.id === "privacy-note" ? <PrivacyFigure /> : null}
             </Section>
           );
         })}
         <p className="cs-checked cs-related">
           Already have a photo? Copy one of the <a href="/prompts/">AI clothes swap prompts</a> and paste it into the tool above.
         </p>
-        {content.factsChecked ? (
-          <p className="cs-checked">
-            {content.factsLabel}{" "}
-            <time dateTime={content.factsChecked}>
-              {new Date(`${content.factsChecked}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
-            </time>
-          </p>
-        ) : null}
         {content.faq?.length ? (
           <Section id="faq" title={s.faqTitle}>
             <AllowanceTable />

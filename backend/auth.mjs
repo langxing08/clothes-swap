@@ -138,8 +138,12 @@ export async function handleAuth(request, env, url, path) {
 
   if (path === "/auth/google/start" && method === "GET") {
     if (!googleReady(env)) {
-      // No keys yet: back to where the visitor was; the header still says coming soon.
-      return Response.redirect(`${url.origin}${safeReturnTo(url.searchParams.get("returnTo"))}`, 303);
+      // No keys yet (backend contract be-2): a browser lands back on the home
+      // page with the reason in its query; a script gets the 409 JSON error.
+      if (wantsHtml(request)) {
+        return Response.redirect(`${url.origin}/?sign_in=google_auth_not_configured`, 302);
+      }
+      return errorJson(409, { error: "google_auth_not_configured" });
     }
     if (!rateLimit(request, "auth", 20)) return errorJson(429, { error: "rate_limited", detail: "Too many sign-in attempts; try again in a minute." });
     const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
