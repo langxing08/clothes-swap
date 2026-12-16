@@ -5,27 +5,6 @@
   "heroText": "The tool is free to use on your own device. These plans are for one thing only: getting your result from the cloud instead of waiting for your hardware. You can go back and [use the tool free](/) at any time.",
   "ctas": [
     {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
-    },
-    {
-      "label": "Buy the credit pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack"
-    },
-    {
       "label": "Use the tool free",
       "href": "/",
       "primary": false

@@ -13,12 +13,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // The on-device person segmenter (MediaPipe Selfie Multiclass 256x256,
 // float32), pinned by sha256: the page must always get exactly this model.
 // MediaPipe's GCS model bucket (storage.googleapis.com/mediapipe-models) is
-// gone; the same file now lives on the LiteRT org on Hugging Face, with a
-// mirror as fallback. Every download is checked against MODEL_SHA256, so a
+// gone; the same file now lives on the LiteRT org on Hugging Face (checked
+// reachable 2026-12-16). Every download is checked against MODEL_SHA256, so a
 // changed or truncated file can never ship.
 const MODEL_URLS = [
   "https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/main/selfie_multiclass_256x256.tflite",
-  "https://huggingface.co/yolain/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/main/selfie_multiclass_256x256.tflite",
 ];
 const MODEL_SHA256 = "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0";
 const MODEL_NAME = "selfie_multiclass_256x256.tflite";

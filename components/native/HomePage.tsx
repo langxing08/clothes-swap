@@ -36,7 +36,11 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
-          <SwapTool strings={s} offer={packOffer} />
+          {/* No checkout control while the site launches free first: with
+              publicSalesAllowed false the paywall cards stay off entirely
+              (nothing to buy today); flipping the config flag brings the
+              cards and their checkout back with no other change. */}
+          <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
         </HeroTool>
         <ul className="cs-trust">
           <li>Free and unlimited on your device — no account</li>

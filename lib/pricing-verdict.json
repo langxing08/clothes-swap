@@ -1,51 +1,37 @@
 {
-  "checkedAt": "2026-12-16T10:08:33.446Z",
+  "checkedAt": "2026-12-16T23:45:33.070Z",
   "page": "/pricing/",
   "sourceOfTruth": "backend/pricing.mjs",
   "renderedPageChecked": true,
   "tiers": [
     {
       "tier": "free",
-      "page": "$0",
+      "page": "$0 (unlimited device swaps)",
       "expected": "$0",
       "rendered": "$0",
       "verdict": "matched"
     },
     {
-      "tier": "pro",
-      "page": "$4 first month, then $10/mo",
-      "expected": "$4, $10",
-      "rendered": "$4, $10",
-      "verdict": "matched"
-    },
-    {
-      "tier": "pro-yearly",
-      "page": "$100/yr ($8.33/mo)",
-      "expected": "$8.33, $100",
-      "rendered": "$8.33, $100",
-      "verdict": "matched"
-    },
-    {
-      "tier": "studio",
-      "page": "$22/mo",
-      "expected": "$22",
-      "rendered": "$22",
-      "verdict": "matched"
-    },
-    {
-      "tier": "studio-yearly",
-      "page": "$220/yr ($18.33/mo)",
-      "expected": "$18.33, $220",
-      "rendered": "$18.33, $220",
-      "verdict": "matched"
-    },
-    {
       "tier": "pack",
-      "page": "$10 once",
-      "expected": "$10",
-      "rendered": "$10",
+      "page": "$2.99 once (3 uses)",
+      "expected": "$2.99",
+      "rendered": "$2.99",
+      "verdict": "matched"
+    },
+    {
+      "tier": "pro",
+      "page": "$5/mo (13 uses/mo)",
+      "expected": "$5",
+      "rendered": "$5",
+      "verdict": "matched"
+    },
+    {
+      "tier": "pro-annual",
+      "page": "$50/yr ($4.17/mo, 13 uses/mo)",
+      "expected": "$4.17, $50",
+      "rendered": "$4.17, $50",
       "verdict": "matched"
     }
   ],
-  "summary": "Step-4 price verification closed: 6/6 tiers matched against backend/pricing.mjs — Free $0; Pro $4 first month then $10/mo, $100/yr ($8.33/mo); Studio $22/mo, $220/yr ($18.33/mo); 40 Swap Pack $10 once; rendered /pricing/ carries no off-canon price."
+  "summary": "Step-4 price verification closed: 4/4 tiers matched against backend/pricing.mjs — Free $0 (unlimited device swaps); Credit pack $2.99 once (3 uses); Pro $5/mo (13 uses/mo); Pro yearly $50/yr ($4.17/mo, 13 uses/mo); rendered /pricing/ carries no off-canon price."
 }

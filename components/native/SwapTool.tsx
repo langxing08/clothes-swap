@@ -100,7 +100,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [preset, setPreset] = useState("dress");
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refUrl, setRefUrl] = useState<string | null>(null);
-  const [description, setDescription] = useState("light grey long dress");
+  const [description, setDescription] = useState("");
   const [keepFile, setKeepFile] = useState(true);
   const [phase, setPhase] = useState<Phase>("empty");
   const [stage, setStage] = useState(0);
@@ -126,6 +126,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const personInputRef = useRef<HTMLInputElement | null>(null);
   const refInputRef = useRef<HTMLInputElement | null>(null);
   const descRef = useRef<HTMLTextAreaElement | null>(null);
+  const presetRef = useRef<HTMLSelectElement | null>(null);
   const personUrlRef = useRef<string | null>(null);
   const refUrlRef = useRef<string | null>(null);
   const resultUrlRef = useRef<string | null>(null);
@@ -157,6 +158,18 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
+  }, []);
+
+  // The fields are uncontrolled: a value a visitor (or a browser form
+  // restore) put there before React attached survives hydration. Adopt the
+  // DOM's values once so the labels and the readiness derive from what the
+  // fields really hold, and no later render can wipe a filled field (P26).
+  useEffect(() => {
+    const domDesc = descRef.current?.value ?? "";
+    if (domDesc !== description) setDescription(domDesc);
+    const domPreset = presetRef.current?.value;
+    if (domPreset && domPreset !== preset) setPreset(domPreset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const splitRafRef = useRef<number | null>(null);
@@ -309,8 +322,8 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     return "spec" in entry ? entry.spec : entry;
   };
 
-  const buildOutfit = async (activeNow: Source): Promise<OutfitSpec> => {
-    if (activeNow === "description") return outfitFromDescription(description.trim());
+  const buildOutfit = async (activeNow: Source, descNow: string, presetNow: string): Promise<OutfitSpec> => {
+    if (activeNow === "description") return outfitFromDescription(descNow);
     if (activeNow === "reference" && refFile) {
       try {
         const refBitmap = await createImageBitmap(refFile);
@@ -329,24 +342,36 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         throw new SwapFailure("decode_failed", s.tool.errorDecode);
       }
     }
-    return pickPreset(preset);
+    return pickPreset(presetNow);
   };
 
-  const captionFor = (activeNow: Source): string => {
-    const outfit = s.tool.presets[preset as keyof typeof s.tool.presets] ?? preset;
+  const captionFor = (activeNow: Source, descNow: string, presetNow: string): string => {
+    const outfit = s.tool.presets[presetNow as keyof typeof s.tool.presets] ?? presetNow;
     const base = activeNow === "preset"
       ? fill(s.tool.captionPreset, { outfit })
       : activeNow === "description"
-        ? fill(s.tool.captionDescription, { description: description.trim() })
+        ? fill(s.tool.captionDescription, { description: descNow })
         : s.tool.captionReference;
     return usingSample ? `${base} ${s.tool.captionSampleSuffix}` : base;
   };
 
   const run = async () => {
     if (working) return;
-    const activeNow: Source = sourceTouched ? source : activeSource;
+    // Trust the live DOM at press time: a fill that bypasses React (an
+    // automated sample runner, a browser form restore) must still run on
+    // what the fields actually hold. A visitor typing reaches both, so
+    // for them the DOM and the state are the same value.
+    const descNow = (descRef.current?.value ?? description).trim();
+    const presetNow = presetRef.current?.value ?? preset;
+    const activeNow: Source = sourceTouched
+      ? source
+      : descNow
+        ? "description"
+        : refFile
+          ? "reference"
+          : "preset";
     const missingOutfit =
-      activeNow === "description" ? !description.trim() : activeNow === "reference" ? !refFile : false;
+      activeNow === "description" ? !descNow : activeNow === "reference" ? !refFile : false;
     if (missingOutfit) {
       const el = activeNow === "description" ? descRef.current : refInputRef.current;
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -382,8 +407,8 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             person_photo: personUri,
             outfit_source: activeNow,
             ...(referenceUri ? { reference_garment: referenceUri } : {}),
-            ...(activeNow === "description" ? { outfit_description: description.trim() } : {}),
-            ...(activeNow === "preset" ? { preset } : {}),
+            ...(activeNow === "description" ? { outfit_description: descNow } : {}),
+            ...(activeNow === "preset" ? { preset: presetNow } : {}),
           }),
         });
         const startedData = (await started.json().catch(() => null)) as { job_id?: string; credits_remaining?: number } | null;
@@ -400,7 +425,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         }
       } else {
         const bitmap = await decodePerson();
-        const outfit = await buildOutfit(activeNow);
+        const outfit = await buildOutfit(activeNow, descNow, presetNow);
         const outcome = await runDeviceSwap({ bitmap, outfit, modelBase: MODEL_BASE, onProgress });
         bitmap.close();
         url = outcome.url;
@@ -411,7 +436,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       resultUrlRef.current = url.startsWith("blob:") ? url : null;
       setResultUrl(url);
       setResultDims(dims);
-      setCaption(captionFor(activeNow));
+      setCaption(captionFor(activeNow, descNow, presetNow));
       setRemaining(left);
       if (left !== null) setCloud((c) => ({ ...c, remaining: left }));
       revealCompare();
@@ -525,11 +550,12 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         <div className="cs-field">
           <label className="cs-field-label" htmlFor="cs-preset">{s.tool.presetLabel}</label>
           <select
+            ref={presetRef}
             className="cs-select"
             data-tool-input="presetoutfit"
             id="cs-preset"
             name="presetoutfit"
-            value={preset}
+            defaultValue={preset}
             onChange={(e) => {
               setPreset(e.target.value);
               setSource("preset");
@@ -571,7 +597,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             name="outfitdescription"
             placeholder={s.tool.descriptionPlaceholder}
             rows={2}
-            value={description}
+            defaultValue={description}
             onChange={(e) => {
               setDescription(e.target.value);
               if (e.target.value.trim()) {
