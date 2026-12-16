@@ -125,16 +125,24 @@
   ],
   "faq": [
     {
-      "question": "How do I write an ai clothes swap prompt?",
-      "answer": "Follow the five-part pattern from the structure section above: the action (\"swap the top for…\"), the garment named precisely, its fabric and fit, a definite color, and the keep instructions — \"keep the face, hair and pose unchanged\". The templates on this page are that pattern already filled in."
+      "answer": "Follow the five-part pattern from the structure section above: the action (\"swap the top for…\"), the garment named precisely, its fabric and fit, a definite color, and the keep instructions — \"keep the face, hair and pose unchanged\". The templates on this page are that pattern already filled in.",
+      "question": "How do I write an ai clothes swap prompt?"
     },
     {
-      "question": "Do these outfit swap prompts work free?",
-      "answer": "Yes. Paste any template into [Clothes Swap](/), upload your own photo, and your first swap completes and downloads without an account — no sign-up before the first result, and no watermark on it."
+      "answer": "Often you don't. A preset names the garment for you, so a short prompt only needs the details the preset can't say: the color, the fabric or the fit — for example \"a heather-grey fleece hoodie, hood down\". A full five-part prompt earns its length when you use Custom with a description or a garment photo.",
+      "question": "The presets already match my outfit — do I still need a prompt?"
     },
     {
-      "question": "What makes a clothes swap look realistic?",
-      "answer": "Three things, all prompt-controlled: matching the original lighting (\"blend into the existing lighting and shadows\"), naming the fabric so the folds hang correctly, and locking the pose so nothing about the body moves. A result that fails usually breaks one of the three — see the mistakes section above."
+      "answer": "Yes, if the photos are comparable. The wording describes the new clothes and what to keep, so the same prompt works on any photo of a person in a similar pose. Re-run it on very different photos — side profile, group shot, unusual lighting — and expect to adjust the keep instructions.",
+      "question": "Can I reuse one prompt on different photos?"
+    },
+    {
+      "answer": "A garment photo wins for looks: cut, color and print are copied exactly. A text description wins for control: you can say the fit and fabric precisely and add the keep instructions. On this site you can use both in one swap — the photo shows the garment, the description refines it.",
+      "question": "Which swaps more accurately: a text description or a garment photo?"
+    },
+    {
+      "answer": "Three things, all prompt-controlled: matching the original lighting (\"blend into the existing lighting and shadows\"), naming the fabric so the folds hang correctly, and locking the pose so nothing about the body moves. A result that fails usually breaks one of the three — see the mistakes section above.",
+      "question": "What makes a clothes swap look realistic?"
     }
   ]
 }
