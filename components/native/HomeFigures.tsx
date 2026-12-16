@@ -12,7 +12,7 @@ export function SwapGlance() {
       <tbody>
         <tr>
           <th scope="row">The photo</th>
-          <td>JPG, PNG or WebP, one person facing the camera, up to 15 MB.</td>
+          <td>JPG, PNG or WebP, one person facing the camera.</td>
         </tr>
         <tr>
           <th scope="row">The outfit</th>

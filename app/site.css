@@ -443,6 +443,9 @@
   gap: var(--space-3xs-2xs);
   align-items: center;
 }
+.cs-sliders label.cs-switch {
+  display: inline-flex;
+}
 .cs-sliders input[type="range"] {
   grid-column: 1 / -1;
   width: 100%;

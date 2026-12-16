@@ -297,13 +297,7 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
   const input = (
     <div className="cs-inputs">
       <div className="cs-field">
-        <div className="cs-field-head">
-          <span className="cs-field-label" id="person-label">{s.tool.photoLabel}</span>
-          <label className="cs-switch">
-            <input type="checkbox" name="keepfile" checked={keepFile} onChange={(event) => setKeepFile(event.target.checked)} />
-            <span className="cs-switch-text">{s.tool.keepFileLabel}</span>
-          </label>
-        </div>
+        <span className="cs-field-label" id="person-label">{s.tool.photoLabel}</span>
         <div
           className="cs-drop-wrap"
           onDragOver={(event) => { event.preventDefault(); setDragOver(true); }}
@@ -492,8 +486,15 @@ export function ClothesSwapTool({ strings: s }: { strings: UiStrings }) {
     </div>
   );
 
+  // The copy toggle, sliders and custom-outfit inputs all sit behind
+  // "More options": the first screen shows only the photo dropzone, the
+  // eight preset chips and the swap button.
   const sliders = (
     <div className="cs-sliders">
+      <label className="cs-switch">
+        <input type="checkbox" name="keepfile" checked={keepFile} onChange={(event) => setKeepFile(event.target.checked)} />
+        <span className="cs-switch-text">{s.tool.keepFileLabel}</span>
+      </label>
       {sliderRow("sc", s.tool.sliders.sc.label, s.tool.sliders.sc.hint, 30, 160, sc, setSc)}
       {sliderRow("vy", s.tool.sliders.vy.label, s.tool.sliders.vy.hint, 10, 90, vy, setVy)}
       {sliderRow("op", s.tool.sliders.op.label, s.tool.sliders.op.hint, 40, 100, op, setOp)}

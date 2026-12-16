@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap – Change Clothes in a Photo Free | Clothes Swap",
   "description": "Swap clothes on your own photo with AI. Upload a photo, pick an outfit, and download the result – one free swap a day, no sign-up before your first photo.",
   "h1": "AI Clothes Swap",
-  "heroText": "See any outfit on you before you buy it: upload a photo, choose the clothes — a preset, a garment photo, or a short description — and this AI clothes swap returns a realistic photo of you wearing it, free to download in full resolution with no watermark. The [pricing page](/pricing/) lists the plans.",
+  "heroText": "See any outfit on you before you buy it: upload a photo, choose the clothes, and this AI clothes swap returns a realistic photo of you wearing it — free to download, no watermark.",
   "factsLabel": "Facts checked",
   "factsChecked": "2026-12-16",
   "ctas": [
@@ -35,7 +35,7 @@
           "title": "Watch the swap run"
         },
         {
-          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one. Each swap uploads your photo to the server for processing, so trying another outfit runs the swap again.",
+          "body": "Download PNG saves the finished photo in full resolution with no watermark — a free swap downloads exactly like a paid one.",
           "title": "Download the result"
         }
       ],
@@ -58,7 +58,7 @@
           "title": "Plan an event outfit"
         },
         {
-          "body": "Test a bold print or a new cut on your own photo first. The swap costs one of your allowance, not a purchase you regret.",
+          "body": "Test a bold print or a new cut on your own photo first.",
           "title": "Try a style you wouldn't buy"
         }
       ],
@@ -69,15 +69,15 @@
       "id": "privacy-note",
       "items": [
         {
-          "body": "Your photo is used to make your result. A copy is kept only to test and improve the tool's quality, kept for at most 7 days, and then deleted automatically. It is never published.",
+          "body": "Your photo is used to make your result, never published, and handled exactly as the [privacy policy](/privacy/) states.",
           "title": "Your photo stays yours"
         },
         {
-          "body": "Every swap runs on this site's server with an AI clothes changer model ([OpenAI's gpt-image-1](https://platform.openai.com/docs/models/gpt-image-1), the same model family you can read about on OpenAI's own site). Your photo travels to the server for the request and nowhere else; results wait behind a private link, then are deleted — the [privacy policy](/privacy/) states for how long.",
+          "body": "Every swap runs on this site's server with an AI clothes changer model ([OpenAI's gpt-image-1](https://platform.openai.com/docs/models/gpt-image-1), the same model family you can read about on OpenAI's own site). Your photo travels to the server for the request and nowhere else.",
           "title": "Where it runs"
         },
         {
-          "body": "The site runs no advertising or tracking cookies. The [privacy policy](/privacy/) lists every category of data, and the [cookie policy](/cookies/) lists every cookie the site sets.",
+          "body": "The site runs no advertising or tracking cookies; the [cookie policy](/cookies/) lists every cookie the site sets.",
           "title": "No advertising trackers"
         }
       ],
@@ -96,7 +96,7 @@
     },
     {
       "question": "Do I need an account to try it?",
-      "answer": "No. Your first swap runs without an account, up to one free swap a day. Signing in with Google raises that to 30 free swaps a month instead of the daily one. A swap that fails never uses your allowance."
+      "answer": "No. Your first swap runs without an account, up to one free swap a day. Signing in with Google raises that to 30 free swaps a month instead of the daily one."
     },
     {
       "question": "What can I use as the outfit?",
@@ -104,11 +104,11 @@
     },
     {
       "question": "What kind of photo works best?",
-      "answer": "A JPG, PNG or WebP up to 15 MB, showing one person facing the camera, standing clearly with the clothes visible. Clear, well-lit, front-facing photos give the best result; cropped, blurry or heavily filtered photos come out worse."
+      "answer": "One person facing the camera, standing clearly with the clothes visible. Clear, well-lit, front-facing photos give the best result; cropped, blurry or heavily filtered photos come out worse."
     },
     {
       "question": "What happens to my photo?",
-      "answer": "It is used to make your result, and a copy is kept only to test and improve the tool's quality — at most 7 days, then deleted automatically. It is never published, and the site sets no advertising or tracking cookies; the [privacy policy](/privacy/) states this in full."
+      "answer": "Your photo is used to make your result and is never published; the [privacy policy](/privacy/) states how long anything is kept, and the [cookie policy](/cookies/) lists every cookie the site sets."
     },
     {
       "question": "Whose photos can I swap?",
@@ -116,7 +116,7 @@
     },
     {
       "question": "What if a result looks wrong?",
-      "answer": "Clear, front-facing photos of one person give the best results. If a swap still comes out badly, send what you uploaded and what you expected through the [contact page](/contact/) and it will be looked at."
+      "answer": "If a swap comes out badly, send what you uploaded and what you expected through the [contact page](/contact/) and it will be looked at."
     }
   ],
   "schema": {
@@ -167,7 +167,7 @@
             "name": "What happens to my photo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is used to make your result, and a copy is kept only to test and improve the tool's quality — at most 7 days, then deleted automatically. It is never published, and the site sets no advertising or tracking cookies."
+              "text": "Your photo is used to make your result and is never published; the privacy policy states how long anything is kept, and the cookie policy lists every cookie the site sets."
             }
           },
           {
@@ -175,7 +175,7 @@
             "name": "What kind of photo works best?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A JPG, PNG or WebP up to 15 MB, showing one person facing the camera, standing clearly with the clothes visible. Clear, well-lit, front-facing photos give the best result."
+              "text": "One person facing the camera, standing clearly with the clothes visible. Clear, well-lit, front-facing photos give the best result; cropped, blurry or heavily filtered photos come out worse."
             }
           },
           {
@@ -191,7 +191,7 @@
             "name": "What if a result looks wrong?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Clear, front-facing photos of one person give the best results. If a swap still comes out badly, send what you uploaded and what you expected through the contact page."
+              "text": "If a swap comes out badly, send what you uploaded and what you expected through the contact page and it will be looked at."
             }
           }
         ]

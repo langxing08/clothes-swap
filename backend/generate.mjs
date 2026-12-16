@@ -12,6 +12,7 @@ import {
 } from "./util.mjs";
 import { subjectInfo, newAnonId, anonSetCookie } from "./auth.mjs";
 import { generateSwap } from "./provider.mjs";
+import { PAID_TIERS } from "./pricing.mjs";
 
 const ALLOW_ANON_DAILY = 1;
 const ALLOW_FREE_MONTHLY = 30;
@@ -136,11 +137,7 @@ export async function handleGeneratePost(request, env) {
         error: "allowance_exhausted",
         plan: anon ? "free-anonymous" : "free",
         resets: kind === "daily" ? nextDayKey() : nextMonthKey(),
-        tiers: [
-          { name: "Pro", price_usd: 10, generations: 80 },
-          { name: "Studio", price_usd: 22, generations: 200 },
-          { name: "Swap Pack", price_usd: 10, generations: 40 },
-        ],
+        tiers: PAID_TIERS,
       },
       extra
     );

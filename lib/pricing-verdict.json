@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-16T10:08:33.446Z",
+  "page": "/pricing/",
+  "sourceOfTruth": "backend/pricing.mjs",
+  "renderedPageChecked": true,
+  "tiers": [
+    {
+      "tier": "free",
+      "page": "$0",
+      "expected": "$0",
+      "rendered": "$0",
+      "verdict": "matched"
+    },
+    {
+      "tier": "pro",
+      "page": "$4 first month, then $10/mo",
+      "expected": "$4, $10",
+      "rendered": "$4, $10",
+      "verdict": "matched"
+    },
+    {
+      "tier": "pro-yearly",
+      "page": "$100/yr ($8.33/mo)",
+      "expected": "$8.33, $100",
+      "rendered": "$8.33, $100",
+      "verdict": "matched"
+    },
+    {
+      "tier": "studio",
+      "page": "$22/mo",
+      "expected": "$22",
+      "rendered": "$22",
+      "verdict": "matched"
+    },
+    {
+      "tier": "studio-yearly",
+      "page": "$220/yr ($18.33/mo)",
+      "expected": "$18.33, $220",
+      "rendered": "$18.33, $220",
+      "verdict": "matched"
+    },
+    {
+      "tier": "pack",
+      "page": "$10 once",
+      "expected": "$10",
+      "rendered": "$10",
+      "verdict": "matched"
+    }
+  ],
+  "summary": "Step-4 price verification closed: 6/6 tiers matched against backend/pricing.mjs — Free $0; Pro $4 first month then $10/mo, $100/yr ($8.33/mo); Studio $22/mo, $220/yr ($18.33/mo); 40 Swap Pack $10 once; rendered /pricing/ carries no off-canon price."
+}
