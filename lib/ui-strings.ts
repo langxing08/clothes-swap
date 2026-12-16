@@ -9,6 +9,7 @@ export const en = {
   chrome: {
     menuLabel: "Menu",
     skipToContent: "Skip to content",
+    lastUpdated: "Last updated",
   },
   faqTitle: "Questions people ask",
   legal: {

@@ -10,6 +10,7 @@ import { ClothesSwapTool } from "./ClothesSwapTool";
 import { HowFigure } from "./HowFigure";
 import { AllowanceTable, PrivacyFigure, SwapGlance, UseCaseList } from "./HomeFigures";
 import type { NativeRouteProps } from "./registry";
+import { pageUpdatedAt } from "../../lib/content";
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
@@ -73,7 +74,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           />
         ) : null}
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>
   );
 }

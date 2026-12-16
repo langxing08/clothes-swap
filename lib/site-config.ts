@@ -197,6 +197,11 @@ export type SiteConfig = {
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;
+  /** The site-wide last-revised date (ISO yyyy-mm-dd), the shared source of
+   *  truth for the footer's visible "Last updated" marker and the JSON-LD
+   *  dateModified fallback: a page whose own content carries a newer date
+   *  shows that one instead. */
+  lastUpdated?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */

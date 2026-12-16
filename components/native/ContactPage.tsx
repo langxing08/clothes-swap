@@ -8,6 +8,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { ContactForm } from "./ContactForm";
 import type { NativeRouteProps } from "./registry";
+import { pageUpdatedAt } from "../../lib/content";
 
 export function ContactPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
@@ -67,7 +68,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
           ) : null}
         </Section>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>
   );
 }

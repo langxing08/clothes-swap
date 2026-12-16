@@ -6,6 +6,7 @@ import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
+import { pageUpdatedAt } from "../../lib/content";
 
 export function LegalPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
@@ -40,7 +41,7 @@ export function LegalPage({ route, content, config }: NativeRouteProps) {
           action={<a className="ss-primary" href="/">{s.legal.backAction}</a>}
         />
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>
   );
 }

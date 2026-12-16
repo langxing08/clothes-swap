@@ -311,3 +311,45 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
 export function buildSiteConfig(config: SiteConfig): string {
   return JSON.stringify(config, null, 2);
 }
+
+/** The latest dated day the page's own content names: an ISO date in the body
+ *  copy, a table's lastCheckedAt or a row's observedAt, or the copy's own
+ *  schema dateModified/datePublished. The visible last-updated marker and the
+ *  JSON-LD read the same value, so the two can never disagree. */
+export function latestCheckedAt(content: PageContent): string | null {
+  const candidates: string[] = [];
+  const add = (value: unknown) => {
+    if (typeof value === "string") {
+      const match = value.match(/\d{4}-\d{2}-\d{2}/);
+      if (match) candidates.push(match[0]);
+    }
+  };
+  add(content.heroText);
+  for (const section of content.sections ?? []) {
+    add(section.body);
+    add(section.table?.lastCheckedAt);
+    for (const row of section.table?.rows ?? []) add(row.observedAt);
+    for (const item of section.items ?? []) add(item.body);
+  }
+  const scan = (value: unknown): void => {
+    if (Array.isArray(value)) { value.forEach(scan); return; }
+    if (!value || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+      if (key === "dateModified" || key === "datePublished") add(child);
+      scan(child);
+    }
+  };
+  scan(content.schema);
+  if (!candidates.length) {
+    const nested = JSON.stringify(content).match(/\d{4}-\d{2}-\d{2}/g) ?? [];
+    candidates.push(...nested);
+  }
+  if (!candidates.length) return null;
+  return candidates.sort().at(-1) as string;
+}
+
+/** The date a page last changed, shown as the footer's last-updated marker:
+ *  the page content's own latest date, else the site-wide one from the config. */
+export function pageUpdatedAt(content: PageContent, siteUpdated?: string | null): string | null {
+  return latestCheckedAt(content) ?? siteUpdated ?? null;
+}

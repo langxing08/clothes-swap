@@ -62,9 +62,25 @@ export function SiteHeader({ config, path, currentPath }: SiteHeaderProps) {
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
+export function SiteFooter({ config, updated }: { config: SiteConfig; updated?: string | null }) {
+  const s = uiStringsFor();
+  const shown = updated
+    ? new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+    : null;
+  const smallprint =
+    shown || config.footerNote ? (
+      <>
+        {shown ? (
+          <span className="ss-footer-updated">
+            {s.chrome.lastUpdated}{" "}
+            <time dateTime={updated ?? undefined}>{shown}</time>.{" "}
+          </span>
+        ) : null}
+        {config.footerNote}
+      </>
+    ) : undefined;
   return (
-    <Footer smallprint={config.footerNote}>
+    <Footer smallprint={smallprint}>
       {(config.footerGroups ?? []).map((group) => (
         <nav key={group.title} aria-label={group.title}>
           <h2 className="ss-footer-title">{group.title}</h2>

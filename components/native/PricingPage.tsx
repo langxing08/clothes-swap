@@ -13,6 +13,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { ResultsCounter } from "./ResultsCounter";
+import { pageUpdatedAt } from "../../lib/content";
 
 type PlanItem = { title: string; body: string };
 type ComparisonTable = {
@@ -174,7 +175,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
           />
         </Section>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>
   );
 }
