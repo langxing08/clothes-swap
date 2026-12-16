@@ -19,7 +19,7 @@
     {
       "id": "cancelling",
       "title": "Cancelling a subscription",
-      "body": "You can cancel any subscription at any time. Cancelling stops the next charge; your plan, with its full monthly or yearly generation allowance, stays active until the period you already paid for ends.",
+      "body": "You can cancel any subscription at any time. Cancelling stops the next charge; your plan, with its full monthly or yearly generation allowance, stays active until the period you already paid for ends. To cancel, write through the contact page and we stop the next charge.",
       "items": [
         {
           "title": "Pro",
@@ -46,11 +46,11 @@
         },
         {
           "title": "We review the request",
-          "body": "Payments are processed by Stripe and never stored by us, so we match your request against the order details Stripe shares with us. We reply with a decision, usually within a few business days."
+          "body": "Payments are processed by our payment provider and never stored by us, so we match your request against the order details the provider shares with us. We reply with a decision, usually within a few business days."
         },
         {
           "title": "If it is approved",
-          "body": "Approved refunds go back to the original payment method through Stripe. Your bank may take a few more days to show the money."
+          "body": "Approved refunds go back to the original payment method through our payment provider. Your bank may take a few more days to show the money."
         }
       ]
     },
@@ -109,7 +109,7 @@
     },
     {
       "question": "Who processes the payment and the refund?",
-      "answer": "Stripe processes both. We never see or store your card details, and an approved refund is issued back to the same payment method Stripe charged."
+      "answer": "Our payment provider processes both. We never see or store your card details, and an approved refund is issued back to the same payment method it charged."
     },
     {
       "question": "What if I was charged twice?",

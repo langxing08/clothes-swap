@@ -134,7 +134,7 @@
     },
     {
       "question": "How do I cancel a subscription?",
-      "answer": "Cancel from your account, any time, with no reason required. The plan stays active until the end of the period you paid for and does not renew after that."
+      "answer": "Cancel any time, with no reason required: write through the [contact page](/contact/) and we stop the next charge. The plan stays active until the end of the period you paid for and does not renew after that."
     },
     {
       "question": "Can I get a refund?",
@@ -171,7 +171,7 @@
             "name": "How do I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account, any time. The plan stays active until the end of the period you paid for and does not renew after that."
+              "text": "Cancel any time: write through the contact page and we stop the next charge. The plan stays active until the end of the period you paid for and does not renew after that."
             }
           },
           {
