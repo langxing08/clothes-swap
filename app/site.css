@@ -298,6 +298,29 @@
   color: var(--text-quiet);
   margin: 10px 0 0;
 }
+/* Trust bar directly under the hero tool: the three facts that answer the
+   visitor's first doubts (cost, wait, privacy) before any scroll. */
+.cs-trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.cs-trust li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 60ch;
+}
+.cs-trust li::before {
+  content: "✓";
+  color: var(--accent);
+  font-weight: 700;
+}
 .cs-preset-row {
   display: flex;
   flex-wrap: wrap;

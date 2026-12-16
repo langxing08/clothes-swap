@@ -25,6 +25,11 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
           <ClothesSwapTool strings={s} />
         </HeroTool>
+        <ul className="cs-trust">
+          <li>Free to try — one swap a day, no account or sign-up</li>
+          <li>Results in under a minute</li>
+          <li>Private upload, auto-deleted within 7 days; full-resolution downloads with no watermark</li>
+        </ul>
         {flow.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
             key: `${section.id}-${index}`,
