@@ -124,6 +124,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const deviceMsRef = useRef<number | null>(null);
   const timerRef = useRef<number | null>(null);
   const personInputRef = useRef<HTMLInputElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const refInputRef = useRef<HTMLInputElement | null>(null);
   const descRef = useRef<HTMLTextAreaElement | null>(null);
   const presetRef = useRef<HTMLSelectElement | null>(null);
@@ -214,6 +215,12 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         ? "reference"
         : null;
   const ready = Boolean(personFile || usingSample) && missing === null;
+  // The reference-garment field lives inside the "More options" fold; open the
+  // fold whenever that outfit source is chosen so the field stays reachable.
+  const openMore = () => rootRef.current?.querySelector("details.ss-tool-more")?.setAttribute("open", "");
+  useEffect(() => {
+    if (source === "reference") openMore();
+  }, [source]);
   const working = phase === "working";
   const state: "idle" | "working" | "success" | "error" = working ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
   const laneNow: "device" | "cloud" = cloud.allowed && (cloud.remaining === null || cloud.remaining > 0) ? "cloud" : "device";
@@ -373,6 +380,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     const missingOutfit =
       activeNow === "description" ? !descNow : activeNow === "reference" ? !refFile : false;
     if (missingOutfit) {
+      if (activeNow === "reference") openMore();
       const el = activeNow === "description" ? descRef.current : refInputRef.current;
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       el?.focus({ preventScroll: true });
@@ -568,26 +576,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           </select>
         </div>
         <div className="cs-field">
-          <label className="cs-field-label" htmlFor="cs-ref">{s.tool.referenceLabel}</label>
-          <div className="cs-garment-row">
-            <label className="ss-file ss-secondary cs-filebtn">
-              <input
-                ref={refInputRef}
-                accept="image/jpeg,image/png,image/webp"
-                className="ss-file-input"
-                data-tool-input="referencegarment"
-                id="cs-ref"
-                name="referencegarment"
-                type="file"
-                onChange={(e) => onRefPicked(e.target.files)}
-              />
-              {refFile ? s.tool.changeReference : s.tool.chooseReference}
-            </label>
-            {refUrl ? <img alt={s.tool.referenceAlt} className="cs-ref-thumb" src={refUrl} /> : null}
-          </div>
-          <span className="cs-hint">{refFile ? refFile.name : s.tool.referenceHint}</span>
-        </div>
-        <div className="cs-field">
           <label className="cs-field-label" htmlFor="cs-description">{s.tool.descriptionLabel}</label>
           <textarea
             ref={descRef}
@@ -634,7 +622,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
                   ? s.tool.primaryReady
                   : s.tool.primaryNotReady}
       </PrimaryAction>
-      <p className="cs-smallprint">{inline(s.tool.privacyLine)}</p>
     </div>
   );
 
@@ -748,6 +735,26 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const optionsPane = (
     <div className="cs-more">
+      <div className="cs-field">
+        <label className="cs-field-label" htmlFor="cs-ref">{s.tool.referenceLabel}</label>
+        <div className="cs-garment-row">
+          <label className="ss-file ss-secondary cs-filebtn">
+            <input
+              ref={refInputRef}
+              accept="image/jpeg,image/png,image/webp"
+              className="ss-file-input"
+              data-tool-input="referencegarment"
+              id="cs-ref"
+              name="referencegarment"
+              type="file"
+              onChange={(e) => onRefPicked(e.target.files)}
+            />
+            {refFile ? s.tool.changeReference : s.tool.chooseReference}
+          </label>
+          {refUrl ? <img alt={s.tool.referenceAlt} className="cs-ref-thumb" src={refUrl} /> : null}
+        </div>
+        <span className="cs-hint">{refFile ? refFile.name : s.tool.referenceHint}</span>
+      </div>
       <label className="cs-switch">
         <input checked={keepFile} name="keepfile" type="checkbox" onChange={(e) => setKeepFile(e.target.checked)} />
         <span>{s.tool.keepFileLabel}</span>
@@ -756,7 +763,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   );
 
   return (
-    <div data-capability="clothes-swap" data-operation="tool-spec" data-state={state}>
+    <div ref={rootRef} data-capability="clothes-swap" data-operation="tool-spec" data-state={state}>
       <ToolFrame
         error={phase === "error" ? errorCode : undefined}
         id="swap-tool"
@@ -767,6 +774,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         result={resultPane}
         state={state}
       />
+      <p className="cs-smallprint">{inline(s.tool.privacyLine)}</p>
     </div>
   );
 }
