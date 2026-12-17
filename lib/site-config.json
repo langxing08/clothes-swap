@@ -1185,6 +1185,7 @@
   "analyticsTags": {
     "ga4": "G-YL9N2FLT8R",
     "clarity": "zu7xfsmbc6",
+    "gtm": "GTM-NT8JG3T8",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "swaptryon.com"
