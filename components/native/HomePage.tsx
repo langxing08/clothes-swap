@@ -9,7 +9,6 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PLAN_PRICING } from "../../backend/pricing.mjs";
 import type { PaywallOffer } from "../Paywall";
 import { SwapTool } from "./SwapTool";
-import { AllowanceTable, DeviceCloudTable } from "./HomeFigures";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
 
@@ -74,7 +73,6 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
               {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
-              {section.id === "free-and-cloud" ? <DeviceCloudTable /> : null}
             </Section>
           );
         })}
@@ -83,7 +81,6 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         </p>
         {content.faq?.length ? (
           <Section id="faq" title={s.faqTitle}>
-            <AllowanceTable />
             <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
