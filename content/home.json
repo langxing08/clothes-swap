@@ -43,31 +43,6 @@
       "body": "The whole tool works [free in your browser](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API), with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) sell cloud uses."
     },
     {
-      "id": "dress-example",
-      "title": "A complete dress try-on example: photo plus one description line",
-      "body": "Your input is one photo of yourself plus a single written line. Type the line in the Describe it tab and press the swap button, and the result shows that dress on your picture.",
-      "items": [
-        {
-          "title": "The line",
-          "body": "\"floor-length sage-green satin dress with thin straps and a slight A-line skirt\""
-        },
-        {
-          "title": "How the tool reads it",
-          "body": "\"sage-green\" reads as green, satin sets the sheen, \"floor-length\" drops the hem to the ankles. A typed description always wins over the preset chips — the \"White summer dress\" preset is replaced the same way."
-        }
-      ]
-    },
-    {
-      "id": "dress-description-tips",
-      "title": "How to write dress and gown descriptions that land",
-      "body": "Name the colour, the fabric, the cut and length, and one detail: the sleeves, the neckline or the train. Avoid vague words like \"pretty dress\". The more specific the garment, the closer the result."
-    },
-    {
-      "id": "style-strength",
-      "title": "Control how much changes with style strength",
-      "body": "A lower strength keeps more of your original photo, so your pose and background stay as they are. A higher strength commits fully to the described garment. For dresses, start mid-range and adjust from there."
-    },
-    {
       "id": "five-outfits",
       "title": "The short answer: five outfits people try most",
       "body": "Each outfit below comes as one paste-ready line for the tool's Describe it tab, plus the blend level to expect. A high blend means the line replaces the whole outfit — a dress or a suit; a lower blend keeps more of your photo and changes one piece. The [prompts page](/prompts/) teaches how to write lines like these yourself.",
@@ -91,146 +66,6 @@
         {
           "title": "5 · Weekend knit sweater",
           "body": "Soft beige, top only — the lowest-blend line; your trousers stay."
-        }
-      ]
-    },
-    {
-      "id": "commute-outfit",
-      "title": "Daily commute outfit: the full description and blend level",
-      "body": "The look most people try first, because it is the outfit they already own in three colours. This line follows the [business casual](https://en.wikipedia.org/wiki/Business_casual) dress code: structured, but not black-tie.",
-      "items": [
-        {
-          "title": "Paste this into Describe it",
-          "body": "\"navy cotton-blend suit jacket with matching straight trousers\""
-        },
-        {
-          "title": "Blend level to expect",
-          "body": "Full outfit: the suit line swaps the jacket and trousers together in one pass, while your face, pose and background stay as they are."
-        },
-        {
-          "title": "Make it yours",
-          "body": "One colour word changes the whole read: \"charcoal\" for a grey commute look, \"beige\" for summer. The wording patterns behind these lines are on the [prompts page](/prompts/)."
-        }
-      ]
-    },
-    {
-      "id": "party-outfit",
-      "title": "Date-night and party outfit: the full description and blend level",
-      "body": "The classic [little black dress](https://en.wikipedia.org/wiki/Little_black_dress), described so the tool can actually sew it onto your photo: one colour, one fabric, one length.",
-      "items": [
-        {
-          "title": "Paste this into Describe it",
-          "body": "\"black satin slip dress, knee length, thin straps, cowl neckline\""
-        },
-        {
-          "title": "Blend level to expect",
-          "body": "High: a dress line rewrites the whole outfit in one pass, so the result reads as a full restyle. Your face and pose stay."
-        },
-        {
-          "title": "Make it yours",
-          "body": "\"burgundy velvet\" for winter, \"sage-green linen\" for a garden party — swap the colour and fabric words, keep the rest of the line."
-        }
-      ]
-    },
-    {
-      "id": "beach-outfit",
-      "title": "Beach and summer-dress outfit: the full description and blend level",
-      "body": "Holiday photos are the second-most-swapped kind. This line is a [sundress](https://en.wikipedia.org/wiki/Sundress) in the tool's own vocabulary: cotton, white, midi.",
-      "items": [
-        {
-          "title": "Paste this into Describe it",
-          "body": "\"white cotton sundress with puff sleeves and a smocked bodice, midi length\""
-        },
-        {
-          "title": "Blend level to expect",
-          "body": "High: the dress line replaces the whole outfit — and \"midi\" lands the hem at mid-calf instead of the knee."
-        },
-        {
-          "title": "Make it yours",
-          "body": "\"pale blue\" for the same dress by the pool; \"satin maxi\" turns it into an evening dress for dinner photos."
-        }
-      ]
-    },
-    {
-      "id": "interview-outfit",
-      "title": "Interview formal outfit: the full description and blend level",
-      "body": "Formal is where a bad swap shows most, so this line keeps to the [business suit](https://en.wikipedia.org/wiki/Business_suit) shape: one colour, matte fabric, nothing loose.",
-      "items": [
-        {
-          "title": "Paste this into Describe it",
-          "body": "\"charcoal wool suit, tailored fit, matching jacket and trousers\""
-        },
-        {
-          "title": "Blend level to expect",
-          "body": "Full outfit, with the crisp shirt band kept visible: the suit line replaces jacket and trousers together."
-        },
-        {
-          "title": "Make it yours",
-          "body": "\"navy wool suit\" is the other safe interview colour; keep the fabric matte — shine reads less formal in a result."
-        }
-      ]
-    },
-    {
-      "id": "knit-outfit",
-      "title": "Weekend knit set: the full description and blend level",
-      "body": "Not every swap should be a restyle. The lowest-blend line on this page changes one piece and keeps your trousers, shoes and background untouched — the style-strength section above's low setting, in one line.",
-      "items": [
-        {
-          "title": "Paste this into Describe it",
-          "body": "\"soft beige knit sweater, relaxed fit, crew neckline\""
-        },
-        {
-          "title": "Blend level to expect",
-          "body": "Low: a top-only line swaps the sweater and keeps everything below the waist as it is."
-        },
-        {
-          "title": "Make it yours",
-          "body": "\"light blue\" or \"dark green\" — the knit line takes any colour word, and \"wool\" or \"cashmere\" thickens the texture."
-        }
-      ]
-    },
-    {
-      "id": "photo-tips",
-      "title": "Which photo suits which swap: photo tips",
-      "body": "The description line is half the job; the photo is the other half. Match the photo to the outfit you chose above.",
-      "items": [
-        {
-          "title": "Front-facing, one person",
-          "body": "A clear, front-facing photo of one person gives the tool the cleanest garment region to work on — that is what the upload hint asks for."
-        },
-        {
-          "title": "Full body for dresses and suits",
-          "body": "The slip dress and both suit lines need your legs in frame; a waist-up portrait suits the knit sweater and shirts."
-        },
-        {
-          "title": "Even light, plain background",
-          "body": "A flat-lit photo against a plain wall blends best; hard side light makes the swapped fabric read wrong."
-        },
-        {
-          "title": "Sharp beats stylish",
-          "body": "A slightly dull, sharp phone photo beats an artistic blurry one — the tool cannot invent detail the camera missed."
-        }
-      ]
-    },
-    {
-      "id": "outfit-faq",
-      "title": "FAQ: trying these five outfits",
-      "items": [
-        {
-          "title": "Do these lines replace the presets?",
-          "body": "Yes. Anything typed into the Describe it tab wins over the preset chips; the \"White summer dress\" preset behaves exactly like the beach line above."
-        },
-        {
-          "title": "Why did my result blend more than expected?",
-          "body": "Dress and suit lines replace the whole outfit in one pass, so they read as a high blend; the sweater line keeps everything below the waist. Shortening the line pulls the swap back."
-        },
-        {
-          "title": "Can I reuse these lines on other photos?",
-          "body": "Yes — the lines describe the outfit, not the photo. The same line works on any front-facing photo, yours or a client's."
-        },
-        {
-          "title": "Where do I learn to write my own?",
-          "body": "On the [prompts page](/prompts/): it teaches the colour-fabric-cut pattern these five lines follow, with templates to copy."
         }
       ]
     },
@@ -270,7 +105,7 @@
         "name": "Clothes Swap",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-    "dateModified": "2026-12-17",
+        "dateModified": "2026-12-17",
         "url": "https://swaptryon.com/",
         "description": "Free AI clothes swap: change outfits on your own photo in the browser, no sign up.",
         "offers": [

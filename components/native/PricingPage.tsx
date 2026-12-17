@@ -61,7 +61,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
+        <Section id="plans" level={1} title={content.h1} lead={content.heroText} className="cs-hero">
           {config.publicSalesAllowed === false ? (
             <p className="cs-paused-note">{s.pricing.pausedNote}</p>
           ) : null}

@@ -9,8 +9,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PLAN_PRICING } from "../../backend/pricing.mjs";
 import type { PaywallOffer } from "../Paywall";
 import { SwapTool } from "./SwapTool";
-import { HowFigure } from "./HowFigure";
-import { AllowanceTable, DeviceCloudTable, SwapGlance } from "./HomeFigures";
+import { AllowanceTable, DeviceCloudTable } from "./HomeFigures";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
 
@@ -74,9 +73,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           }));
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {section.id === "how-it-works" ? <HowFigure /> : null}
               {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
-              {section.id === "how-it-works" ? <SwapGlance /> : null}
               {section.id === "free-and-cloud" ? <DeviceCloudTable /> : null}
             </Section>
           );
