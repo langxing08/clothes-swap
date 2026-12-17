@@ -68,6 +68,9 @@ export type PageSection = {
 export type PageContent = {
   title?: string;
   description?: string;
+  /** The ISO date the page's content last changed: the visible footer
+   *  "Last updated" marker and the JSON-LD dateModified read this one value. */
+  dateModified?: string;
   eyebrow?: string;
   h1: string;
   heroSubtitle?: string;
@@ -328,6 +331,7 @@ export function latestCheckedAt(content: PageContent): string | null {
       if (match) candidates.push(match[0]);
     }
   };
+  add(content.dateModified);
   add(content.heroText);
   for (const section of content.sections ?? []) {
     add(section.body);
