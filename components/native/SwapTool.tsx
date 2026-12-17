@@ -11,7 +11,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Dropzone, PrimaryAction, ToolFrame } from "../Layout";
+import { Dropzone, PrimaryAction, ToolFrame, inline } from "../Layout";
 import { track, trackSeen } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
 import { OfferCard, WaitCompare, type PaywallOffer } from "../Paywall";
@@ -570,7 +570,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         <div className="cs-field">
           <label className="cs-field-label" htmlFor="cs-ref">{s.tool.referenceLabel}</label>
           <div className="cs-garment-row">
-            <label className="ss-file cs-filebtn">
+            <label className="ss-file ss-secondary cs-filebtn">
               <input
                 ref={refInputRef}
                 accept="image/jpeg,image/png,image/webp"
@@ -634,7 +634,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
                   ? s.tool.primaryReady
                   : s.tool.primaryNotReady}
       </PrimaryAction>
-      <p className="cs-smallprint">{s.tool.privacyLine}</p>
+      <p className="cs-smallprint">{inline(s.tool.privacyLine)}</p>
     </div>
   );
 
@@ -643,7 +643,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       {phase === "error" ? (
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>
-          <p className="cs-hint">{errorDetail ?? s.tool.errorGeneric}</p>
+          <p className="cs-hint">{inline(errorDetail ?? s.tool.errorGeneric)}</p>
         </div>
       ) : null}
       {resultUrl ? (

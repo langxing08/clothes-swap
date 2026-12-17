@@ -169,6 +169,34 @@
 .ss-hero-tool .ss-tool-more {
   margin-block-start: 14px;
 }
+/* Wide containers (post-launch review, the loop on one 900px screen):
+   the drop lays thumb, words and button on one row and the outfit-source
+   field reads label-left like the preset groups, so the photo field stops
+   being the tool's tallest block. A narrow phone keeps the stacked drop. */
+@container ss-tool (min-width: 640px) {
+  .cs-inputs > .cs-field > .cs-dropzone-outer > .ss-drop.cs-drop-wrap {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: var(--space-2xs-xs, 14px);
+    min-height: 0;
+    padding-block: var(--space-3xs-2xs, 10px);
+  }
+  .cs-outfit > .cs-field:first-child {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: center;
+  }
+  .cs-outfit > .cs-field:first-child > .cs-field-label,
+  .cs-outfit > .cs-field:first-child > .cs-select {
+    grid-row: 1;
+  }
+  .cs-outfit > .cs-field:first-child > .cs-hint {
+    grid-column: 2;
+  }
+}
 .cs-inputs > .cs-field:has(> .ss-drop) {
   flex: 1 1 auto;
 }
@@ -311,7 +339,7 @@
 /* Wide containers: each group's label sits left of its row of pills, so
    the eight presets take two lines instead of four and the whole loop
    keeps to the first screen. */
-@container (min-width: 640px) {
+@container ss-tool (min-width: 640px) {
   .cs-presets {
     grid-template-columns: max-content 1fr;
     column-gap: 16px;
@@ -416,7 +444,7 @@
   flex-direction: column;
   gap: 12px;
 }
-@container (min-width: 640px) {
+@container ss-tool (min-width: 640px) {
   .cs-custom {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1002,6 +1030,27 @@
 }
 .cs-more { padding-top: var(--space-3xs-2xs, 10px); }
 
+/* Wide containers: the preset select and the reference upload share one
+   row (the source select keeps its full-width label-left row above), so
+   the whole loop — inputs, swap button and the folded options — stays
+   inside the first 900px at 1440x900. Placed after .cs-outfit's base
+   flex rule above, which would otherwise win the cascade. */
+@container ss-tool (min-width: 640px) {
+  .cs-outfit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3xs-2xs, 10px) 16px;
+    align-items: start;
+  }
+  .cs-outfit > .cs-field:first-child {
+    grid-column: 1 / -1;
+  }
+  /* One-line describe box on wide screens keeps the folded options
+     inside the first 900px (the visitor can resize it back). */
+  .cs-textarea { box-sizing: border-box; height: 44px; min-height: 44px; }
+  .cs-more { padding-top: 0; }
+}
+
 /* The one primary action spans its column. */
 .cs-run { width: 100%; min-height: 48px; font-size: 1.06rem; }
 .cs-filebtn { min-height: 44px; }
@@ -1010,6 +1059,19 @@
 .cs-mirror > .cs-compare,
 .cs-mirror > .cs-mirror-empty { height: auto; }
 .cs-mirror > .cs-compare { aspect-ratio: 3 / 4; }
+/* Wide containers (post-launch review, the loop on one 900px screen):
+   the result mirror takes a bounded height instead of the full 3:4 of its
+   column, so the result, its compare slider and its download actions stay
+   inside the first screen after a run. Narrow screens keep the full 3:4. */
+@container ss-tool (min-width: 880px) {
+  .cs-mirror {
+    gap: 10px;
+  }
+  .cs-mirror > .cs-compare {
+    aspect-ratio: auto;
+    height: min(56svh, 500px);
+  }
+}
 .cs-mirror > .cs-error:first-child {
   border: 1px solid var(--line-soft, #e3e4de);
   border-radius: var(--radius-m, 12px);
@@ -1050,6 +1112,14 @@
 .brand-logo { display: block; width: 22px; height: 22px; border-radius: 6px; }
 .ss-header-contact { min-height: 40px; display: inline-flex; align-items: center; }
 .ss-footer .ss-footer-updated { display: block; margin-top: 8px; }
+
+/* Desktop-viewport compaction for the tool's first screen (1440x900):
+   the named @container rules above resolve unevenly for some descendants
+   in Chromium, so the same declarations are repeated against the viewport. */
+@media (min-width: 900px) {
+  .cs-textarea { box-sizing: border-box; height: 44px; min-height: 44px; }
+  .cs-more { padding-top: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cs-bar-run,
