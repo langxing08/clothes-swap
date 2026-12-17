@@ -2,7 +2,7 @@
 // line as the tool's title, the working tool, one line under it), then the
 // approved sections in content/home.json's order, the closing back to the
 // tool, and the FAQ. Every word below the tool is the approved copy.
-import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
+import { Closing, Faq, inline, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -35,18 +35,34 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
-          {/* No checkout control while the site launches free first: with
-              publicSalesAllowed false the paywall cards stay off entirely
-              (nothing to buy today); flipping the config flag brings the
-              cards and their checkout back with no other change. */}
-          <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
-        </HeroTool>
-        <ul className="cs-trust">
-          <li>Free and unlimited on your device — no account</li>
-          <li>Your photo never leaves your browser</li>
-          <li>Full-resolution PNG downloads, no watermark</li>
-        </ul>
+        {/* The hero, reworked to the competitor benchmark (owner brief
+            orq_r19d1fcb18): H1, then the result-style subtitle, the three
+            trust points as small badges and the audience line — all before
+            the upload tool, which keeps the hero's prominent space. The one
+            sentence intro sits under the tool (HeroTool's own place), so
+            nothing long pushes the tool down the first screen. */}
+        <section id="swap-tool" aria-labelledby="swap-tool-title" className="ss-hero ss-lines cs-hero">
+          <div className="ss-hero-head">
+            <h1 id="swap-tool-title">{content.h1}</h1>
+            <p className="cs-hero-sub">{content.heroSubtitle}</p>
+            <ul className="cs-trust cs-trust-hero">
+              <li>Free and unlimited on your device — no account</li>
+              <li>Your photo never leaves your browser</li>
+              <li>Full-resolution PNG downloads, no watermark</li>
+            </ul>
+            <p className="cs-hero-audience">{content.heroAudience}</p>
+          </div>
+          <div className="ss-hero-tool">
+            {/* No checkout control while the site launches free first: with
+                publicSalesAllowed false the paywall cards stay off entirely
+                (nothing to buy today); flipping the config flag brings the
+                cards and their checkout back with no other change. */}
+            <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
+          </div>
+          <div className="ss-hero-intro">
+            <p>{inline(content.heroText)}</p>
+          </div>
+        </section>
         {flow.map((section) => {
           const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
             key: `${section.id}-${index}`,

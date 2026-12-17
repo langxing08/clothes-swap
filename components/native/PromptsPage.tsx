@@ -9,6 +9,27 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
 
+// The planned wardrobe-rail photo (asset-manifest: /images/outfit-rack.png),
+// rendered where the guide's long text-only run needs something to land on.
+// It is decoration from the site's own media plan — never a before/after
+// example (the owner's rule: no fabricated result images).
+function OutfitRackFigure() {
+  return (
+    <figure className="cs-rack-figure">
+      <img
+        src="/images/outfit-rack.png"
+        alt="Shirts, jackets and a gray hoodie hanging on a clothing rail against a plain wall"
+        width={867}
+        height={1300}
+        loading="lazy"
+      />
+      <figcaption>
+        The wardrobe rail the templates above swap in and out of — the site&apos;s own photo, free to reuse for any purpose.
+      </figcaption>
+    </figure>
+  );
+}
+
 export function PromptsPage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
   const sections = content.sections ?? [];
@@ -34,6 +55,7 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
             <Section key={section.id} id={section.id} title={section.title}>
               {section.body}
               {items.length ? <Points items={items} /> : null}
+              {section.id === "photo-tips" ? <OutfitRackFigure /> : null}
             </Section>
           );
         })}

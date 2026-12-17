@@ -2,7 +2,9 @@
   "title": "AI Clothes Swap: Change Outfits on Your Photo, Free",
   "description": "Swap clothes on your photo in your browser. Upload your photo, pick a preset, a garment or a written look, and download your result. Free, no sign up.",
   "h1": "AI clothes swap on your photo",
-  "heroText": "Clothes Swap is a free AI clothes swap: upload your photo, choose a preset outfit, a photo of a garment, or describe the look in words, and download your result. It runs in your browser, so your picture stays on your device and there is no sign up. For better outfit wording, take a ready-made line from the [prompt templates](/prompts/).",
+  "heroSubtitle": "See the outfit before you wear it — upload your photo, pick the clothes, get a realistic result in under a minute",
+  "heroAudience": "Built for shoppers, stylists and social creators",
+  "heroText": "Upload a photo, choose an outfit, and download a realistic result — one free swap a day, no sign-up",
   "ctas": [
     {
       "label": "Swap my outfit",
@@ -38,7 +40,7 @@
     {
       "id": "free-and-cloud",
       "title": "Free on your device",
-      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) sell cloud uses."
+      "body": "The whole tool works [free in your browser](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API), with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) sell cloud uses."
     },
     {
       "id": "faq",
@@ -81,6 +83,7 @@
         "name": "Clothes Swap",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
+    "dateModified": "2026-12-17",
         "url": "https://swaptryon.com/",
         "description": "Free AI clothes swap: change outfits on your own photo in the browser, no sign up.",
         "offers": [

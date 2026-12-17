@@ -70,6 +70,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  heroSubtitle?: string;
+  heroAudience?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
@@ -182,6 +184,8 @@ export function sanitizePageContent(page: PageContent): PageContent {
     title: page.title,
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
+    heroSubtitle: page.heroSubtitle ? sanitizeProse(page.heroSubtitle) : page.heroSubtitle,
+    heroAudience: page.heroAudience ? sanitizeProse(page.heroAudience) : page.heroAudience,
     heroText: sanitizeProse(page.heroText),
     sections: (page.sections ?? []).map((section) => ({
       ...section,

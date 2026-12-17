@@ -17,6 +17,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
   const whatToWrite = byId("what-to-write");
   const whatToInclude = byId("what-to-include");
   const limits = byId("limits");
+  const cannotHelp = byId("what-we-cannot-help");
   const cta = content.ctas?.[0];
 
   return (
@@ -55,6 +56,22 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
                 <div id="limits" className="cs-contact-limits">
                   <h2>{limits.title}</h2>
                   <p>{inline(limits.body)}</p>
+                </div>
+              ) : null}
+              {cannotHelp ? (
+                <div id="what-we-cannot-help">
+                  <h2>{cannotHelp.title}</h2>
+                  <p>{inline(cannotHelp.body)}</p>
+                  {cannotHelp.items?.length ? (
+                    <ul className="cs-write-list">
+                      {cannotHelp.items.map((item, index) => (
+                        <li key={`cannot-help-${index}`}>
+                          <strong>{item.title}</strong>
+                          <span>{inline(item.body)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               ) : null}
             </div>

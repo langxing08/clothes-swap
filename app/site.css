@@ -108,6 +108,56 @@
   max-width: 62ch;
 }
 
+/* Hero head, reworked to the competitor benchmark (owner brief
+   orq_r19d1fcb18): the kit moves everything after the H1 below the tool
+   (.ss-hero-head > * { order: 3 }), but this brief puts the subtitle, the
+   trust badges and the audience line above the tool, directly under the
+   H1 — so the head extras take the feature column at order 1 again. */
+.cs-hero .ss-hero-head > .cs-hero-sub,
+.cs-hero .ss-hero-head > .cs-trust-hero,
+.cs-hero .ss-hero-head > .cs-hero-audience {
+  grid-column: feature;
+  order: 1;
+  justify-self: start;
+  text-align: left;
+  max-inline-size: 62ch;
+}
+.cs-hero .ss-hero-head > .cs-hero-sub {
+  margin-block: var(--space-xs-s, 16px) 0;
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--text);
+}
+.cs-hero .ss-hero-head > .cs-trust-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-block: var(--space-xs-s, 16px) 0;
+  padding: 0;
+}
+.cs-trust-hero li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.cs-trust-hero li::before {
+  content: "✓";
+  color: var(--accent);
+  font-weight: 700;
+}
+.cs-hero .ss-hero-head > .cs-hero-audience {
+  margin-block: var(--space-xs-s, 16px) 0;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+
 /* The comp's stage: the content edge is the hero's 1200px (frame.css's
    reading container is narrower; the header, hero, sections and footer
    share this wider edge, and the kit's own measures keep prose readable). */
@@ -957,8 +1007,49 @@
   margin: 0 0 8px;
 }
 
-/* Reading prose keeps one measure (45-90 characters a line) in every section flow. */
-.ss-flow > :where(p, ul, ol) { max-inline-size: var(--ss-measure, 80ch); }
+/* Reading prose keeps one measure (45-90 characters a line) everywhere in
+   main — not only in section flows, so no page's paragraphs drift past
+   ~80 characters a line. */
+.ss-flow > :where(p, ul, ol) { max-inline-size: 75ch; }
+main :where(p, li, dd) { max-inline-size: 75ch; }
+
+/* The featured plan separates by fill (one tone step), not an at-rest ring:
+   shadows and outlines are for things that really float (design tells). */
+.ss-plan[data-featured] { box-shadow: none; background: var(--accent-soft); }
+
+/* The photo drop and the mirror's empty state read as tone-step fills inside
+   the tool card, not as nested boxes; drag-over still answers in accent. */
+.ss-drop.cs-drop-wrap { border-color: transparent; background: var(--surface-alt); }
+.ss-drop.cs-drop-wrap[data-over] { border-color: var(--accent); background: var(--accent-soft); }
+.cs-mirror > .cs-mirror-empty { background: transparent; }
+
+/* QA design-floor flat-title: the pages' h1s sit at the display scale, not
+   the smaller section-heading size the earlier round shrank them to. */
+.ss-section .ss-head > h1,
+.cs-hero h1 { font-size: var(--text-display); line-height: 1.15; }
+
+/* QA word-per-line at 390px: row-header tables outside the horizontally
+   scrolled ones stack each label above its value instead of squeezing
+   "The download" into a 77px column. */
+@media (max-width: 560px) {
+  table:not(.ss-scroll table):has(tbody th[scope=row]) tbody th,
+  table:not(.ss-scroll table):has(tbody th[scope=row]) tbody td {
+    display: block;
+    min-inline-size: 0;
+  }
+  table:not(.ss-scroll table):has(tbody th[scope=row]) tbody th {
+    margin-block-end: var(--space-3xs);
+  }
+}
+
+/* Contact write-list: label and note read as one block, not a loose pair. */
+.cs-write-list li { gap: 2px; line-height: 1.5; }
+
+/* Prompts page: the wardrobe-rail photo that breaks the long text-only run
+   (QA page-order route-2 and planned-media-not-rendered for this asset). */
+.cs-rack-figure { margin: var(--space-group, var(--space-m)) auto 0; max-inline-size: 340px; text-align: center; }
+.cs-rack-figure img { inline-size: 100%; height: auto; border-radius: var(--radius); }
+.cs-rack-figure figcaption { font-size: var(--step--1); color: var(--text-quiet); margin-block-start: var(--space-2xs); }
 
 /* ---- Cloud-credit tool states (SwapTool v2): selects, compare, working bar ---- */
 

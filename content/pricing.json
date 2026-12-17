@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly. Same 13 cloud uses a month."
+          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly."
         },
         {
           "title": "Credit pack",
@@ -57,8 +57,7 @@
               "Trying the tool"
             ],
             "status": "working",
-            "recordKey": "tier-free",
-            "observedAt": "2026-12-16"
+            "recordKey": "tier-free"
           },
           {
             "cells": [
@@ -69,8 +68,7 @@
               "Regular use without the wait"
             ],
             "status": "working",
-            "recordKey": "tier-pro",
-            "observedAt": "2026-12-16"
+            "recordKey": "tier-pro"
           },
           {
             "cells": [
@@ -81,8 +79,7 @@
               "Saving two months"
             ],
             "status": "working",
-            "recordKey": "tier-pro-annual",
-            "observedAt": "2026-12-16"
+            "recordKey": "tier-pro-annual"
           },
           {
             "cells": [
@@ -93,11 +90,9 @@
               "Occasional cloud results"
             ],
             "status": "working",
-            "recordKey": "tier-pack",
-            "observedAt": "2026-12-16"
+            "recordKey": "tier-pack"
           }
-        ],
-        "lastCheckedAt": "2026-12-16"
+        ]
       }
     },
     {
