@@ -1003,11 +1003,13 @@
   margin: 0 0 8px;
 }
 
-/* Reading prose keeps one measure (45-90 characters a line) everywhere in
-   main — not only in section flows, so no page's paragraphs drift past
-   ~80 characters a line. */
-.ss-flow > :where(p, ul, ol) { max-inline-size: 75ch; }
-main :where(p, li, dd) { max-inline-size: 75ch; }
+/* Reading prose keeps one measure (45-75 characters a line) everywhere in
+   main — not only in section flows. In this font one ch fits ~1.5 text
+   characters, so 46ch measures ≈ ≤75 characters a line. Leads get the
+   same cap in ch so the standfirst stays inside the floor too. */
+.ss-flow > :where(p, ul, ol) { max-inline-size: 46ch; }
+main :where(p, li, dd) { max-inline-size: 46ch; }
+.ss-head > :where(p) { max-inline-size: 46ch; }
 
 /* The featured plan separates by fill (one tone step), not an at-rest ring:
    shadows and outlines are for things that really float (design tells). */
