@@ -123,7 +123,7 @@ export function AllowanceTable() {
       <tbody>
         <tr>
           <th scope="row">On your own device</th>
-          <td>Free, unlimited, no account — your photo never uploads.</td>
+          <td>Free, no account — your photo never uploads.</td>
         </tr>
         <tr>
           <th scope="row">Pro</th>
@@ -161,7 +161,7 @@ export function DeviceCloudTable() {
       <tbody>
         <tr>
           <th scope="row">On your device (free)</th>
-          <td>Free, unlimited, no account. Your photo never leaves your browser; your hardware decides the speed.</td>
+          <td>Free, no account. Your photo never leaves your browser; your hardware decides the speed.</td>
         </tr>
         <tr>
           <th scope="row">Cloud use (paid plans)</th>
