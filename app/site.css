@@ -109,26 +109,22 @@
 }
 
 /* Hero head, reworked to the competitor benchmark (owner brief
-   orq_r19d1fcb18): the kit moves everything after the H1 below the tool
-   (.ss-hero-head > * { order: 3 }), but this brief puts the subtitle, the
-   trust badges and the audience line above the tool, directly under the
-   H1 — so the head extras take the feature column at order 1 again. */
-.cs-hero .ss-hero-head > .cs-hero-sub,
-.cs-hero .ss-hero-head > .cs-trust-hero,
-.cs-hero .ss-hero-head > .cs-hero-audience {
+   orq_r19d1fcb18): the subtitle stays above the tool, directly under
+   the H1 — so it takes the feature column at order 1 again. The trust
+   badges and the audience line moved under the tool into the intro
+   (post-launch item 1: nothing long above the tool's bottom). */
+.cs-hero .ss-hero-head > .cs-hero-sub {
   grid-column: feature;
   order: 1;
   justify-self: start;
   text-align: left;
   max-inline-size: 62ch;
-}
-.cs-hero .ss-hero-head > .cs-hero-sub {
   margin-block: var(--space-xs-s, 16px) 0;
   font-size: var(--step-1);
   line-height: 1.4;
   color: var(--text);
 }
-.cs-hero .ss-hero-head > .cs-trust-hero {
+.cs-hero .ss-hero-intro .cs-trust-hero {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -152,7 +148,7 @@
   color: var(--accent);
   font-weight: 700;
 }
-.cs-hero .ss-hero-head > .cs-hero-audience {
+.cs-hero .ss-hero-intro .cs-hero-audience {
   margin-block: var(--space-xs-s, 16px) 0;
   font-size: var(--step--1);
   color: var(--text-quiet);
@@ -224,7 +220,7 @@
    field reads label-left like the preset groups, so the photo field stops
    being the tool's tallest block. A narrow phone keeps the stacked drop. */
 @container ss-tool (min-width: 640px) {
-  .cs-inputs > .cs-field > .cs-dropzone-outer > .ss-drop.cs-drop-wrap {
+  .cs-inputs > .cs-field > .ss-drop.cs-drop-wrap {
     flex-direction: row;
     justify-content: flex-start;
     text-align: left;
@@ -1094,13 +1090,9 @@ main :where(p, li, dd) { max-inline-size: 75ch; }
 }
 .ss-file:focus-within { outline: 2px solid var(--accent, #5c6b4a); outline-offset: 2px; }
 
-/* The upload panel: one visible edge, drag-over answers in accent. */
-.cs-dropzone-outer { display: flex; }
-.cs-dropzone-outer .ss-drop { flex: 1; }
-.cs-dropzone-outer .ss-drop[data-over] {
-  border-color: var(--accent, #5c6b4a);
-  background: var(--accent-soft, #eef0e6);
-}
+/* The upload panel reads as a tone-step fill inside the tool card; drag-over
+   answers in accent via .ss-drop.cs-drop-wrap[data-over] above (post-launch
+   item 2: the drag handlers sit on the photo field itself, no wrapper). */
 .cs-drop-wrap { height: 100%; }
 
 /* Reference garment thumbnail beside its picker. */

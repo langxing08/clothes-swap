@@ -490,22 +490,21 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const inputPane = (
     <div className="cs-inputs">
-      <div className="cs-field">
+      <div
+        className="cs-field"
+        onDragLeave={() => setDragOver(false)}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          onPersonPicked(e.dataTransfer.files);
+        }}
+      >
         <label className="cs-field-label" htmlFor="cs-person">{s.tool.photoLabel}</label>
-        <div
-          className="cs-dropzone-outer"
-          onDragLeave={() => setDragOver(false)}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragOver(true);
-          }}
-          onDrop={(e) => {
-            e.preventDefault();
-            setDragOver(false);
-            onPersonPicked(e.dataTransfer.files);
-          }}
-        >
-          <Dropzone
+        <Dropzone
             choose={personFile ? s.tool.changePhoto : s.tool.choosePhoto}
             className="cs-drop-wrap"
             file={
@@ -525,7 +524,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             <img alt={usingSample ? s.tool.sampleAlt : s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
             <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : s.tool.dropText}</span>
           </Dropzone>
-        </div>
         <span className="cs-hint">{personFile ? personFile.name : s.tool.photoHint}</span>
         {personFile ? (
           <button className="ss-choose" type="button" onClick={useSample}>
@@ -766,7 +764,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     <div ref={rootRef} data-capability="clothes-swap" data-operation="tool-spec" data-state={state}>
       <ToolFrame
         error={phase === "error" ? errorCode : undefined}
-        id="swap-tool"
         input={inputPane}
         label={s.tool.regionLabel}
         options={optionsPane}
