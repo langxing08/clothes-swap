@@ -48,6 +48,21 @@
       "body": "Short answers to what people ask most."
     },
     {
+      "id": "dress-example",
+      "title": "A complete dress try-on example: photo plus one description line",
+      "body": "Your input is one photo of yourself plus a single written line. For example: \"floor-length sage-green satin dress with thin straps and a slight A-line skirt\". Type that line in the Describe it tab and press the swap button, and the result shows that dress on your picture. The \"White summer dress\" preset can be replaced the same way: typing the description in the Describe it tab tells the tool to follow your words instead of the preset."
+    },
+    {
+      "id": "dress-description-tips",
+      "title": "How to write dress and gown descriptions that land",
+      "body": "Name the colour, the fabric, the cut and length, and one detail: the sleeves, the neckline or the train. Avoid vague words like \"pretty dress\". The more specific the garment, the closer the result."
+    },
+    {
+      "id": "style-strength",
+      "title": "Control how much changes with style strength",
+      "body": "A lower strength keeps more of your original photo, so your pose and background stay as they are. A higher strength commits fully to the described garment. For dresses, start mid-range and adjust from there."
+    },
+    {
       "id": "swap-now",
       "title": "Swap an outfit now",
       "body": "Scroll back up, upload your photo, and see the outfit on you."
