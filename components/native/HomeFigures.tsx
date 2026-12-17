@@ -145,3 +145,33 @@ export function AllowanceTable() {
     </table>
   );
 }
+
+/** The free-and-cloud section's own facts, drawn as a table (QA: that screen
+    ran 252 words with nothing to land on). Same facts the section and the FAQ
+    state, one row per device-versus-cloud difference. */
+export function DeviceCloudTable() {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">How the swap runs</th>
+          <th scope="col">What that means for you</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">On your device (free)</th>
+          <td>Free, unlimited, no account. Your photo never leaves your browser; your hardware decides the speed.</td>
+        </tr>
+        <tr>
+          <th scope="row">Cloud use (paid plans)</th>
+          <td>Your picture goes to the site's server for that one request, and a stronger model finishes it.</td>
+        </tr>
+        <tr>
+          <th scope="row">Either way</th>
+          <td>The result downloads the same: full-resolution PNG, no watermark.</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}

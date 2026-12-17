@@ -97,13 +97,6 @@
   text-align: left;
   justify-self: start;
 }
-/* A section-level page h1 sits one step below the kit default (step-4 ≈ 44px
-   dwarfed the 18px copy, post-launch A23): the hero's own size (step-3) keeps
-   the title and its lead in proportion. Shared rule, so every page's h1 and
-   its copy keep the same relationship. */
-:where(.ss-section .ss-head > h1) {
-  font-size: var(--step-3);
-}
 .ss-hero-intro {
   max-width: 62ch;
 }
@@ -780,9 +773,9 @@
   min-height: 420px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  text-align: center;
+  text-align: left;
   gap: var(--space-2xs-xs);
   padding: var(--space-l) var(--space-m);
   color: var(--text-quiet);
@@ -1021,10 +1014,11 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 .ss-drop.cs-drop-wrap[data-over] { border-color: var(--accent); background: var(--accent-soft); }
 .cs-mirror > .cs-mirror-empty { background: transparent; }
 
-/* QA design-floor flat-title: the pages' h1s sit at the display scale, not
-   the smaller section-heading size the earlier round shrank them to. */
+/* QA design-floor flat-title: a page's h1 sits a full tier above the section
+   h2s — step-5 (about 55px at 1440) over step-3 headings and step-0 copy, the
+   display tier of the scale, on every page. */
 .ss-section .ss-head > h1,
-.cs-hero h1 { font-size: var(--text-display); line-height: 1.15; }
+.cs-hero h1 { font-size: var(--step-5); line-height: 1.1; }
 
 /* QA word-per-line at 390px: row-header tables outside the horizontally
    scrolled ones stack each label above its value instead of squeezing
