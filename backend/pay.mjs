@@ -1,114 +1,449 @@
-// /api/pay/* — the pricing contract's routes.
-// The owner has paused public sales (publicSalesAllowed: false), so nothing here
-// creates a checkout and no buy button exists anywhere on the site. The routes
-// still answer exactly as the contract declares for their current state:
-// signed-out checkout redirects to sign-in; missing Waffo keys answer
-// 503 waffo_not_connected; a paused store refuses with 403 sales_paused. The
-// webhook always verifies a signature over the raw body and rejects the rest.
+// Payments on Waffo (the owner's store) — checkout, the buyer's return, the
+// customer portal and the webhook that grants what was paid for. The selling
+// funnel's money events (checkout_started, checkout_completed, purchase,
+// refund, paid_task) are written here, straight into shipsite_events, never by
+// a page: the browser route refuses anything starting checkout_ or purchase_.
+// Sales follow PUBLIC_SALES_ALLOWED: when it is false nobody can buy and the
+// checkout route answers 403 sales_paused.
+//
+// Pricing source of truth: PLAN_PRICING in backend/pricing.mjs. Free swaps run
+// on the visitor's device (no cloud lane, no cost), so every unit sold here is
+// a cloud swap: the 3-swap pack ($2.99 once, entry offer), Pro ($5/mo) and
+// Pro yearly ($50/yr), 13 cloud swaps a month on the Pro plans. Products live
+// in the owner's Waffo store; PAYMENT_PRODUCT_IDS maps tier -> product id.
+// The Worker picks its keys by the environment it runs in ([env.preview] gets
+// PAYMENT_TEST_*, production the live PAYMENT_*), so production always charges
+// with the live pair. Webhooks are verified with @waffo/pancake-ts's
+// verifyWebhook (Waffo signs with its own per-environment key, one key pair
+// per environment and the same for every store, so no secret is stored here).
 
-import { json, errorJson, redirectToHome, wantsHtml, getCookie, hmacHex, timingSafeEq, rateLimit, getCount, monthKey, dayKey } from "./util.mjs";
-import { SESSION_COOKIE } from "./auth.mjs";
+import {
+  json, errorJson, redirectToHome, rateLimit, hmacHex, timingSafeEq,
+  getCount, monthKey, nextMonthKey, nowIso, randomId, wantsHtml,
+} from "./util.mjs";
+import { subjectFor } from "./auth.mjs";
+import { resolveEntitlement, SWAPS_PER_PACK, SWAPS_PER_MONTH, getUsageUsed } from "./entitlement.mjs";
+import { PLAN_PRICING } from "./pricing.mjs";
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
-export const LIMITS = {
-  anonymous_per_day: 1,
-  free_per_month: 30,
-  pro_per_month: 80,
-  studio_per_month: 200,
-  pack_total: 40,
-};
+// --- the owner's payment account ------------------------------------------
+
+function waffoClient(env) {
+  const production = String(env.SHIPSITE_ENVIRONMENT || "") === "production";
+  const merchantId = production ? env.PAYMENT_MERCHANT_ID : (env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID);
+  const privateKey = production ? env.PAYMENT_PRIVATE_KEY : (env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY);
+  if (!merchantId || !privateKey) return { keysBound: false, mode: production ? "live" : "test" };
+  return {
+    keysBound: true,
+    mode: production ? "live" : "test",
+    client: new WaffoPancake({ merchantId, privateKey }),
+  };
+}
+
+function productForTier(env, tier) {
+  let ids = {};
+  try { ids = JSON.parse(String(env.PAYMENT_PRODUCT_IDS || "{}")); } catch { ids = {}; }
+  return typeof ids[tier] === "string" ? ids[tier] : null;
+}
 
 export function salesAllowed(env) {
-  return String(env.PUBLIC_SALES_ALLOWED ?? "true").toLowerCase() === "true";
+  const raw = String(env.PUBLIC_SALES_ALLOWED ?? "true").trim().toLowerCase();
+  return raw !== "false" && raw !== "0" && raw !== "off";
 }
 
-function waffoKeys(env) {
-  return Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+// --- funnel events (the Worker's own writes) -------------------------------
+
+export async function writeEvent(env, name, path, props) {
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?1, ?2, ?3, ?4)")
+      .bind(String(name).slice(0, 40), String(path || "/").slice(0, 300), props ? JSON.stringify(props).slice(0, 800) : null, nowIso())
+      .run();
+  } catch {
+    // Measurement must never break the buyer's flow.
+  }
 }
 
-async function isSignedIn(request, env) {
-  return Boolean(getCookie(request, SESSION_COOKIE));
+// --- the kept page ----------------------------------------------------------
+// The rules the buyer's return follows, copied from the platform's checkout
+// contract: the checkout link knows the page and scroll position it was
+// pressed on (its query carries from, the page also sends a from value on its
+// fetch calls) and return/cancel lead back there. Only same-origin http(s)
+// paths are kept, never an API route, a non-page extension or an off-site
+// address; of the query only src, via and the utm_* keys ride along, each
+// value capped at 64 characters.
+
+const SAFE_PATH = /^\/(?:[A-Za-z0-9._~!$&'()*+,;=:@-]+\/?)*(?:\?[A-Za-z0-9._~!$&'()*+,;=:@/%-]*)?$/;
+const KEEP_PARAMS = ["src", "via", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+function keptPathOf(path, search) {
+  path = path || "/";
+  search = search || "";
+  if (!SAFE_PATH.test(path + (search ? `?${search}` : ""))) return null;
+  if (/^\/api\//.test(path)) return null;
+  if (/\.(php|asp|aspx|jsp|cgi)$/i.test(path)) return null;
+  const kept = new URLSearchParams();
+  const params = new URLSearchParams(search);
+  for (const key of KEEP_PARAMS) {
+    const value = params.get(key);
+    if (value && /^[ -~]{1,64}$/.test(value)) kept.set(key, value.slice(0, 64));
+  }
+  return path + (kept.size ? `?${kept.toString()}` : "");
 }
 
-export async function handlePay(request, env, url, path) {
-  const sub = path.slice("/pay/".length);
-  const method = request.method;
+// Same-origin page paths only, parsed without inventing a base URL: a
+// relative path, or an absolute http(s) URL with its origin stripped. No
+// other scheme and no off-site host ever becomes the kept page.
+function keptPathFrom(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  let rest = raw.trim();
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(rest)) {
+    rest = rest.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/?#]+/i, "");
+  }
+  if (!rest.startsWith("/")) return null;
+  const q = rest.indexOf("?");
+  const path = q === -1 ? rest : rest.slice(0, q);
+  const search = q === -1 ? "" : rest.slice(q + 1);
+  return keptPathOf(path, search);
+}
 
-  if (sub === "plan" && method === "GET") return planInfo(request, env);
+function keptHref(request) {
+  const url = new URL(request.url);
+  return (
+    keptPathFrom(url.searchParams.get("from")) ||
+    keptPathFrom(request.headers.get("referer")) ||
+    "/"
+  );
+}
 
-  if (sub === "status" && method === "GET") {
-    return json({
-      project: env.SHIPSITE_PROJECT_ID ?? null,
-      products: [],
-      keysBound: waffoKeys(env),
-      mode: waffoKeys(env) ? (String(env.PAYMENT_MERCHANT_ID || "").startsWith("test") ? "test" : "live") : "test",
-      publicSalesAllowed: salesAllowed(env),
+function cleanTag(value, max) {
+  const s = String(value ?? "").trim();
+  return /^[A-Za-z0-9_.:-]{1,40}$/.test(s) && s.length <= (max || 40) ? s : null;
+}
+
+// --- routes -----------------------------------------------------------------
+
+// POST /api/pay/checkout?plan=<tier> — sign in if needed, then straight to the
+// provider's hosted checkout. The query may carry funnel tags (sfr, offer,
+// variant, moment); they ride on the provider checkout's metadata and come
+// back on the webhook's order, so a purchase can be attributed without any
+// buyer identity leaving the site. The order row is written when the provider
+// checkout exists; the webhook matches it by id.
+export async function handleCheckout(request, env) {
+  const origin = new URL(request.url).origin;
+  if (!salesAllowed(env)) return errorJson(403, { error: "sales_paused", detail: "Checkout is paused right now." });
+  const { client, keysBound } = waffoClient(env);
+  if (!keysBound) {
+    return errorJson(503, { error: "waffo_not_connected", detail: "The owner has not connected the payment account yet." });
+  }
+  if (!rateLimit(request, "checkout", 10)) {
+    return errorJson(429, { error: "rate_limited", detail: "Too many checkout attempts; try again shortly." });
+  }
+
+  const url = new URL(request.url);
+  const info = await subjectFor(request, env);
+  if (!info.subject) {
+    const back = keptHref(request);
+    return Response.redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, 303);
+  }
+
+  const tier = url.searchParams.get("plan") || "";
+  if (!Object.prototype.hasOwnProperty.call(PLAN_PRICING, tier) || tier === "free") {
+    return errorJson(404, { error: "invalid_plan", detail: "That plan does not exist." });
+  }
+  const productId = productForTier(env, tier);
+  if (!productId) {
+    return errorJson(503, { error: "products_missing", detail: "Checkout is not set up for this plan yet." });
+  }
+
+  const sfr = cleanTag(url.searchParams.get("sfr"));
+  const offer = cleanTag(url.searchParams.get("offer"));
+  const variant = cleanTag(url.searchParams.get("variant"), 24);
+  const moment = cleanTag(url.searchParams.get("moment"), 24);
+
+  const orderId = randomId("ord");
+  const price = PLAN_PRICING[tier];
+  const amount = typeof price.once === "number" ? price.once : typeof price.monthly === "number" ? price.monthly : price.yearly;
+  const metadata = {
+    shipsite_project_id: String(env.SHIPSITE_PROJECT_ID || ""),
+    shipsite_plan: tier,
+    ...(sfr ? { shipsite_ref: sfr } : {}),
+    ...(offer ? { shipsite_offer: offer } : {}),
+    ...(variant ? { shipsite_variant: variant } : {}),
+    ...(moment ? { shipsite_moment: moment } : {}),
+  };
+
+  let checkout;
+  try {
+    checkout = await client.checkout.authenticated.create({
+      productId,
+      currency: "USD",
+      buyerIdentity: info.subject,
+      orderMerchantExternalId: orderId,
+      successUrl: `${origin}/api/pay/return`,
+      metadata,
     });
+  } catch (err) {
+    const reason = /abort|timeout|network|fetch/i.test(String(err)) ? "timeout_or_network" : "other";
+    await writeEvent(env, "checkout_error", "/api/pay/checkout", { reason, test: waffoClient(env).mode === "test" ? true : undefined });
+    return errorJson(502, { error: "checkout_failed", detail: "Starting checkout failed; nothing was charged." });
+  }
+  const sessionId = String(checkout?.sessionId || "");
+  const href = String(checkout?.checkoutUrl || "");
+  if (!sessionId || !/^https:\/\//.test(href)) {
+    await writeEvent(env, "checkout_error", "/api/pay/checkout", { reason: "other" });
+    return errorJson(502, { error: "checkout_failed", detail: "Starting checkout failed; nothing was charged." });
   }
 
-  if (sub === "checkout" && method === "GET") {
-    if (!(await isSignedIn(request, env))) {
-      const target = wantsHtml(request) ? "/api/auth/google/start?returnTo=%2Fpricing%2F" : "/api/auth/google/start?returnTo=%2Fpricing%2F";
-      return new Response(null, { status: 303, headers: { location: target, "cache-control": "no-store" } });
-    }
-    if (!waffoKeys(env)) return errorJson(503, { error: "waffo_not_connected", detail: "The owner's payment keys are not set up." });
-    if (!salesAllowed(env)) return errorJson(403, { error: "sales_paused", detail: "Buying is paused right now; nothing is charged." });
-    return errorJson(503, { error: "waffo_not_configured", detail: "No products exist in the store yet." });
+  try {
+    await env.DB
+      .prepare("INSERT INTO orders (id, google_sub, plan, amount, status, waffo_ref, created_at) VALUES (?1, ?2, ?3, ?4, 'created', ?5, ?6)")
+      .bind(orderId, info.subject, tier, amount, sessionId, nowIso())
+      .run();
+  } catch {
+    // The provider checkout exists; the webhook can still grant by its
+    // merchant external id. A missing row must not strand the buyer.
   }
-
-  if (sub === "return" && method === "GET") {
-    return new Response(null, { status: 303, headers: { location: "/pricing/", "cache-control": "no-store" } });
-  }
-
-  if (sub === "portal" && method === "GET") {
-    if (!(await isSignedIn(request, env))) {
-      return new Response(null, { status: 303, headers: { location: "/api/auth/google/start?returnTo=%2Fpricing%2F", "cache-control": "no-store" } });
-    }
-    if (!waffoKeys(env)) return errorJson(503, { error: "waffo_not_connected", detail: "The owner's payment keys are not set up." });
-    return errorJson(403, { error: "sales_paused", detail: "Buying is paused right now." });
-  }
-
-  if (sub === "webhook" && method === "POST") return webhook(request, env);
-
-  return wantsHtml(request) ? redirectToHome(request) : errorJson(404, { error: "not_found" });
+  await writeEvent(env, "checkout_started", "/api/pay/checkout", {
+    plan_id: tier,
+    offer_id: offer || undefined,
+    variant: variant || undefined,
+    moment: moment || undefined,
+    ref: sfr || undefined,
+    order_id: orderId,
+    provider: "waffo",
+  });
+  return Response.redirect(href, 303);
 }
 
-async function planInfo(request, env) {
-  const { subjectFor } = await import("./auth.mjs");
-  const { subject, tier, anon } = await subjectFor(request, env);
-  const remaining = {};
-  if (anon) {
-    if (subject) remaining.daily = Math.max(0, LIMITS.anonymous_per_day - (await getCount(env.DB, subject, "daily", dayKey())));
-    else remaining.daily = LIMITS.anonymous_per_day;
-  } else {
-    remaining.monthly = Math.max(0, LIMITS.free_per_month - (await getCount(env.DB, subject, "monthly", monthKey())));
-    const pack = Math.max(0, LIMITS.pack_total - (await getCount(env.DB, subject, "pack", "pack")));
-    if (pack > 0) remaining.pack = pack;
-  }
-  return json({ tier, remaining, limits: LIMITS });
+// GET /api/pay/return?session_id=… — the provider sends the buyer back here
+// after paying; lead them to the page they started from with ?checkout=success
+// (keeping src/via/utm_* and forwarding the session id when it is a real one),
+// where the page then polls /api/pay/plan.
+export async function handleReturn(request, env) {
+  const url = new URL(request.url);
+  const session = url.searchParams.get("session_id") || "";
+  const base = keptHref(request);
+  const params = new URLSearchParams();
+  params.set("checkout", "success");
+  if (/^cs_/.test(session)) params.set("session_id", session);
+  const sep = base.includes("?") ? "&" : "?";
+  return Response.redirect(`${url.origin}${base}${sep}${params.toString()}`, 303);
 }
 
-async function webhook(request, env) {
-  if (!rateLimit(request, "webhook", 120)) return errorJson(429, { error: "rate_limited" });
-  const raw = await request.text();
-  const signature = request.headers.get("x-waffo-signature") || request.headers.get("waffo-signature") || "";
-  const key = env.PAYMENT_PRIVATE_KEY;
-  if (!key || !signature) return errorJson(400, { error: "invalid_signature" });
-  const expected = await hmacHex(key, raw);
-  if (!timingSafeEq(signature, expected)) return errorJson(400, { error: "invalid_signature" });
+// GET /api/pay/portal — the buyer's subscription self-service on Waffo
+// (cancel or change plan there; the pricing page links to this route).
+export async function handlePortal(request, env) {
+  const origin = new URL(request.url).origin;
+  const { client, keysBound } = waffoClient(env);
+  if (!keysBound) return errorJson(503, { error: "waffo_not_connected", detail: "The owner has not connected the payment account yet." });
+  const info = await subjectFor(request, env);
+  if (!info.subject) {
+    return Response.redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent("/pricing/")}`, 303);
+  }
+  const storeId = String(env.WAFFO_STORE_ID || "");
+  if (!storeId) return errorJson(503, { error: "store_missing", detail: "The store is not set up yet." });
+  try {
+    const portal = await client.auth.createCustomerPortalLink({ storeId, buyerIdentity: info.subject });
+    const href = String(portal?.portalUrl || "");
+    if (/^https:\/\//.test(href)) return Response.redirect(href, 303);
+    return errorJson(502, { error: "portal_failed", detail: "Opening the subscription portal failed; write to us and we will help." });
+  } catch {
+    return errorJson(502, { error: "portal_failed", detail: "Opening the subscription portal failed; write to us and we will help." });
+  }
+}
+
+// GET /api/pay/status — what QA and the Studio read: keys bound, which mode
+// the checkout charges with, the project, the product ids checkout uses.
+export async function handleStatus(env) {
+  const { keysBound, mode } = waffoClient(env);
+  let products = [];
+  try {
+    const ids = JSON.parse(String(env.PAYMENT_PRODUCT_IDS || "{}"));
+    products = Object.values(ids).filter((v) => typeof v === "string");
+  } catch {
+    products = [];
+  }
+  return json({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID || null, products });
+}
+
+// GET /api/pay/plan — what the caller's plan is and what every tier gives.
+//   plain:      { paid, plan, cloud, limits, used, plans }
+//   ?session_id: { status, plan, paid }  whether that purchase granted
+// plans lists every tier's limits from the same numbers the Worker enforces,
+// so the pricing page's claims and the metered route can never disagree.
+export async function handlePlan(request, env) {
+  const url = new URL(request.url);
+  const session = url.searchParams.get("session_id");
+  if (session) {
+    let row = null;
+    try {
+      row = await env.DB.prepare("SELECT plan, status FROM orders WHERE waffo_ref = ?1").bind(String(session).slice(0, 200)).first();
+    } catch {
+      row = null;
+    }
+    const status = row ? (row.status === "paid" ? "active" : row.status === "refunded" ? "refunded" : row.status === "canceled" ? "canceled" : "pending") : "pending";
+    return json({ status, plan: row ? row.plan : null, paid: Boolean(row && row.status === "paid") });
+  }
+
+  const info = await subjectFor(request, env);
+  const subject = info.subject;
+  const ent = await resolveEntitlement(env, subject);
+  let monthlyUsed = 0;
+  let packUsed = 0;
+  if (subject) {
+    try {
+      monthlyUsed = await getUsageUsed(env.DB, subject, monthKey());
+      packUsed = await getUsageUsed(env.DB, subject, "pack");
+    } catch {
+      monthlyUsed = 0;
+      packUsed = 0;
+    }
+  }
+  const plans = {
+    free: { limits: { device_swaps: "unlimited", cloud_swaps_per_month: 0 } },
+    pack: { limits: { cloud_swaps: SWAPS_PER_PACK } },
+    pro: { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH } },
+    "pro-annual": { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH } },
+  };
+  const paid = Boolean(ent.plan);
+  const limits =
+    ent.plan === "pack"
+      ? { cloud_swaps: SWAPS_PER_PACK }
+      : ent.plan
+        ? { cloud_swaps_per_month: SWAPS_PER_MONTH }
+        : plans.free.limits;
+  return json({
+    tier: ent.plan || "free",
+    cloud_uses_remaining: ent.left,
+    cloud_uses_per_month: ent.plan && ent.plan !== "pack" ? SWAPS_PER_MONTH : 0,
+    paid,
+    plan: ent.plan,
+    cloud: {
+      allowed: ent.plan != null && (ent.left === null || ent.left > 0),
+      remaining: ent.left,
+      unit: "swaps",
+      resets: ent.resets === "month" ? nextMonthKey() : "never",
+    },
+    limits,
+    used: { monthly_swaps: monthlyUsed, pack_swaps: packUsed },
+    plans,
+  });
+}
+
+// POST /api/pay/webhook — Waffo's signed events. Verified with the SDK's
+// embedded per-environment keys; a wrong signature is refused before anything
+// is read. Grants only what an order in this database actually bought.
+export async function handleWebhook(request, env) {
+  let raw = "";
+  try {
+    raw = await request.text();
+  } catch {
+    return errorJson(400, { error: "invalid_payload", detail: "Unreadable body." });
+  }
+  const signature = request.headers.get("x-waffo-signature") || request.headers.get("X-Waffo-Signature") || "";
   let event;
   try {
-    event = JSON.parse(raw);
+    event = verifyWebhook(raw, signature);
   } catch {
-    return errorJson(400, { error: "invalid_signature" });
+    return errorJson(400, { error: "invalid_signature", detail: "Signature verification failed." });
   }
-  // With sales paused no valid purchase event can arrive; record what arrived.
-  if (event && event.event && event.order_id) {
-    await env.DB
-      .prepare(
-        "INSERT INTO orders (id, google_sub, plan, amount, status, waffo_ref, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (id) DO UPDATE SET status = excluded.status"
-      )
-      .bind(String(event.order_id).slice(0, 64), String(event.customer ?? "unknown").slice(0, 128), String(event.plan ?? "unknown").slice(0, 40), Number(event.amount_usd ?? 0), String(event.event).slice(0, 32), String(event.order_id).slice(0, 64), new Date().toISOString())
-      .run();
+  const data = (event && event.data) || {};
+  const type = String((event && event.type) || "");
+  const meta = (data.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : {}) || {};
+  const orderId = String(data.orderMerchantExternalId || meta.shipsite_order || "").slice(0, 64);
+  const test = waffoClient(env).mode === "test" ? true : undefined;
+  const amountFromEvent = Number(String(data.amount || "").replace(/[^0-9.]/g, ""));
+  const isPayment = /order\.completed|payment_succeeded|checkout\.session\.completed|subscription\.activated|subscription\.renewed|subscription\.recovered/.test(type);
+  const isRefund = /refund/.test(type);
+  const isCanceled = /canceled|cancelled|expired/.test(type) && !isPayment;
+
+  if (!orderId || (!isPayment && !isRefund && !isCanceled)) {
+    // Events this site does not act on are acknowledged unread.
+    return json({ received: true });
   }
+
+  let order = null;
+  try {
+    order = await env.DB.prepare("SELECT id, google_sub, plan, amount, status FROM orders WHERE id = ?1").bind(orderId).first();
+  } catch {
+    order = null;
+  }
+  if (!order) return json({ received: true });
+
+  if (isPayment) {
+    const already = order.status === "paid";
+    if (!already) {
+      try {
+        await env.DB.prepare("UPDATE orders SET status = 'paid', waffo_ref = COALESCE(NULLIF(?2, ''), waffo_ref) WHERE id = ?1 AND status <> 'paid'")
+          .bind(orderId, String(data.orderId || ""))
+          .run();
+      } catch { /* grant still tried below */ }
+    }
+    const tier = String(order.plan || meta.shipsite_plan || "");
+    if (["pack", "pro", "pro-annual"].includes(tier) && order.google_sub) {
+      try {
+        await env.DB
+          .prepare("INSERT OR IGNORE INTO entitlements (subject, tier, order_id, created_at) VALUES (?1, ?2, ?3, ?4)")
+          .bind(String(order.google_sub).slice(0, 128), tier, orderId, nowIso())
+          .run();
+      } catch { /* best effort; the plan route re-reads orders */ }
+    }
+    if (!already) {
+      const amountUsd = Number.isFinite(amountFromEvent) && amountFromEvent > 0 ? amountFromEvent : Number(order.amount);
+      await writeEvent(env, "purchase", "/api/pay/webhook", {
+        plan: tier,
+        amount_usd: Number.isFinite(amountUsd) ? amountUsd : undefined,
+        ...(meta.shipsite_offer ? { offer: meta.shipsite_offer } : {}),
+        test,
+      });
+      await writeEvent(env, "checkout_completed", "/api/pay/webhook", {
+        plan_id: tier,
+        ...(meta.shipsite_offer ? { offer_id: meta.shipsite_offer } : {}),
+        order_id: orderId,
+        provider: "waffo",
+      });
+    }
+    return json({ received: true });
+  }
+
+  if (isRefund) {
+    const wasRefunded = order.status === "refunded";
+    try {
+      await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ?1 AND status <> 'refunded'").bind(orderId).run();
+      await env.DB.prepare("DELETE FROM entitlements WHERE order_id = ?1").bind(orderId).run();
+    } catch { /* best effort */ }
+    if (!wasRefunded) {
+      const amountUsd = Number.isFinite(amountFromEvent) && amountFromEvent > 0 ? amountFromEvent : Number(order.amount);
+      await writeEvent(env, "refund", "/api/pay/webhook", { plan: order.plan, amount_usd: Number.isFinite(amountUsd) ? amountUsd : undefined, test });
+    }
+    return json({ received: true });
+  }
+
+  // A canceled-at-purchase order simply never granted; record the state.
+  try {
+    await env.DB.prepare("UPDATE orders SET status = 'canceled' WHERE id = ?1 AND status = 'created'").bind(orderId).run();
+  } catch { /* best effort */ }
   return json({ received: true });
+}
+
+// GET /api/pay/plan — plan prices and the entry offer, for the pricing page.
+// Everything else on GET is a method error (a browser is redirected home, a
+// probe gets JSON).
+
+export function payOrEventsGet(request) {
+  return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
+}
+
+// The /api/pay/* dispatcher api.mjs calls.
+export async function handlePay(request, env, url, path) {
+  const method = request.method;
+  if (path === "/pay/plan" && method === "GET") return handlePlan(request, env);
+  if (path === "/pay/status" && method === "GET") return handleStatus(env);
+  if (path === "/pay/checkout" && method === "POST") return handleCheckout(request, env, url);
+  if (path === "/pay/return" && method === "GET") return handleReturn(request, env, url);
+  if (path === "/pay/portal" && method === "POST") return handlePortal(request, env, url);
+  if (path === "/pay/webhook" && method === "POST") return handleWebhook(request, env);
+  if (method === "GET") return payOrEventsGet(request);
+  return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
 }

@@ -1,18 +1,21 @@
-// The plan prices, as one source of truth. backend/generate.mjs serves them in
-// its 402 tier card, /pricing/ states them, and scripts/pricing-check.mjs
-// cross-checks every price string the pricing page renders against them — so a
-// price can only change here. All amounts in USD.
+// The plan prices, as one source of truth (the pricing contract, plan
+// pricing.md). backend/swap-cloud.mjs meters the paid cloud lane against
+// /pricing/ states the prices, and scripts/pricing-check.mjs cross-checks every
+// price string the pricing page renders against them — so a price can only
+// change here. All amounts in USD. The free tier swaps on the visitor's device
+// and costs the site nothing; every cloud swap sold here is a paid one.
 export const PLAN_PRICING = {
-  free: { label: "Free", price: 0 },
-  pro: { label: "Pro", intro: 4, monthly: 10, yearly: 100, yearlyPerMonth: 8.33, generations: 80 },
-  studio: { label: "Studio", monthly: 22, yearly: 220, yearlyPerMonth: 18.33, generations: 200 },
-  pack: { label: "40 Swap Pack", once: 10, generations: 40 },
+  free: { label: "Free", price: 0, deviceSwaps: "unlimited" },
+  pack: { label: "3 Swap Pack", once: 2.99, generations: 3 },
+  pro: { label: "Pro", monthly: 5, generations: 13 },
+  "pro-annual": { label: "Pro yearly", yearly: 50, yearlyPerMonth: 4.17, generations: 13 },
 };
 
-// The upgrade card the 402 allowance_exhausted answer carries. Kept here so the
-// card's prices and the pricing page can never drift apart.
+// The 402 allowance card: the entry offer (the pack, the lowest-friction paid
+// way in) first, then the Pro tiers as the comparison. The client tool renders
+// these numbers inside its Paywall cards, never as its own invented price.
 export const PAID_TIERS = [
-  { name: PLAN_PRICING.pro.label, price_usd: PLAN_PRICING.pro.monthly, generations: PLAN_PRICING.pro.generations },
-  { name: PLAN_PRICING.studio.label, price_usd: PLAN_PRICING.studio.monthly, generations: PLAN_PRICING.studio.generations },
-  { name: PLAN_PRICING.pack.label, price_usd: PLAN_PRICING.pack.once, generations: PLAN_PRICING.pack.generations },
+  { id: "pack", name: PLAN_PRICING.pack.label, price_usd: PLAN_PRICING.pack.once, generations: PLAN_PRICING.pack.generations },
+  { id: "pro", name: PLAN_PRICING.pro.label, price_usd: PLAN_PRICING.pro.monthly, generations: PLAN_PRICING.pro.generations },
+  { id: "pro-annual", name: PLAN_PRICING["pro-annual"].label, price_usd: PLAN_PRICING["pro-annual"].yearly, generations: PLAN_PRICING["pro-annual"].generations },
 ];

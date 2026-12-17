@@ -1,47 +1,40 @@
 {
-  "title": "Terms of Use – Clothes Swap",
-  "description": "The rules for using Clothes Swap: use your own photos or ones you have permission for, no guarantees on results, and how the service can be ended.",
-  "h1": "Terms of use",
-  "heroText": "These terms cover what you may do with Clothes Swap and what the service promises.",
+  "title": "Terms of Service — Clothes Swap",
+  "description": "The terms of using Clothes Swap: acceptable use, what the tool promises and does not, liability, termination, and the site's independence.",
+  "h1": "Terms of service",
+  "heroText": "By using Clothes Swap you agree to these terms. The short version: use your own photos, results are generated without guarantee, and the site is independent.",
   "ctas": [],
   "sections": [
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Swap clothes only on your own photos, or on photos you have permission to use. Do not upload photos of other people without their consent, and do not use the tool to mislead anyone about who a photo shows."
+      "body": "Use the tool only with photos you have the right to use, and only to dress the person in them. Do not use it to create misleading or harmful images of real people, and do not resell the service itself."
     },
     {
-      "id": "no-guarantee",
-      "title": "No guarantee of results",
-      "body": "Clothes Swap works to produce a realistic result, but no swap is guaranteed: lighting, pose and clothing affect the outcome. The service is provided as it is, without warranties."
+      "id": "warranty",
+      "title": "What the tool promises",
+      "body": "The tool generates images, and generated results are not guaranteed: a swap may not match your description, and no result is warranted accurate or fit for a particular purpose. Free use is provided as is; paid cloud uses are sold as attempts, not as outcomes."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent the law allows, Clothes Swap is not liable for indirect losses arising from your use of the tool or from the photos you make with it."
+      "body": "To the extent local law allows, the site is not liable for indirect or consequential loss arising from use of the tool or from any result made with it. Nothing here limits liability that cannot be limited by law."
     },
     {
       "id": "termination",
-      "title": "Ending the service",
-      "body": "You can stop using Clothes Swap at any time and cancel a paid plan whenever you like. The owner can suspend accounts that break these terms."
+      "title": "Termination",
+      "body": "Your account can be suspended for breaking these terms. If that happens, unused paid cloud uses for the current period are not renewed but the period already paid is not refunded beyond the refund policy."
     },
     {
       "id": "independence",
       "title": "Independence",
-      "body": "Clothes Swap is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any brand or product named anywhere on the site."
+      "body": "Clothes Swap is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any brand, garment maker or tool named anywhere on the site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Use – Clothes Swap",
-    "author": {
-      "@type": "Organization",
-      "name": "Clothes Swap"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Clothes Swap"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service — Clothes Swap",
+    "url": "https://swaptryon.com/terms/"
   }
 }

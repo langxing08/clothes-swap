@@ -27,7 +27,7 @@ const PLAN_SPECS: Record<
   { billing?: "month" | "year"; featured?: boolean; struck?: string; termsFromBody?: boolean }
 > = {
   Free: {},
-  Pro: { billing: "month", featured: true, struck: "$10/mo" },
+  Pro: { billing: "month", featured: true },
   "Pro yearly": { billing: "year", termsFromBody: true },
   Studio: { billing: "month" },
   "Studio yearly": { billing: "year", termsFromBody: true },

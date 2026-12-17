@@ -43,7 +43,7 @@
   gap: 10px;
   color: var(--text);
   text-decoration: none;
-  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-family: var(--font-display, Georgia, serif);
   font-size: var(--step-0);
 }
 .ss-brand svg {
@@ -113,6 +113,35 @@
    share this wider edge, and the kit's own measures keep prose readable). */
 :root {
   --ss-feature: 75rem;
+
+  /* The recipe's tokens plus the extended names this sheet and the Tailwind
+     colour map were written against — a name nothing defines paints nothing:
+     --bg/--radius-l/--line-soft are aliases of the recipe's own names, the
+     rest extend the fitting-room daylight palette. */
+  --bg: var(--background);
+  --radius-l: var(--radius);
+  --line-soft: var(--line);
+  --line-strong: #7d876f;
+  --text-muted: var(--text-quiet);
+  --accent-ink: var(--accent-deep);
+  --accent-soft: #f7e7e9;
+  --accent-line: #e6c9cd;
+  --secondary-ink: #1f3a33;
+  --secondary-soft: #e4ece7;
+  --secondary-line: #c7d3cb;
+  --radius-control: 10px;
+  --ok: #2e7d4f;
+  --ok-ink: #1d5637;
+  --ok-soft: #e2efe6;
+  --ok-line: #bfdcc9;
+  --warn: #8a5c10;
+  --warn-ink: #6f490c;
+  --warn-soft: #f7ecd7;
+  --warn-line: #e6d3aa;
+  --bad: #b0323f;
+  --bad-ink: #8e2531;
+  --bad-soft: #f7e6e8;
+  --bad-line: #e6c6cb;
 }
 
 /* Tool surface — the comp's split: the inputs left, the mirror right.
@@ -194,7 +223,7 @@
   margin: 0;
   flex: none;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: var(--surface);
   position: relative;
   cursor: pointer;
@@ -263,7 +292,7 @@
   height: 64px;
   object-fit: cover;
   border-radius: 10px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--line-strong);
   display: block;
 }
 
@@ -331,10 +360,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
-  padding: 3px 12px;
+  min-height: 36px;
+  padding: 4px 14px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -501,7 +530,7 @@
 .cs-chip {
   font-size: var(--step--1);
   color: var(--text-quiet);
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-l);
   padding: 3px 10px;
 }
@@ -580,7 +609,7 @@
    the empty state before a run, the comparison once the result is in. */
 .cs-mirror > :first-child {
   border: 1.5px solid var(--accent);
-  border-radius: 160px 160px 14px 14px;
+  border-radius: var(--mirror-arch, 170px 170px 14px 14px);
   overflow: hidden;
 }
 .cs-mirror > .cs-mirror-empty {
@@ -630,8 +659,8 @@
   left: 10px;
   font-size: var(--step--1);
   font-weight: 600;
-  background: rgb(36 26 18 / 0.78);
-  color: var(--text);
+  background: rgb(24 33 29 / 0.88);
+  color: #f4f6ef;
   padding: 3px 10px;
   border-radius: var(--radius-l);
 }
@@ -690,7 +719,7 @@
   color: var(--line);
 }
 .cs-mirror-title {
-  font-family: var(--font-display, "Gloock", Georgia, serif);
+  font-family: var(--font-display, Georgia, serif);
   font-size: var(--step-1);
   color: var(--text);
 }
@@ -902,3 +931,127 @@
 
 /* Reading prose keeps one measure (45-90 characters a line) in every section flow. */
 .ss-flow > :where(p, ul, ol) { max-inline-size: var(--ss-measure, 80ch); }
+
+/* ---- Cloud-credit tool states (SwapTool v2): selects, compare, working bar ---- */
+
+/* Native form controls, one family with the kit's inputs: a visible 3:1 edge. */
+.cs-select,
+.cs-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong, #7d876f);
+  border-radius: var(--radius-s, 8px);
+  background-color: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+}
+.cs-select {
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23444a3a' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 12px auto;
+  cursor: pointer;
+}
+.cs-textarea { min-height: 64px; resize: vertical; line-height: 1.5; }
+.cs-select:hover,
+.cs-textarea:hover { border-color: var(--accent, #5c6b4a); }
+.cs-select:focus-visible,
+.cs-textarea:focus-visible { outline: 2px solid var(--accent, #5c6b4a); outline-offset: 1px; }
+
+/* File inputs live inside visible labels; focusable but out of sight. */
+.ss-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ss-file:focus-within { outline: 2px solid var(--accent, #5c6b4a); outline-offset: 2px; }
+
+/* The upload panel: one visible edge, drag-over answers in accent. */
+.cs-dropzone-outer { display: flex; }
+.cs-dropzone-outer .ss-drop { flex: 1; }
+.cs-dropzone-outer .ss-drop[data-over] {
+  border-color: var(--accent, #5c6b4a);
+  background: var(--accent-soft, #eef0e6);
+}
+.cs-drop-wrap { height: 100%; }
+
+/* Reference garment thumbnail beside its picker. */
+.cs-ref-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-s, 8px);
+  border: 1px solid var(--line-soft, #e3e4de);
+}
+
+/* The outfit-source group and the folded options. */
+.cs-outfit,
+.cs-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs, 10px);
+}
+.cs-more { padding-top: var(--space-3xs-2xs, 10px); }
+
+/* The one primary action spans its column. */
+.cs-run { width: 100%; min-height: 48px; font-size: 1.06rem; }
+.cs-filebtn { min-height: 44px; }
+
+/* Result: the wipe frame gets the mirror arch; the error box does not. */
+.cs-mirror > .cs-compare,
+.cs-mirror > .cs-mirror-empty { height: auto; }
+.cs-mirror > .cs-compare { aspect-ratio: 3 / 4; }
+.cs-mirror > .cs-error:first-child {
+  border: 1px solid var(--line-soft, #e3e4de);
+  border-radius: var(--radius-m, 12px);
+}
+.cs-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: var(--split, 40%);
+  width: 2px;
+  transform: translateX(-1px);
+  background: var(--paper, #fff);
+  pointer-events: none;
+}
+.cs-compare-after { clip-path: inset(0 0 0 var(--split, 40%)); }
+.cs-compare-slider { width: 100%; min-height: 44px; accent-color: var(--accent, #5c6b4a); cursor: ew-resize; }
+.cs-readout { margin: 0; font-size: var(--step--1, 0.9rem); }
+
+/* Working state: the filling bar answers the wait. */
+.cs-working {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs, 10px);
+  margin-top: var(--space-3xs-2xs, 10px);
+}
+.cs-bar-run {
+  height: 100%;
+  width: 0%;
+  background: var(--accent, #5c6b4a);
+  border-radius: inherit;
+  transition: width 0.4s linear;
+}
+
+/* The mirror's empty-state figure. */
+.cs-mirror-svg { width: 64px; height: 80px; opacity: 0.45; }
+
+/* Header and footer chrome bits the pages use. */
+.brand-logo { display: block; width: 22px; height: 22px; border-radius: 6px; }
+.ss-header-contact { min-height: 40px; display: inline-flex; align-items: center; }
+.ss-footer .ss-footer-updated { display: block; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-bar-run,
+  .cs-compare-after { transition: none; }
+}

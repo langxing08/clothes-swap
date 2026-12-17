@@ -16,11 +16,11 @@ export function SwapGlance() {
         </tr>
         <tr>
           <th scope="row">The outfit</th>
-          <td>One of the eight presets, a garment photo, or a description up to 400 characters.</td>
+          <td>One of the three presets, a photo of a garment, or a written description.</td>
         </tr>
         <tr>
           <th scope="row">The wait</th>
-          <td>About 30–60 seconds; a swap that stalls stops itself after four minutes.</td>
+          <td>Half a minute or so on a recent device; the first swap fetches a 16 MB on-device model, once.</td>
         </tr>
         <tr>
           <th scope="row">The download</th>
@@ -28,7 +28,7 @@ export function SwapGlance() {
         </tr>
         <tr>
           <th scope="row">If it fails</th>
-          <td>Your allowance is untouched.</td>
+          <td>Nothing uploads and nothing is spent — run it again.</td>
         </tr>
       </tbody>
     </table>
@@ -117,21 +117,29 @@ export function AllowanceTable() {
       <thead>
         <tr>
           <th scope="col">How you use the tool</th>
-          <th scope="col">Your free swaps</th>
+          <th scope="col">What it costs and gives</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Without an account</th>
-          <td>1 a day</td>
+          <th scope="row">On your own device</th>
+          <td>Free, unlimited, no account — your photo never uploads.</td>
         </tr>
         <tr>
-          <th scope="row">Signed in with Google</th>
-          <td>30 a month</td>
+          <th scope="row">Pro</th>
+          <td>$5 a month for 13 cloud uses.</td>
+        </tr>
+        <tr>
+          <th scope="row">Pro yearly</th>
+          <td>$50 a year for 13 cloud uses a month.</td>
+        </tr>
+        <tr>
+          <th scope="row">Credit pack</th>
+          <td>$2.99 once for 3 cloud uses that never expire.</td>
         </tr>
         <tr>
           <th scope="row">A swap that fails</th>
-          <td>Never uses your allowance</td>
+          <td>Never spends a credit.</td>
         </tr>
       </tbody>
     </table>

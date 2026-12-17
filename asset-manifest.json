@@ -1,10 +1,11 @@
 {
   "available": [
-    "/images/entities/row-price.svg",
-    "/images/entities/row-annual.svg",
-    "/images/entities/row-swaps.svg",
-    "/images/entities/row-queue.svg",
-    "/images/entities/row-expiry.svg"
+    "/images/outfit-rack.png",
+    "/images/vision-manifest.json",
+    "/images/entities/tier-free.svg",
+    "/images/entities/tier-pro.svg",
+    "/images/entities/tier-pro-annual.svg",
+    "/images/entities/tier-pack.svg"
   ],
   "missing": []
 }
