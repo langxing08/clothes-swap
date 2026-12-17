@@ -1175,6 +1175,7 @@
   ],
   "footerNote": "Clothes Swap is an independent site run by its owner and is not affiliated with Fotor, iFoto or WeShop. The free swap runs on your own device; cloud swaps are sold on the paid plans.",
   "attribution": false,
+  "contactEmail": "hello@swaptryon.com",
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
