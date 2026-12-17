@@ -38,41 +38,9 @@
       ]
     },
     {
-      "id": "free-and-cloud",
-      "title": "Free on your device",
-      "body": "The whole tool works [free in your browser](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API), with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) sell cloud uses."
-    },
-    {
-      "id": "five-outfits",
-      "title": "The short answer: five outfits people try most",
-      "body": "Each outfit below comes as one paste-ready line for the tool's Describe it tab, plus the blend level to expect. A high blend means the line replaces the whole outfit — a dress or a suit; a lower blend keeps more of your photo and changes one piece. The [prompts page](/prompts/) teaches how to write lines like these yourself.",
-      "items": [
-        {
-          "title": "1 · Daily commuter suit",
-          "body": "Navy, jacket and trousers together — the workhorse line."
-        },
-        {
-          "title": "2 · Date-night slip dress",
-          "body": "Black satin, knee length — the highest-blend line on this page."
-        },
-        {
-          "title": "3 · Beach sundress",
-          "body": "White cotton, midi — for holiday and summer photos."
-        },
-        {
-          "title": "4 · Interview suit",
-          "body": "Charcoal wool, matte and formal — the safest formal line."
-        },
-        {
-          "title": "5 · Weekend knit sweater",
-          "body": "Soft beige, top only — the lowest-blend line; your trousers stay."
-        }
-      ]
-    },
-    {
       "id": "swap-now",
       "title": "Pick an outfit, try it in the tool now",
-      "body": "Scroll back up, paste one of the five lines, upload your photo, and see the outfit on you."
+      "body": "Scroll back up, paste a line from the [prompt templates](/prompts/), upload your photo, and see the outfit on you."
     }
   ],
   "faq": [
@@ -90,7 +58,7 @@
     },
     {
       "question": "What is actually paid here?",
-      "answer": "Only cloud uses, which process your photo on a server instead of your device. They are sold as a monthly or yearly plan or a one-off credit pack. The tool itself costs nothing to use on your device."
+      "answer": "Only cloud uses, which process your photo on a server instead of your device. They are sold as a monthly or yearly plan or a one-off credit pack — the [pricing page](/pricing/) has the full prices. The tool itself costs nothing to use on your device."
     },
     {
       "question": "A result looked wrong. What now?",
@@ -163,7 +131,7 @@
             "name": "What is actually paid here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only cloud uses, which process your photo on a server instead of your device. They are sold as a monthly or yearly plan or a one-off credit pack. The tool itself costs nothing to use on your device."
+              "text": "Only cloud uses, which process your photo on a server instead of your device. They are sold as a monthly or yearly plan or a one-off credit pack — the pricing page has the full prices. The tool itself costs nothing to use on your device."
             }
           },
           {
