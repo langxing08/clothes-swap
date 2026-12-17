@@ -61,7 +61,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             {/* The trust points and the audience line, moved under the tool
                 (post-launch item 1: nothing long above the tool's bottom). */}
             <ul className="cs-trust cs-trust-hero">
-              <li>Free and unlimited on your device — no account</li>
+              <li>Free swaps, right on your device, no account</li>
               <li>Your photo never leaves your browser</li>
               <li>Full-resolution PNG downloads, no watermark</li>
             </ul>

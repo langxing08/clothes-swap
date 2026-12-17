@@ -967,7 +967,7 @@
 .cs-related {
   font-size: var(--step--1);
   color: var(--text-quiet);
-  max-width: 70ch;
+  max-inline-size: 640px;
 }
 .ss-plan-price s {
   color: var(--text-quiet);
@@ -1048,12 +1048,13 @@
 }
 
 /* Reading prose keeps one measure (45-75 characters a line) everywhere in
-   main — not only in section flows. In this font one ch fits ~1.5 text
-   characters, so 46ch measures ≈ ≤75 characters a line. Leads get the
-   same cap in ch so the standfirst stays inside the floor too. */
-.ss-flow > :where(p, ul, ol) { max-inline-size: 46ch; }
-main :where(p, li, dd) { max-inline-size: 46ch; }
-.ss-head > :where(p) { max-inline-size: 46ch; }
+   main — not only in section flows — and one value in px, not ch: a ch cap
+   gives every font size a different right edge (QA page-order), while one px
+   value lines every block up. In this font 640px is about 65 characters at
+   body size, inside the 45-75 floor. */
+.ss-flow > :where(p, ul, ol) { max-inline-size: 640px; }
+main :where(p, li, dd) { max-inline-size: 640px; }
+.ss-head > :where(p) { max-inline-size: 640px; }
 
 /* The featured plan separates by fill (one tone step), not an at-rest ring:
    shadows and outlines are for things that really float (design tells). */
