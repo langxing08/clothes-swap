@@ -490,6 +490,13 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const inputPane = (
     <div className="cs-inputs">
+      {/* The competitor's pipeline framing: this panel and the mirror read
+          "Your photo → Your result". Decorative — the fields keep their own
+          labels, so the head is hidden from assistive tech. */}
+      <div aria-hidden="true" className="cs-pipe-head">
+        <span className="cs-pipe-label">{s.tool.photoLabel}</span>
+        <span className="cs-pipe-arrow">→</span>
+      </div>
       <div
         className="cs-field"
         onDragLeave={() => setDragOver(false)}
@@ -625,6 +632,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const resultPane = (
     <div className="cs-mirror" data-tool-output={phase === "done" ? "result" : undefined}>
+      <div aria-hidden="true" className="cs-pipe-head">
+        <span className="cs-pipe-label">{s.tool.pipeResult}</span>
+      </div>
       {phase === "error" ? (
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>

@@ -70,6 +70,7 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  heroBadge?: string;
   heroSubtitle?: string;
   heroAudience?: string;
   heroText: string;
@@ -184,6 +185,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     title: page.title,
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
+    heroBadge: page.heroBadge ? sanitizeHeading(page.heroBadge) : page.heroBadge,
     heroSubtitle: page.heroSubtitle ? sanitizeProse(page.heroSubtitle) : page.heroSubtitle,
     heroAudience: page.heroAudience ? sanitizeProse(page.heroAudience) : page.heroAudience,
     heroText: sanitizeProse(page.heroText),

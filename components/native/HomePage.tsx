@@ -43,6 +43,9 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             only the heading and one subtitle of explanation. */}
         <section id="swap-tool" aria-labelledby="swap-tool-title" className="ss-hero ss-lines cs-hero">
           <div className="ss-hero-head">
+            {/* The competitor's freshness badge sits directly above the H1,
+                before any word of the pitch. */}
+            {content.heroBadge ? <p className="cs-hero-badge">{content.heroBadge}</p> : null}
             <h1 id="swap-tool-title">{content.h1}</h1>
             <p className="cs-hero-sub">{content.heroSubtitle}</p>
           </div>

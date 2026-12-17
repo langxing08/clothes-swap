@@ -100,21 +100,41 @@
 .ss-hero-intro {
   max-width: 62ch;
 }
+/* Hero, tightened (competitor brief): the badge, H1, subtitle and the
+   whole tool with its swap button sit in the first screen at 1440px and
+   390px, so the section's own vertical padding and row gap shrink. */
+.cs-hero {
+  padding-block: clamp(0.75rem, 2vw, 1.25rem) var(--ss-section);
+  row-gap: clamp(0.75rem, 2vw, 1.25rem);
+}
 
 /* Hero head, reworked to the competitor benchmark (owner brief
    orq_r19d1fcb18): the subtitle stays above the tool, directly under
    the H1 — so it takes the feature column at order 1 again. The trust
    badges and the audience line moved under the tool into the intro
    (post-launch item 1: nothing long above the tool's bottom). */
+/* The competitor's freshness badge sits directly above the H1. */
+.cs-hero .cs-hero-badge {
+  grid-column: feature;
+  order: 0;
+  justify-self: start;
+  margin-block: 0 var(--space-3xs-2xs, 10px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
 .cs-hero .ss-hero-head > .cs-hero-sub {
   grid-column: feature;
   order: 1;
   justify-self: start;
   text-align: left;
-  max-inline-size: 62ch;
-  margin-block: var(--space-xs-s, 16px) 0;
-  font-size: var(--step-1);
-  line-height: 1.4;
+  max-inline-size: 48ch;
+  margin-block: var(--space-3xs-2xs, 10px) 0;
+  font-size: var(--step-0);
+  line-height: 1.35;
   color: var(--text);
 }
 .cs-hero .ss-hero-intro .cs-trust-hero {
@@ -152,6 +172,7 @@
    share this wider edge, and the kit's own measures keep prose readable). */
 :root {
   --ss-feature: 75rem;
+  --ss-first-screen-top: 14rem;
 
   /* The recipe's tokens plus the extended names this sheet and the Tailwind
      colour map were written against — a name nothing defines paints nothing:
@@ -247,6 +268,36 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  /* The pipeline framing (competitor brief): the inputs and the mirror read
+     as two labelled panels — "Your photo" → "Your result" — so the first
+     screen shows the flow. Filled surfaces, no outlines. */
+  background: var(--surface-alt);
+  padding: 10px 12px 12px;
+  border-radius: var(--radius-control, 10px);
+}
+.cs-mirror {
+  background: var(--surface-alt);
+  padding: 10px 12px 12px;
+  border-radius: var(--radius-control, 10px);
+}
+.cs-pipe-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-pipe-arrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+/* Stacked (phone) layout: the arrow points down the pipeline instead. */
+@container ss-tool (max-width: 639px) {
+  .cs-pipe-arrow {
+    transform: rotate(90deg);
+  }
 }
 
 /* Field rows: label, control, hint. */
@@ -1130,8 +1181,21 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
   .cs-more { padding-top: 0; }
 }
 
-/* The one primary action spans its column. */
-.cs-run { width: 100%; min-height: 48px; font-size: 1.06rem; }
+/* The one primary action is the first screen's anchor (competitor brief):
+   the swap button spans its column and outsizes every secondary control. */
+.cs-run {
+  width: 100%;
+  min-height: 56px;
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px var(--accent-line);
+}
+/* Secondary controls read quieter than the swap button above them. */
+.cs-outfit .cs-select,
+.cs-outfit .cs-textarea {
+  font-size: var(--step--1);
+}
 .cs-filebtn { min-height: 44px; }
 
 /* Result: the wipe frame gets the mirror arch; the error box does not. */
