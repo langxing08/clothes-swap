@@ -427,7 +427,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
+  gap: 7px;
+  min-height: 44px;
   padding: 4px 14px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
@@ -448,10 +449,36 @@
   background: var(--surface-alt);
   color: var(--accent);
 }
+/* Selected chip: accent border + fill, and the check mark only shows on the
+   selected chip so the state is carried by shape and colour, not hover. */
+.cs-preset-check {
+  display: none;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1;
+}
+.cs-preset.cs-preset-on .cs-preset-check {
+  display: inline-block;
+}
+/* One-line preview of the chosen outfit sits right under the chip row
+   (a .cs-hint in the markup); selected state stays visible without hover. */
 .cs-preset.cs-preset-on {
   background: var(--surface-alt);
   color: var(--accent);
   border-color: var(--accent);
+}
+/* Pressed feedback on the filled primary action: a short settle, not a hover
+   dependency (works on touch). */
+.ss-primary {
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.ss-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+/* Every in-tool text button is a touch target: 44px tall on the phone. */
+.ss-choose,
+.ss-secondary {
+  min-height: 44px;
 }
 .cs-preset-input {
   position: absolute;
@@ -504,11 +531,11 @@
     gap: 10px;
   }
   .cs-preset {
-    min-height: 30px;
-    padding: 2px 10px;
+    min-height: 44px;
+    padding: 2px 12px;
   }
   .cs-preset-garment {
-    min-height: 40px;
+    min-height: 44px;
   }
   .cs-field textarea {
     min-height: 52px;
@@ -1202,6 +1229,20 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: cs-spin-rotate 0.9s linear infinite;
+}
+/* Spinner that sits inside the filled primary button while the job runs:
+   smaller and light-on-accent so it reads against the button colour. */
+.ss-primary .cs-spin {
+  width: 15px;
+  height: 15px;
+  border-width: 2px;
+  border-color: color-mix(in srgb, Canvas 45%, transparent);
+  border-top-color: var(--on-accent, Canvas);
+}
+/* Staged status line directly under the swap button, so the visitor sees the
+   job started and is alive without leaving the hero. */
+.cs-run-status {
+  margin-top: 8px;
 }
 @keyframes cs-spin-rotate {
   to { transform: rotate(360deg); }

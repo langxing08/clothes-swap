@@ -127,7 +127,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const rootRef = useRef<HTMLDivElement | null>(null);
   const refInputRef = useRef<HTMLInputElement | null>(null);
   const descRef = useRef<HTMLTextAreaElement | null>(null);
-  const presetRef = useRef<HTMLSelectElement | null>(null);
   const personUrlRef = useRef<string | null>(null);
   const refUrlRef = useRef<string | null>(null);
   const resultUrlRef = useRef<string | null>(null);
@@ -168,8 +167,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   useEffect(() => {
     const domDesc = descRef.current?.value ?? "";
     if (domDesc !== description) setDescription(domDesc);
-    const domPreset = presetRef.current?.value;
-    if (domPreset && domPreset !== preset) setPreset(domPreset);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -377,7 +374,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     // what the fields actually hold. A visitor typing reaches both, so
     // for them the DOM and the state are the same value.
     const descNow = (descRef.current?.value ?? description).trim();
-    const presetNow = presetRef.current?.value ?? preset;
+    // The preset lives in React state (chips are buttons, not a select), so
+    // the chip a sample runner or visitor pressed last is what runs.
+    const presetNow = preset;
     const activeNow: Source = sourceTouched
       ? source
       : descNow
@@ -533,11 +532,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : s.tool.dropText}</span>
           </Dropzone>
         <span className="cs-hint">{personFile ? personFile.name : s.tool.photoHint}</span>
-        {personFile ? (
-          <button className="ss-choose" type="button" onClick={useSample}>
-            {s.tool.sampleAction}
-          </button>
-        ) : null}
+        <button className="ss-choose" type="button" onClick={useSample}>
+          {s.tool.sampleAction}
+        </button>
       </div>
       <div aria-label={s.tool.outfitGroupLabel} className="cs-outfit" role="group">
         <div className="cs-field">
@@ -562,24 +559,30 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           </span>
         </div>
         <div className="cs-field">
-          <label className="cs-field-label" htmlFor="cs-preset">{s.tool.presetLabel}</label>
-          <select
-            ref={presetRef}
-            className="cs-select"
-            data-tool-input="presetoutfit"
-            id="cs-preset"
-            name="presetoutfit"
-            defaultValue={preset}
-            onChange={(e) => {
-              setPreset(e.target.value);
-              setSource("preset");
-              setSourceTouched(true);
-            }}
-          >
-            <option value="leather">{s.tool.presets.leather}</option>
-            <option value="dress">{s.tool.presets.dress}</option>
-            <option value="suit">{s.tool.presets.suit}</option>
-          </select>
+          <span className="cs-field-label" id="cs-preset-label">{s.tool.presetLabel}</span>
+          <div aria-labelledby="cs-preset-label" className="cs-presets cs-preset-row" data-tool-input="presetoutfit" role="group">
+            {(["leather", "dress", "suit"] as const).map((key) => {
+              const on = preset === key;
+              return (
+                <button
+                  aria-pressed={on}
+                  className={`cs-preset${on ? " cs-preset-on" : ""}`}
+                  data-tool-value={key}
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setPreset(key);
+                    setSource("preset");
+                    setSourceTouched(true);
+                  }}
+                >
+                  <span aria-hidden="true" className="cs-preset-check">✓</span>
+                  {s.tool.presets[key]}
+                </button>
+              );
+            })}
+          </div>
+          <span aria-live="polite" className="cs-hint">{s.tool.presetHints[preset as keyof typeof s.tool.presetHints]}</span>
         </div>
         <div className="cs-field">
           <label className="cs-field-label" htmlFor="cs-description">{s.tool.descriptionLabel}</label>
@@ -616,6 +619,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         }
         onClick={run}
       >
+        {working ? <span aria-hidden="true" className="cs-spin cs-spin-run" /> : null}
         {working
           ? s.tool.primaryWorking
           : phase === "done"
@@ -628,6 +632,12 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
                   ? s.tool.primaryReady
                   : s.tool.primaryNotReady}
       </PrimaryAction>
+      {working ? (
+        <p className="cs-status cs-run-status" role="status">
+          <span aria-hidden="true" className="cs-spin" />
+          {stageSentence}
+        </p>
+      ) : null}
     </div>
   );
 
@@ -682,6 +692,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             >
               {s.tool.download}
             </a>
+            <button className="ss-secondary" type="button" onClick={run}>
+              {s.tool.primaryAgain}
+            </button>
             <button className="ss-choose" type="button" onClick={startOver}>
               {s.tool.startOver}
             </button>

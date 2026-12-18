@@ -37,6 +37,11 @@ export const en = {
       dress: "White summer dress",
       suit: "Grey business suit",
     },
+    presetHints: {
+      leather: "Edgy street look — black leather jacket over jeans.",
+      dress: "Light and airy — a summer-dress silhouette.",
+      suit: "Sharp and formal — a tailored grey suit.",
+    },
     referenceLabel: "Reference garment image",
     referenceHint: "A flat shot or a worn photo of the one garment.",
     chooseReference: "Choose garment image",
