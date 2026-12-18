@@ -89,20 +89,16 @@
   ],
   "faq": [
     {
-      "question": "How specific should a prompt be?",
-      "answer": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for."
+      "answer": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for.",
+      "question": "How specific should a prompt be?"
     },
     {
-      "question": "Can I name a brand in the description?",
-      "answer": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name."
+      "answer": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name.",
+      "question": "Can I name a brand in the description?"
     },
     {
-      "question": "The result ignored part of my description. Why?",
-      "answer": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the [contact page](/contact/)."
-    },
-    {
-      "question": "Do prompts change how long a swap takes?",
-      "answer": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the cloud uses on the [pricing page](/pricing/) move the work to a server."
+      "answer": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the [contact page](/contact/).",
+      "question": "The result ignored part of my description. Why?"
     }
   ],
   "schema": {
