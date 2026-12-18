@@ -1183,6 +1183,29 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
   border-radius: inherit;
   transition: width 0.4s linear;
 }
+/* The staged status line under the bar: a spinning ring beside the
+   sentence, so a phone user sees the page is alive during the minute-long
+   wait (Clarity finding 2026-12-18). */
+.cs-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.cs-spin {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2.5px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: cs-spin-rotate 0.9s linear infinite;
+}
+@keyframes cs-spin-rotate {
+  to { transform: rotate(360deg); }
+}
 
 /* The mirror's empty-state figure. */
 .cs-mirror-svg { width: 64px; height: 80px; opacity: 0.45; }
@@ -1203,4 +1226,5 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 @media (prefers-reduced-motion: reduce) {
   .cs-bar-run,
   .cs-compare-after { transition: none; }
+  .cs-spin { animation: none; }
 }

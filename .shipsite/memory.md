@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-18 · When paid features launch on Clothes Swap, turn the swap-processing wait into a paid upsell (pay to speed up processing / priority queue) to raise conversion. — why: Owner request 2026-12-18: record for later, do not build now. Pair with the new progress feedback during the wait. (from dijiang:turn_95923fa1e93e4285b695)
 - 2026-12-16 · 站长域名 swaptryon.com（Spaceship 注册）：Cloudflare zone 已建（pending），NS=dakota.ns.cloudflare.com / maria.ns.cloudflare.com，已设 SSL Full(strict)+TLS1.2+Always HTTPS；站长在注册商改 NS 激活后，下次生产部署自动绑 apex/www 并设 NEXT_PUBLIC_SITE_URL=https:/ — why: orq_r58qp8x14d：站长问非 Cloudflare 购买的域名名称服务器怎么配；zone 激活前不设站点 URL、不手动绑 apex/www（平台域名规则）。 (from run_8cbdd9db-e9b)
 
 ## Open issues
