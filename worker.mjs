@@ -159,6 +159,70 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Production keeps one canonical host: NEXT_PUBLIC_SITE_URL's hostname. The
+// other member of the apex/www pair is an alias of the same site and must not
+// split ranking or cookies across two hostnames, so an alias request for a
+// plain static page is moved to the canonical host once, permanently.
+// Deliberately narrow, and null (no redirect) whenever anything is uncertain
+// or conflicting:
+// - production only; previews and dev Workers never redirect.
+// - GET/HEAD only, https only, no explicit ports anywhere.
+// - NEXT_PUBLIC_SITE_URL must parse to a clean https origin on a real
+//   registrable domain — a workers.dev / pages.dev / localhost canonical,
+//   a bare single-label host or a URL with a path is "not configured", and
+//   the site keeps answering on whatever host it is reached on.
+// - Only the exact twin (the other of apex/www) redirects; an unrelated host
+//   (another domain, a workers.dev preview) is left alone.
+// - Static page paths only, plus robots.txt and sitemap.xml. Never /api or
+//   any auth, payment, billing, account or admin path, and never a request
+//   whose query carries a code, token, state or session id (an OAuth or
+//   checkout callback landing on the alias must not lose its query to a
+//   redirect hop).
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// Hashed stylesheets are immutable, but a deploy wave, a stale HTML cache or a
+// half-propagated build can still ask for a hash the assets layer no longer
+// holds (a production 404). The exact bytes were already served once, so a
+// public copy kept in the edge cache restores that miss for the hashed CSS
+// paths only — never for pages, API routes or unhashed files, and never
+// outside production. Cache availability never blocks asset delivery: every
+// failure here returns the assets layer's own response untouched.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 import { handleApiRequest } from "./backend/api.mjs";
 
 export default {
@@ -171,19 +235,36 @@ export default {
     if (isApi) {
       response = await handleApiRequest(request, env, url, ctx);
     } else {
-      response = await env.ASSETS.fetch(request);
-      const assetHeaders = new Headers(response.headers);
-      const cacheControl = cacheControlFor(url.pathname, response.status);
-      if (cacheControl) assetHeaders.set("Cache-Control", cacheControl);
-      // The assets layer answers a miss (404) with no Content-Type header at
-      // all. Paired with the nosniff header this worker always sets, firefox
-      // reports any such script/style miss as `blocked due to MIME type ("")
-      // mismatch` — which reads like a serving bug and buried a propagation
-      // 404 behind a MIME mystery (run_2873ca24-9c0-infra, 2026-08-12). A body
-      // without a declared type is served as plain text, so the block message
-      // names an honest type and the 404 stays diagnosable as a 404.
-      if (!assetHeaders.has("Content-Type")) assetHeaders.set("Content-Type", "text/plain; charset=utf-8");
-      response = new Response(response.body, { status: response.status, statusText: response.statusText, headers: assetHeaders });
+      // Custom routes are answered above; only the static public pages the
+      // assets layer serves reach the host redirect. publicHostRedirect
+      // itself skips the preview, non-GET/HEAD, every path but plain page
+      // paths (so /api, auth, checkout, pay and admin are never redirected),
+      // queries carrying a code or token, and any host but the configured
+      // canonical's one alias — an uncertain or conflicting host rule
+      // returns null and is never acted on.
+      const hostRedirect = publicHostRedirect(request, env);
+      if (hostRedirect) {
+        response = new Response(null, { status: 301, headers: { Location: hostRedirect, "Cache-Control": "public, max-age=3600" } });
+      } else {
+        const assetsResponse = await env.ASSETS.fetch(request);
+        // retainedStyle may swap the response for the cached copy of a hashed
+        // stylesheet on a production 404; await it before any header is read
+        // or applied, so the security headers below land on whichever
+        // response is actually served.
+        response = await retainedStyle(request, assetsResponse, env, ctx);
+        const assetHeaders = new Headers(response.headers);
+        const cacheControl = cacheControlFor(url.pathname, response.status);
+        if (cacheControl) assetHeaders.set("Cache-Control", cacheControl);
+        // The assets layer answers a miss (404) with no Content-Type header at
+        // all. Paired with the nosniff header this worker always sets, firefox
+        // reports any such script/style miss as `blocked due to MIME type ("")
+        // mismatch` — which reads like a serving bug and buried a propagation
+        // 404 behind a MIME mystery (run_2873ca24-9c0-infra, 2026-08-12). A body
+        // without a declared type is served as plain text, so the block message
+        // names an honest type and the 404 stays diagnosable as a 404.
+        if (!assetHeaders.has("Content-Type")) assetHeaders.set("Content-Type", "text/plain; charset=utf-8");
+        response = new Response(response.body, { status: response.status, statusText: response.statusText, headers: assetHeaders });
+      }
     }
     const headers = response.headers;
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
