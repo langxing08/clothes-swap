@@ -35,16 +35,16 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         {/* The hero, reworked to the competitor benchmark (owner brief
-            orq_r19d1fcb18): H1 and the result-style subtitle, then the upload
-            tool straight away (aiclothswap.com puts the tool on the first
-            screen with nothing long before it). The trust points and the
-            audience line sit under the tool with the intro — the competitor
-            places its trust line there too, and the first screen then carries
-            only the heading and one subtitle of explanation. */}
+            orq_r19d1fcb18): H1, then the upload tool straight away
+            (aiclothswap.com puts the tool on the first screen with nothing
+            long before it). The subtitle lede sits under the tool with the
+            intro (post-launch item 1: the first screen carries at most one
+            hint line of explanation above the tool's bottom), together with
+            the trust points and the audience line — the competitor places its
+            trust line there too. */}
         <section id="swap-tool" aria-labelledby="swap-tool-title" className="ss-hero ss-lines cs-hero">
           <div className="ss-hero-head">
             <h1 id="swap-tool-title">{content.h1}</h1>
-            <p className="cs-hero-sub">{content.heroSubtitle}</p>
           </div>
           <div className="ss-hero-tool">
             {/* No checkout control while the site launches free first: with
@@ -54,6 +54,11 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
           </div>
           <div className="ss-hero-intro">
+            {/* The lede, moved under the tool (post-launch item 1: at most
+                one hint line of explanation above the tool's bottom; the
+                competitor keeps its first screen to H1 + tool). Sentence kept
+                word for word from the approved copy. */}
+            <p className="cs-hero-sub">{content.heroSubtitle}</p>
             <p>{inline(content.heroText)}</p>
             {/* The trust points and the audience line, moved under the tool
                 (post-launch item 1: nothing long above the tool's bottom). */}
