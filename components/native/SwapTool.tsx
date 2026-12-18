@@ -225,6 +225,14 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const state: "idle" | "working" | "success" | "error" = working ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
   const laneNow: "device" | "cloud" = cloud.allowed && (cloud.remaining === null || cloud.remaining > 0) ? "cloud" : "device";
   const stageWord = s.tool.stages[Math.min(stage, s.tool.stages.length - 1)];
+  // A full staged sentence under the spinner, so the wait reads as work in
+  // motion, not a frozen page. The bare stage word stays as the fallback.
+  const stageSentence =
+    stage === 0
+      ? usedCloud
+        ? s.tool.workingStartCloud
+        : s.tool.workingStart
+      : (s.tool.stageSentences[Math.min(stage, s.tool.stages.length - 1)] ?? stageWord);
 
   const checkFile = (file: File): "file_too_large" | "unsupported_format" | null => {
     if (file.size > MAX_UPLOAD) return "file_too_large";
@@ -701,6 +709,10 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           >
             <div className="cs-bar-run" style={{ width: `${Math.round(progress)}%` }} />
           </div>
+          <p className="cs-status">
+            <span className="cs-spin" aria-hidden="true" />
+            {stageSentence}
+          </p>
           <p className="cs-hint">
             {stageWord} · {Math.round(progress)}%{elapsed >= 3 ? ` · ${elapsed}s` : ""}
           </p>
