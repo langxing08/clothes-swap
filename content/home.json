@@ -38,6 +38,12 @@
       ]
     },
     {
+      "id": "free-and-cloud",
+      "title": "Free on your device",
+      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) sell cloud uses.",
+      "items": []
+    },
+    {
       "id": "swap-now",
       "title": "Pick an outfit, try it in the tool now",
       "body": "Scroll back up, paste a line from the [prompt templates](/prompts/), upload your photo, and see the outfit on you."
