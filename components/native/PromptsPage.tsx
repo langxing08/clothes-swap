@@ -46,7 +46,12 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
           ) : null}
         </Section>
         {sections.map((section) => {
-          const items: Point[] = (section.items ?? []).map((item, index) => ({
+          // A guide section's ordered steps and a tips section's loose items
+          // share the same shape; render whichever the section carries (the
+          // how-to's four steps are approved copy and stay visible on the
+          // page, per the Article schema note in PageRenderer).
+          const entries = section.steps ?? section.items ?? [];
+          const items: Point[] = entries.map((item, index) => ({
             key: `${section.id}-${index}`,
             title: item.title,
             text: item.body,
@@ -54,7 +59,7 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
           return (
             <Section key={section.id} id={section.id} title={section.title}>
               {section.body}
-              {items.length ? <Points items={items} /> : null}
+              {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
               {section.id === "photo-tips" ? <OutfitRackFigure /> : null}
             </Section>
           );

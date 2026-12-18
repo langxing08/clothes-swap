@@ -11,6 +11,7 @@ import type { PaywallOffer } from "../Paywall";
 import { SwapTool } from "./SwapTool";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
+import { DeviceCloudTable, SwapGlance } from "./HomeFigures";
 
 // The entry offer — the pack, the lowest-friction paid way in the pricing
 // contract gives. Built once here from the contract's own numbers; the tool's
@@ -73,6 +74,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
               {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
+              {/* A visual per screen so no stretch of prose runs without
+                  something to land on (post-launch review): the how-it-works
+                  steps get the swap-at-a-glance table, the free-and-cloud
+                  section the device-versus-cloud table — the section's own
+                  facts, drawn as tables (P38: no stock photography). */}
+              {section.id === "how-it-works" ? <SwapGlance /> : null}
+              {section.id === "free-and-cloud" ? <DeviceCloudTable /> : null}
             </Section>
           );
         })}

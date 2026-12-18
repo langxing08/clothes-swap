@@ -480,6 +480,24 @@
 .ss-secondary {
   min-height: 44px;
 }
+/* The in-tool text button ("Use the sample photo", "Start over") reads as a
+   pressed control, not a sentence: give it the secondary box (frame.css's
+   .ss-secondary look) so it never passes for plain text on a narrow phone,
+   and the pointer that says it is pressable (post-launch review, 390px). */
+button.ss-choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-m);
+  background: none;
+  border: 1px solid var(--line, color-mix(in srgb, currentColor 30%, transparent));
+  border-radius: var(--radius-control, var(--radius, 8px));
+  cursor: pointer;
+}
+button.ss-choose:hover {
+  border-color: var(--accent);
+}
+
 .cs-preset-input {
   position: absolute;
   inset: 0;
