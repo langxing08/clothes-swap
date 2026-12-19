@@ -66,7 +66,7 @@
   ],
   "faq": [
     {
-      "answer": "No. The free swap runs entirely in your browser and your photo never leaves your device. Only a paid cloud use sends your picture to the site's server, and it is handled for that request alone.",
+      "answer": "No. Only a paid cloud use sends your picture to the site's server, and it is handled for that request alone.",
       "question": "Does my photo get uploaded?"
     },
     {
@@ -86,7 +86,7 @@
       "question": "A result looked wrong. What now?"
     },
     {
-      "answer": "One free swap a day on your own device. The download is a full-resolution PNG with no watermark, and it is the same download a paid cloud use gives you. If the free swap fails, nothing was spent and nothing was uploaded — just run it again.",
+      "answer": "One free swap a day on your own device, and the download is the same one a paid cloud use gives you. If the free swap fails, nothing was spent and nothing was uploaded — just run it again.",
       "question": "How many free swaps do I get, and what do downloads include?"
     }
   ],

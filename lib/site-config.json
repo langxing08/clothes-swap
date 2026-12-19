@@ -486,7 +486,7 @@
               "children": [
                 {
                   "type": "prose",
-                  "source": "prompt-questions"
+                  "source": "faq"
                 },
                 {
                   "type": "prose",
