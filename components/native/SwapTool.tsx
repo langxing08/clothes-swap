@@ -786,17 +786,19 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   );
 
   return (
-    <div ref={rootRef} data-capability="clothes-swap" data-operation="tool-spec" data-state={state}>
-      <ToolFrame
-        error={phase === "error" ? errorCode : undefined}
-        input={inputPane}
-        label={s.tool.regionLabel}
-        options={optionsPane}
-        optionsLabel={s.tool.moreOptions}
-        result={resultPane}
-        state={state}
-      />
+    <>
+      <div ref={rootRef} data-capability="clothes-swap" data-operation="tool-spec" data-state={state}>
+        <ToolFrame
+          error={phase === "error" ? errorCode : undefined}
+          input={inputPane}
+          label={s.tool.regionLabel}
+          options={optionsPane}
+          optionsLabel={s.tool.moreOptions}
+          result={resultPane}
+          state={state}
+        />
+      </div>
       <p className="cs-smallprint">{inline(s.tool.privacyLine)}</p>
-    </div>
+    </>
   );
 }
