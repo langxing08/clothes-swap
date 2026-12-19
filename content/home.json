@@ -46,7 +46,7 @@
     {
       "id": "swap-now",
       "title": "Pick an outfit, try it in the tool now",
-      "body": "Scroll back up, paste a line from the [prompt templates](/prompts/), upload your photo, and see the outfit on you."
+      "body": "Scroll back up, paste a line from the [outfit swap prompts](/prompts/), upload your photo, and see the outfit on you."
     }
   ],
   "faq": [

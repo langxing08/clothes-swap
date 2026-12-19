@@ -42,7 +42,7 @@
       "copyContractRef": "copy:29d8ba6b989279eeebf5b9c56a19e860af9c28907a1a1e1e29e3ed4df5f96720",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-16"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/prompts/",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:9fcd1c5ef86f4d82a2e9bf02809646bfb572e1dda5f900ca74b4fb98d7a96d2c",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-18"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/pricing/",
@@ -478,20 +478,24 @@
             ]
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "prompt-questions"
+                },
+                {
+                  "type": "prose",
+                  "source": "try-it"
+                }
+              ]
+            }
+          ]
+        },
           {
             "type": "footer"
           }
