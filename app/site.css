@@ -1064,6 +1064,10 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
    display tier of the scale, on every page. */
 .ss-section .ss-head > h1,
 .cs-hero h1 { font-size: var(--step-5); line-height: 1.1; }
+/* The pricing hero is a Section with cs-hero on a short, small-copy page: its
+   h1 takes the text-display tier (step-4, about 46px at 1440) so it does not
+   dwarf the 23px copy. The home hero is not a .ss-section and keeps step-5. */
+.ss-section.cs-hero .ss-head > h1 { font-size: var(--step-4); line-height: 1.1; }
 
 /* QA word-per-line at 390px: row-header tables outside the horizontally
    scrolled ones stack each label above its value instead of squeezing

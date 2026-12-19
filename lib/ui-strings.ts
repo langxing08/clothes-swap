@@ -21,7 +21,7 @@ export const en = {
   tool: {
     regionLabel: "AI clothes swap tool",
     photoLabel: "Your photo",
-    photoHint: "A clear, front-facing photo works best.",
+    photoHint: "Clear, front-facing photos work best.",
     dropText: "Drop a photo of the person here, or",
     choosePhoto: "Choose file",
     changePhoto: "Change photo",
@@ -39,7 +39,7 @@ export const en = {
     },
     presetHints: {
       leather: "Edgy street look — black leather jacket over jeans.",
-      dress: "Light and airy — a summer-dress silhouette.",
+      dress: "A light, airy summer dress.",
       suit: "Sharp and formal — a tailored grey suit.",
     },
     referenceLabel: "Reference garment image",
@@ -104,7 +104,7 @@ export const en = {
     captionSampleSuffix: "— on our sample photo",
     startOver: "Start over",
     privacyLine:
-      "The free swap runs on your device and your photo never uploads — what a paid cloud use sends is set out in the [privacy policy](/privacy/).",
+      "Free on your device — nothing uploads. Paid cloud use is set out in the [privacy policy](/privacy/).",
     errorTitle: "The swap did not run",
     errorGeneric: "Something went wrong on your device. Nothing was uploaded — try again.",
     errorFileType: "That file type is not supported. Use a JPG, PNG or WebP photo.",
