@@ -14,6 +14,7 @@ import { errorJson, json, nowIso, randomId, rateLimit } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
 import { resolveEntitlement, consumeSwap, refundSwap } from "./entitlement.mjs";
 import { createPrediction, getPrediction, firstOutputUrl, replicateConnected } from "./replicate.mjs";
+import { scanPrompt } from "./content-safety.mjs";
 
 const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // one data URI per photo (~3 MB image)
 const MAX_DESCRIPTION = 600;
@@ -96,6 +97,29 @@ export async function handleSwapCloudPost(request, env) {
   const presetLabel = source === "preset" ? String(body?.preset || "").trim() : "";
   if (source === "preset" && (!presetLabel || presetLabel.length > 80)) {
     return errorJson(400, { error: "invalid_input", detail: "outfit_source preset needs a preset id." });
+  }
+
+  // Waffo content-safety gate: every generation path is scanned before any
+  // prediction is created. Block or review never reaches the provider and no
+  // credit is consumed (consumeSwap still runs only after the job is created).
+  const scannedText =
+    source === "description"
+      ? prompt
+      : source === "preset"
+        ? PRESETS.find((p) => p.id === presetLabel)?.label || presetLabel
+        : "Swap the garment from the uploaded reference photo onto the person in the photo";
+  const { verdict } = await scanPrompt(env, scannedText);
+  if (verdict.action === "block") {
+    return errorJson(422, {
+      error: "content_blocked",
+      detail: "This request doesn't meet our content guidelines, so the swap was not started. Nothing was charged.",
+    });
+  }
+  if (verdict.action !== "allow") {
+    return errorJson(503, {
+      error: "content_review_pending",
+      detail: "The content check is temporarily unavailable, so we paused this swap. Please try again in a few minutes.",
+    });
   }
 
   const input = {
