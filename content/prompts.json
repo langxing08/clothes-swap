@@ -101,7 +101,7 @@
       "question": "The result ignored part of my description. Why?"
     },
     {
-      "answer": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the [cloud uses on the pricing page](/pricing/) move the work to a server.",
+      "answer": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the [cloud uses on the pricing page](/pricing/) will move the work to a server — cloud HD swaps open soon.",
       "question": "Do prompts change how long a swap takes?"
     }
   ],
@@ -154,7 +154,7 @@
             "name": "Do prompts change how long a swap takes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the cloud uses on the pricing page move the work to a server."
+              "text": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the cloud uses on the pricing page will move the work to a server — cloud HD swaps open soon."
             }
           }
         ]
