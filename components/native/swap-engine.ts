@@ -101,6 +101,66 @@ export const PRESET_OUTFITS: Record<string, { label: string; spec: OutfitSpec }>
       shirtBand: true,
     },
   },
+  trench: {
+    label: "Beige trench coat",
+    spec: {
+      name: "Beige trench coat",
+      top: fabric("#d6c9ae", 0.14, "linen"),
+      bottom: null,
+      splitY: 0.5,
+      extendToLegs: true,
+      hemY: 0.82,
+      shirtBand: true,
+    },
+  },
+  tshirt: {
+    label: "White T-shirt and jeans",
+    spec: {
+      name: "White T-shirt and jeans",
+      top: fabric("#f0efe9", 0.06, "plain"),
+      bottom: fabric("#31405a", 0.1, "denim"),
+      splitY: 0.42,
+      extendToLegs: false,
+      hemY: 0.62,
+      shirtBand: false,
+    },
+  },
+  hoodie: {
+    label: "Grey hoodie and jeans",
+    spec: {
+      name: "Grey hoodie and jeans",
+      top: fabric("#9a9da1", 0.05, "knit"),
+      bottom: fabric("#31405a", 0.1, "denim"),
+      splitY: 0.5,
+      extendToLegs: false,
+      hemY: 0.62,
+      shirtBand: false,
+    },
+  },
+  blazer: {
+    label: "Navy blazer and trousers",
+    spec: {
+      name: "Navy blazer and trousers",
+      top: fabric("#2c3a55", 0.24, "plain"),
+      bottom: fabric("#3a3a40", 0.14, "plain"),
+      splitY: 0.48,
+      extendToLegs: false,
+      hemY: 0.65,
+      shirtBand: true,
+    },
+  },
+  lbd: {
+    label: "Little black dress",
+    spec: {
+      name: "Little black dress",
+      top: fabric("#1d1d20", 0.2, "plain"),
+      bottom: null,
+      splitY: 0.5,
+      extendToLegs: true,
+      hemY: 0.58,
+      shirtBand: false,
+    },
+  },
 };
 
 /* ---------- description parsing ---------- */
@@ -634,6 +694,40 @@ async function composite(
   onProgress(STAGE_TAILOR, 1);
 }
 
+/* ---------- free-tier output guard ---------- */
+
+// The owner's funnel decision (2026-12-20): the free lane's result is capped
+// to a 720px longest side and carries a canvas watermark. This engine is the
+// free lane only — the paid cloud lane never runs it — so paid HD stays
+// full-size and clean.
+const FREE_MAX = 720;
+const WATERMARK_TEXT = "swaptryon.com · free preview";
+
+function drawWatermark(canvas: HTMLCanvasElement): void {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  const size = Math.max(11, Math.round(Math.min(w, h) * 0.032));
+  const tile = size * 14;
+  const half = Math.ceil(Math.hypot(w, h) / 2);
+  ctx.save();
+  ctx.font = `600 ${size}px system-ui, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.globalAlpha = 0.15;
+  ctx.translate(w / 2, h / 2);
+  ctx.rotate((-30 * Math.PI) / 180);
+  for (let y = -half; y <= half; y += tile) {
+    for (let x = -half; x <= half; x += tile * 3) {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+      ctx.fillText(WATERMARK_TEXT, x + 1, y + 1);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(WATERMARK_TEXT, x, y);
+    }
+  }
+  ctx.restore();
+}
+
 /* ---------- entry point ---------- */
 
 function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {
@@ -683,8 +777,21 @@ export async function runDeviceSwap(options: {
 
   await composite(work, mask, outfit, onProgress);
 
-  onProgress(STAGE_FINISH, 0.4);
-  const blob = await toBlob(work);
+  onProgress(STAGE_FINISH, 0.2);
+  // Free-tier output: cap to a 720px longest side, then watermark (see the
+  // guard note above). The work canvas keeps its resolution for the mask
+  // maths; only what the visitor gets is capped.
+  const outScale = Math.min(1, FREE_MAX / Math.max(W, H));
+  const outW = Math.max(2, Math.round(W * outScale));
+  const outH = Math.max(2, Math.round(H * outScale));
+  const out = document.createElement("canvas");
+  out.width = outW;
+  out.height = outH;
+  const outCtx = out.getContext("2d");
+  if (!outCtx) throw new SwapError("canvas unavailable");
+  outCtx.drawImage(work, 0, 0, outW, outH);
+  drawWatermark(out);
+  const blob = await toBlob(out);
   onProgress(STAGE_FINISH, 1);
-  return { url: URL.createObjectURL(blob), width: W, height: H, mode };
+  return { url: URL.createObjectURL(blob), width: outW, height: outH, mode };
 }

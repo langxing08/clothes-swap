@@ -43,7 +43,7 @@
       "title": "How AI clothes swap works on your device"
     },
     {
-      "body": "A full run, start to finish: open the page and the sample photo is already loaded, so no upload is needed. Pick the preset \"Black leather jacket and jeans\", press Swap outfit, and about half a minute later you get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare, and a full-resolution PNG download with no watermark. Swapping in a written look instead, like \"a light, airy summer dress\", changes only the outfit, never the face or the pose.",
+      "body": "A full run, start to finish: open the page and the sample photo is already loaded, so no upload is needed. Pick the preset \"Black leather jacket\", press Swap outfit, and about half a minute later you get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare, and a free watermarked 720px preview download (sign in to download it; Pro or a pack unlock full-size HD without the watermark). Swapping in a written look instead, like \"a light, airy summer dress\", changes only the outfit, never the face or the pose.",
       "id": "worked-example",
       "title": "A complete example: sample photo to leather-jacket result"
     },

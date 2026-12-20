@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-20 · Clothes Swap 转化漏斗规则（站长拍板）：免费=水印+非高清，付费=高清+无水印；首次下载即强制登录；真实性底线与成本护栏（免费层零成本、日上限、去重、失败不扣费）不动。 — owner's words: "改成第一次生成免费，但第一次下载就要强制登录（不再是第二次起）；免费和付费的感知差异改为：免费版带水印+非高清，付费版高清+无水印+优先队列。成本护栏和真实性底线仍守住。" — why: 站长两轮明确拍板的漏斗方向，后续方案与实施都以此为准。 (from dijiang:turn_4f1e2553c4fc44fc880b)
+- 2026-12-20 · 工具区重做：必须先出方案获站长点头；确认前不改代码、不恢复自动上线、不动任何线上文件 — owner's words: "我点头确认后再改代码；确认之前不要恢复自动工作、不要动任何线上文件。" — why: 站长三轮重申的最高优先级规则 (from dijiang:turn_724ae83754674b40991f)
 
 ## Never do
 _(none yet)_
