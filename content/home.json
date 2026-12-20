@@ -43,17 +43,17 @@
       "title": "How AI clothes swap works on your device"
     },
     {
-      "body": "A full run, start to finish: open the page and the sample photo is already loaded, so no upload is needed. Pick the preset \"Black leather jacket\", press Swap outfit, and about half a minute later you get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare, and a free watermarked 720px preview download (sign in to download it; Pro or a pack unlock full-size HD without the watermark). Swapping in a written look instead, like \"a light, airy summer dress\", changes only the outfit, never the face or the pose.",
+      "body": "A full run, start to finish: open the page and the sample photo is already loaded, so no upload is needed. Pick the preset \"Black leather jacket\", press Swap outfit, and about half a minute later you get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare, and a free watermarked 720px preview download (sign in to download it; the paid cloud tiers unlock full-size HD without the watermark — cloud HD swaps open soon). Swapping in a written look instead, like \"a light, airy summer dress\", changes only the outfit, never the face or the pose.",
       "id": "worked-example",
       "title": "A complete example: sample photo to leather-jacket result"
     },
     {
-      "body": "The free swap runs on your device, so your photo never leaves your browser and you never create an account. Paid cloud uses are different by design: the picture is sent to the site's server, processed there on a stronger model, and handled for that request alone. Free device use and paid cloud use are clearly separated, and the [pricing page](/pricing/) lists exactly what the paid plans include.",
+      "body": "The free swap runs on your device, so your photo never leaves your browser and you never create an account. Paid cloud uses are different by design: the picture is sent to the site's server, processed there on a stronger model, and handled for that request alone. Free device use and paid cloud use are clearly separated, and the [pricing page](/pricing/) lists exactly what the paid plans include. Cloud HD swaps open soon — nothing is sold yet.",
       "id": "upload-boundary",
       "title": "Does the photo get uploaded? Free on-device vs paid cloud, clearly drawn"
     },
     {
-      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) sell cloud uses.",
+      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) will sell cloud uses — cloud HD swaps open soon.",
       "id": "free-and-cloud",
       "items": [],
       "title": "Free on your device"
@@ -78,7 +78,7 @@
       "question": "How long does a free swap take?"
     },
     {
-      "answer": "Only cloud uses, which process your photo on a server instead of your device. They are sold as a monthly or yearly plan or a one-off credit pack — the [pricing page](/pricing/) has the full prices. The tool itself costs nothing to use on your device.",
+      "answer": "Only cloud uses, which process your photo on a server instead of your device. They will be sold as a monthly or yearly plan or a one-off credit pack — the [pricing page](/pricing/) has the full prices. Cloud HD swaps open soon. The tool itself costs nothing to use on your device.",
       "question": "What is actually paid here?"
     },
     {
@@ -156,7 +156,7 @@
             "name": "What is actually paid here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only cloud uses, which process your photo on a server instead of your device. They are sold as a monthly or yearly plan or a one-off credit pack — the pricing page has the full prices. The tool itself costs nothing to use on your device."
+              "text": "Only cloud uses, which process your photo on a server instead of your device. They will be sold as a monthly or yearly plan or a one-off credit pack — the pricing page has the full prices. Cloud HD swaps open soon. The tool itself costs nothing to use on your device."
             }
           },
           {

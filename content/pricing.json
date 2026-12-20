@@ -1,8 +1,8 @@
 {
   "title": "Pricing — Clothes Swap Is Free",
-  "description": "Clothes Swap is free to use on your own device. Paid plans sell cloud uses only: Pro at $5 a month or $50 a year, or a $2.99 credit pack of 3 uses that never expire.",
+  "description": "Clothes Swap is free to use on your own device. Paid plans sell cloud uses only: Pro at $5 a month or $50 a year, or a $2.99 credit pack of 3 uses that never expire. The paid tiers open soon — cloud HD downloads are not open yet.",
   "h1": "Pricing for Clothes Swap",
-  "heroText": "The tool is free to use on your own device. These plans are for one thing only: getting your result from the cloud instead of waiting for your hardware. You can go back and [use the tool free](/) at any time.",
+  "heroText": "The tool is free to use on your own device. These plans are for one thing only: getting your result from the cloud instead of waiting for your hardware. You can go back and [use the tool free](/) at any time. The paid tiers open soon — nothing is sold here yet.",
   "ctas": [
     {
       "label": "Use the tool free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan sells cloud uses; nothing else is sold. Checkout is hosted and card-based; cancel anytime.",
+      "body": "Every plan sells cloud uses; nothing else is sold. Cloud HD downloads open soon — checkout opens with them. Cancel anytime once buying starts.",
       "items": [
         {
           "title": "Free",
@@ -22,15 +22,15 @@
         },
         {
           "title": "Pro",
-          "body": "$5 a month. 13 cloud uses a month, results from the cloud instead of waiting on your device. Recommended."
+          "body": "$5 a month. 13 cloud uses a month, results from the cloud instead of waiting on your device. Cloud HD downloads open soon. Recommended."
         },
         {
           "title": "Pro yearly",
-          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly."
+          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly. Cloud HD downloads open soon."
         },
         {
           "title": "Credit pack",
-          "body": "$2.99 once. 3 cloud uses that never expire. Pay once, nothing to renew."
+          "body": "$2.99 once. 3 cloud uses that never expire. Pay once, nothing to renew. Cloud HD downloads open soon."
         }
       ]
     },
@@ -65,7 +65,7 @@
               "$5 / month",
               "13 / month",
               "Renews monthly",
-              "Regular use without the wait"
+              "Regular use without the wait — cloud HD downloads open soon"
             ],
             "status": "working",
             "recordKey": "tier-pro"
@@ -76,7 +76,7 @@
               "$50 / year ($4.17 / month)",
               "13 / month",
               "Renews yearly",
-              "Saving two months"
+              "Saving two months — cloud HD downloads open soon"
             ],
             "status": "working",
             "recordKey": "tier-pro-annual"
@@ -87,7 +87,7 @@
               "$2.99 once",
               "3, never expire",
               "One-time",
-              "Occasional cloud results"
+              "Occasional cloud results — cloud HD downloads open soon"
             ],
             "status": "working",
             "recordKey": "tier-pack"
@@ -126,7 +126,7 @@
         "@type": "Product",
         "name": "Clothes Swap cloud plans",
         "url": "https://swaptryon.com/pricing/",
-        "description": "Cloud uses of the Clothes Swap tool, sold as a monthly or yearly plan or a one-off credit pack. Free use on your own device costs nothing.",
+        "description": "Cloud uses of the Clothes Swap tool, sold as a monthly or yearly plan or a one-off credit pack. Free use on your own device costs nothing. The paid tiers open soon.",
         "brand": {
           "@type": "Brand",
           "name": "Clothes Swap"
@@ -137,21 +137,21 @@
             "name": "Pro",
             "price": "5.00",
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
+            "availability": "https://schema.org/PreOrder"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
             "price": "50.00",
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
+            "availability": "https://schema.org/PreOrder"
           },
           {
             "@type": "Offer",
             "name": "Credit pack",
             "price": "2.99",
             "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
+            "availability": "https://schema.org/PreOrder"
           }
         ]
       }

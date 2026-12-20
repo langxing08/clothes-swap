@@ -130,6 +130,8 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const personUrlRef = useRef<string | null>(null);
   const refUrlRef = useRef<string | null>(null);
   const resultUrlRef = useRef<string | null>(null);
+  const gateDoneRef = useRef(false);
+  const [gate, setGate] = useState<"signin" | "soon" | null>(null);
 
   // The lane follows the plan: the Worker says what this visitor's plan
   // allows (refreshed on focus), and the tool never asks which lane to run.
@@ -147,6 +149,52 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     } catch {
       /* the free lane works without the plan endpoint */
     }
+  };
+
+  // The soft download gate. On the first download of a session, ask the
+  // Worker whether Google sign-in is connected. Connected and signed out → a
+  // gentle sheet asks once, and "Download anyway with watermark" always
+  // finishes the download — nobody is ever blocked. Sign-in not connected
+  // (or the check unreachable) → the download fires at once and one quiet
+  // line explains accounts are on the way. The button itself is never
+  // disabled.
+  const fireDownload = () => {
+    const href = resultUrlRef.current ?? resultUrl;
+    if (!href) return;
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = "clothes-swap.png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
+  const downloadAnyway = () => {
+    gateDoneRef.current = true;
+    setGate(null);
+    fireDownload();
+  };
+
+  const handleDownloadGate = async () => {
+    try {
+      const res = await fetch("/api/auth/config", { headers: { accept: "application/json" } });
+      const data = (await res.json().catch(() => null)) as { sign_in_ready?: boolean } | null;
+      if (data?.sign_in_ready) {
+        const me = await fetch("/api/auth/me", { headers: { accept: "application/json" } });
+        if (me.ok) {
+          gateDoneRef.current = true;
+          fireDownload();
+          return;
+        }
+        setGate("signin");
+        return;
+      }
+    } catch {
+      /* trouble reaching the auth check never stands between a visitor and their download */
+    }
+    gateDoneRef.current = true;
+    fireDownload();
+    setGate("soon");
   };
 
   useEffect(() => {
@@ -681,14 +729,20 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
               data-shipsite-export="png"
               download="clothes-swap.png"
               href={resultUrl}
-              onClick={() =>
+              onClick={(event) => {
                 track("tool_job", {
                   next: "download",
                   outcome: "success",
                   fmt: "png",
                   lane: usedCloud ? "cloud" : "device",
-                })
-              }
+                });
+                if (!gateDoneRef.current) {
+                  // First download of the session meets the soft gate; the
+                  // sheet's own dismiss finishes the download either way.
+                  event.preventDefault();
+                  void handleDownloadGate();
+                }
+              }}
             >
               {s.tool.download}
             </a>
@@ -699,6 +753,23 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
               {s.tool.startOver}
             </button>
           </div>
+          {gate ? (
+            <div aria-labelledby="cs-gate-title" className="cs-gate" role="dialog">
+              {gate === "signin" ? (
+                <>
+                  <p className="cs-gate-title" id="cs-gate-title">{s.tool.gateTitle}</p>
+                  <p className="cs-hint">{s.tool.gateLead}</p>
+                  <a className="ss-choose" href="/api/auth/google/start?returnTo=%2F">{s.tool.gateSignIn}</a>
+                  <button className="cs-gate-dismiss" type="button" onClick={downloadAnyway}>{s.tool.gateDismiss}</button>
+                </>
+              ) : (
+                <>
+                  <p className="cs-gate-title" id="cs-gate-title">{s.tool.gateSoon}</p>
+                  <button className="cs-gate-dismiss" type="button" onClick={() => setGate(null)}>{s.tool.gateClose}</button>
+                </>
+              )}
+            </div>
+          ) : null}
         </>
       ) : (
         <div className="cs-mirror-empty" data-state="empty">
