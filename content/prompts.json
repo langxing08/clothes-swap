@@ -82,29 +82,6 @@
       ]
     },
     {
-      "id": "faq",
-      "title": "Prompt questions",
-      "body": "What people ask about wording.",
-      "items": [
-        {
-          "title": "How specific should a prompt be?",
-          "body": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for."
-        },
-        {
-          "title": "Can I name a brand in the description?",
-          "body": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name."
-        },
-        {
-          "title": "The result ignored part of my description. Why?",
-          "body": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the [contact page](/contact/)."
-        },
-        {
-          "title": "Do prompts change how long a swap takes?",
-          "body": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the [cloud uses on the pricing page](/pricing/) move the work to a server."
-        }
-      ]
-    },
-    {
       "id": "try-it",
       "title": "Try it in the tool now",
       "body": "Pick a line from the templates above, open the [tool on the home page](/), upload your photo, and see the outfit on you."

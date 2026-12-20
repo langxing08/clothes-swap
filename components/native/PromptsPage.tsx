@@ -3,7 +3,7 @@
 // h1 and intro with its one CTA, the approved sections in order (prose first,
 // item lists as columns, the questions section as an item list), and the one
 // closing action back to the tool.
-import { Closing, Points, Section } from "../Layout";
+import { Closing, Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -65,6 +65,19 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
             </Section>
           );
         })}
+        {/* The questions live once, in page.faq — rendered here under the
+            shared #faq anchor, as on the home, pricing and legal pages. */}
+        {content.faq?.length ? (
+          <Section id="faq" title={s.faqTitle}>
+            <Faq
+              items={content.faq.map((entry) => ({
+                key: entry.question,
+                question: entry.question,
+                answer: entry.answer,
+              }))}
+            />
+          </Section>
+        ) : null}
         <Closing
           id="back-to-the-tool"
           title={s.legal.backTitle}
