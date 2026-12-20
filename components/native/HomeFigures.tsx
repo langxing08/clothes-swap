@@ -24,7 +24,7 @@ export function SwapGlance() {
         </tr>
         <tr>
           <th scope="row">The download</th>
-          <td>PNG in full resolution, no watermark — a free swap downloads exactly like a paid one.</td>
+          <td>PNG download on every swap — free results are watermarked at 720px; Pro and pack downloads are full-size HD without the watermark.</td>
         </tr>
         <tr>
           <th scope="row">If it fails</th>
@@ -169,7 +169,7 @@ export function DeviceCloudTable() {
         </tr>
         <tr>
           <th scope="row">Either way</th>
-          <td>The result downloads the same: full-resolution PNG, no watermark.</td>
+          <td>Free results are watermarked 720px PNGs; paid HD downloads are full-size with no watermark.</td>
         </tr>
       </tbody>
     </table>
