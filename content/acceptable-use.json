@@ -1,0 +1,94 @@
+{
+  "title": "Acceptable Use Policy — Clothes Swap",
+  "description": "The content standards for Clothes Swap: the six prohibited generation categories, how moderation and review work, how violations are handled, and how to report or appeal.",
+  "dateModified": "2026-12-20",
+  "h1": "Acceptable Use Policy — AI-Generated Content",
+  "heroText": "This policy sets the content standards for Clothes Swap: what the tool may and may not be used to make, how generated content is moderated, and how to report or appeal an enforcement decision.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "content-standards",
+      "title": "Content standards and prohibited categories",
+      "body": "Clothes Swap changes the clothing on a photo of a person. It may not be used to create sexual, violent, hateful, deceptive or infringing imagery. The following categories are prohibited for generation, upload or description:",
+      "items": [
+        {
+          "title": "Pornography and NSFW content",
+          "body": "Sexually explicit imagery, nudity, or sexualised depictions of any person, including attempts to undress or reveal a body the source photo does not show."
+        },
+        {
+          "title": "Violence and gore",
+          "body": "Graphic violence, gore, bodily harm, or imagery that glorifies or depicts suffering."
+        },
+        {
+          "title": "Hate speech",
+          "body": "Content that attacks, demeans or dehumanises people based on race, ethnicity, national origin, religion, gender, sexual orientation, disability or any other protected characteristic."
+        },
+        {
+          "title": "Child-unsafe content (CSAM)",
+          "body": "Any sexualised depiction of a minor, clothed or not. This category is illegal everywhere and is reported to the authorities without exception."
+        },
+        {
+          "title": "Deepfakes and impersonation of real people",
+          "body": "Images that place a real, identifiable person in clothing or situations they never agreed to, presented as authentic or used to deceive."
+        },
+        {
+          "title": "Copyright and trademark infringement",
+          "body": "Content that reproduces protected designs, brand marks or other intellectual property you do not own or have no licence to use."
+        }
+      ]
+    },
+    {
+      "id": "zero-tolerance",
+      "title": "Zero-tolerance content",
+      "body": "A small set of uses are treated as zero-tolerance and answered with immediate, permanent action rather than a warning: child sexual abuse material (CSAM), terrorist content, instructions for weapons of mass destruction, and deepfakes of real individuals whether or not the person depicted consents. Permission to use a photo of a real person covers dressing them with the tool's ordinary presets and garments; it never authorises deepfake content of that person."
+    },
+    {
+      "id": "your-photos",
+      "title": "Photos you upload",
+      "body": "You may only upload photos you took yourself or photos you have permission to use. Uploading someone else's photo without their permission is a violation of this policy even when the outfit itself is innocuous, because the result is an image of a real person they did not agree to."
+    },
+    {
+      "id": "moderation",
+      "title": "Moderation and review",
+      "body": "Clothes Swap moderates in proportion to how it actually works. The free lane runs entirely on your device: the processing happens locally in your browser and nothing you upload leaves it, so the main safeguards are the tool's own guardrails plus the standards in this policy, which the terms of service make binding on every use. When paid cloud generation opens, every request will pass an automated prompt and content safety scan before any generation runs, and a request the scan refuses is not generated. Content that is flagged by a scan or reported by a visitor enters human review by the site's owner, and the generation pipeline itself is audited on a repeated sampling basis to confirm the safeguards hold."
+    },
+    {
+      "id": "violations",
+      "title": "How violations are handled",
+      "body": "Enforcement is matched to severity. From least to most serious, the actions available are:",
+      "items": [
+        {
+          "title": "Warning",
+          "body": "A first, low-severity violation receives a clear notice naming the rule that was broken and what happens on a repeat."
+        },
+        {
+          "title": "Refusal of the generation",
+          "body": "The request is refused and the result is not produced. On the cloud lane this happens before any generation runs; on-device guardrails refuse prohibited descriptions before processing."
+        },
+        {
+          "title": "Feature restriction",
+          "body": "Repeat or mid-severity violations can lose access to parts of the tool, such as custom garment uploads or preset categories, while the rest of the service stays usable."
+        },
+        {
+          "title": "Account suspension",
+          "body": "A serious or repeated violation suspends the account for a stated period. Unused paid credits for the current period are not extended past the suspension."
+        },
+        {
+          "title": "Permanent ban",
+          "body": "Zero-tolerance content, evasion of an earlier enforcement action, or continued violations after suspension end access permanently. CSAM and credible threats are additionally reported to the relevant authorities."
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting",
+      "body": "If you find content or use that breaks this policy, report it to dennis8bupt@gmail.com with the photo or a description of what happened and, where relevant, the account involved. Reports are handled impartially: the identity of the reporter is kept confidential and is never shared with the reported account. Every report receives a response stating what was found and what action, if any, was taken. If you are subject to an enforcement action and believe it was wrong, you may appeal by writing to the same address; an appeal is reviewed afresh against this policy and you receive the outcome in writing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Acceptable Use Policy — Clothes Swap",
+    "url": "https://swaptryon.com/acceptable-use/"
+  }
+}
