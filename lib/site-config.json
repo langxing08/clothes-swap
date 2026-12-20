@@ -240,6 +240,58 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/acceptable-use/",
+      "contentKey": "acceptable-use",
+      "title": "Acceptable Use Policy — Clothes Swap",
+      "description": "The content standards for Clothes Swap: the six prohibited generation categories, how moderation and review work, how violations are handled, and how to report or appeal.",
+      "index": true,
+      "canonical": "/acceptable-use/",
+      "navLabel": "Acceptable Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/acceptable-use/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/ai-models/",
+      "contentKey": "ai-models",
+      "title": "AI Models and How Results Are Made — Clothes Swap",
+      "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and the CAT-VTON model through Replicate for the paid cloud lane, which is not yet enabled.",
+      "index": true,
+      "canonical": "/ai-models/",
+      "navLabel": "AI Models",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai-models/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-20"
     }
   ],
   "nav": [
@@ -1173,6 +1225,14 @@
         {
           "label": "Refunds",
           "href": "/refund/"
+        },
+        {
+          "label": "Acceptable Use",
+          "href": "/acceptable-use/"
+        },
+        {
+          "label": "AI Models",
+          "href": "/ai-models/"
         }
       ]
     }
