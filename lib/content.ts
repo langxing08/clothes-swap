@@ -79,6 +79,12 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** A page's own heading for the questions section, where the shared
+   *  ui-strings faqTitle would repeat another page's heading. */
+  faqTitle?: string;
+  /** A heading-less closing paragraph (one invitation, rendered last before
+   *  the questions). */
+  closingNote?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
