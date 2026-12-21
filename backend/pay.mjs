@@ -18,7 +18,7 @@
 // per environment and the same for every store, so no secret is stored here).
 
 import {
-  json, errorJson, redirectToHome, rateLimit, hmacHex, timingSafeEq,
+  json, errorJson, redirectToHome, redirectResponse, rateLimit, hmacHex, timingSafeEq,
   getCount, monthKey, nextMonthKey, nowIso, randomId, wantsHtml,
 } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
@@ -144,7 +144,7 @@ export async function handleCheckout(request, env) {
   const info = await subjectFor(request, env);
   if (!info.subject) {
     const back = keptHref(request);
-    return Response.redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, 303);
+    return redirectResponse(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, 303);
   }
 
   const tier = url.searchParams.get("plan") || "";
@@ -213,7 +213,7 @@ export async function handleCheckout(request, env) {
     order_id: orderId,
     provider: "waffo",
   });
-  return Response.redirect(href, 303);
+  return redirectResponse(href, 303);
 }
 
 // GET /api/pay/return?session_id=… — the provider sends the buyer back here
@@ -228,7 +228,7 @@ export async function handleReturn(request, env) {
   params.set("checkout", "success");
   if (/^cs_/.test(session)) params.set("session_id", session);
   const sep = base.includes("?") ? "&" : "?";
-  return Response.redirect(`${url.origin}${base}${sep}${params.toString()}`, 303);
+  return redirectResponse(`${url.origin}${base}${sep}${params.toString()}`, 303);
 }
 
 // GET /api/pay/portal — the buyer's subscription self-service on Waffo
@@ -239,14 +239,14 @@ export async function handlePortal(request, env) {
   if (!keysBound) return errorJson(503, { error: "waffo_not_connected", detail: "The owner has not connected the payment account yet." });
   const info = await subjectFor(request, env);
   if (!info.subject) {
-    return Response.redirect(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent("/pricing/")}`, 303);
+    return redirectResponse(`${origin}/api/auth/google/start?returnTo=${encodeURIComponent("/pricing/")}`, 303);
   }
   const storeId = String(env.WAFFO_STORE_ID || "");
   if (!storeId) return errorJson(503, { error: "store_missing", detail: "The store is not set up yet." });
   try {
     const portal = await client.auth.createCustomerPortalLink({ storeId, buyerIdentity: info.subject });
     const href = String(portal?.portalUrl || "");
-    if (/^https:\/\//.test(href)) return Response.redirect(href, 303);
+    if (/^https:\/\//.test(href)) return redirectResponse(href, 303);
     return errorJson(502, { error: "portal_failed", detail: "Opening the subscription portal failed; write to us and we will help." });
   } catch {
     return errorJson(502, { error: "portal_failed", detail: "Opening the subscription portal failed; write to us and we will help." });

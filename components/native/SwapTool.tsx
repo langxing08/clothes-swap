@@ -27,6 +27,7 @@ type Phase = "empty" | "working" | "done" | "error";
 type Source = "preset" | "reference" | "description";
 
 const SAMPLE_PHOTO = "/examples/sample-person.jpg";
+const REF_SAMPLE = "/examples/ref-outfit.jpg";
 const MODEL_BASE = "/models/";
 const MAX_UPLOAD = 15 * 1024 * 1024;
 const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -115,6 +116,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [caption, setCaption] = useState<string | null>(null);
   const [split, setSplit] = useState(62);
   const [dragOver, setDragOver] = useState(false);
+  const [refDragOver, setRefDragOver] = useState(false);
   const [cloud, setCloud] = useState<{ allowed: boolean; remaining: number | null }>({
     allowed: false,
     remaining: null,
@@ -260,12 +262,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         ? "reference"
         : null;
   const ready = Boolean(personFile || usingSample) && missing === null;
-  // The reference-garment field lives inside the "More options" fold; open the
-  // fold whenever that outfit source is chosen so the field stays reachable.
-  const openMore = () => rootRef.current?.querySelector("details.ss-tool-more")?.setAttribute("open", "");
-  useEffect(() => {
-    if (source === "reference") openMore();
-  }, [source]);
   const working = phase === "working";
   const state: "idle" | "working" | "success" | "error" = working ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
   const laneNow: "device" | "cloud" = cloud.allowed && (cloud.remaining === null || cloud.remaining > 0) ? "cloud" : "device";
@@ -335,8 +331,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     clearResult();
   };
 
-  const onRefPicked = (files: FileList | null) => {
-    const file = files?.[0];
+  const pickRef = (file: File | null | undefined) => {
     if (!file) return;
     const problem = checkFile(file);
     if (problem) {
@@ -354,6 +349,23 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       setPhase("empty");
       setErrorDetail(null);
     }
+  };
+
+  const onRefPicked = (files: FileList | null) => pickRef(files?.[0]);
+
+  // One tap loads the site's sample garment into the reference field and
+  // switches the outfit source to it — the garment twin of "Use the sample
+  // photo". A failed fetch leaves the field exactly as it was.
+  const loadRefSample = () => {
+    void (async () => {
+      try {
+        const res = await fetch(REF_SAMPLE);
+        if (!res.ok) return;
+        pickRef(new File([await res.blob()], "sample-garment.jpg", { type: "image/jpeg" }));
+      } catch {
+        /* nothing to report — the visitor can still choose their own file */
+      }
+    })();
   };
 
   const onProgress = (st: number, frac: number) => {
@@ -435,7 +447,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     const missingOutfit =
       activeNow === "description" ? !descNow : activeNow === "reference" ? !refFile : false;
     if (missingOutfit) {
-      if (activeNow === "reference") openMore();
       const el = activeNow === "description" ? descRef.current : refInputRef.current;
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       el?.focus({ preventScroll: true });
@@ -545,6 +556,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const inputPane = (
     <div className="cs-inputs">
+      <div className="cs-upload-row">
       <div
         className="cs-field"
         onDragLeave={() => setDragOver(false)}
@@ -584,6 +596,47 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           {s.tool.sampleAction}
         </button>
       </div>
+      <div
+        className="cs-field"
+        onDragLeave={() => setRefDragOver(false)}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setRefDragOver(true);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setRefDragOver(false);
+          onRefPicked(e.dataTransfer.files);
+        }}
+      >
+        <label className="cs-field-label" htmlFor="cs-ref">{s.tool.referenceLabel}</label>
+        <Dropzone
+            choose={refFile ? s.tool.changeReference : s.tool.chooseReference}
+            className="cs-drop-wrap"
+            file={
+              <input
+                ref={refInputRef}
+                accept="image/jpeg,image/png,image/webp"
+                className="ss-file-input"
+                data-tool-input="referencegarment"
+                id="cs-ref"
+                name="referencegarment"
+                type="file"
+                onChange={(e) => onRefPicked(e.target.files)}
+              />
+            }
+            over={refDragOver}
+          >
+            {refUrl ? <img alt={s.tool.referenceAlt} className="cs-drop-thumb" src={refUrl} /> : null}
+            <span className="cs-drop-text">{refFile ? refFile.name : s.tool.refDropText}</span>
+          </Dropzone>
+        <span className="cs-hint">{refFile ? refFile.name : s.tool.referenceHint}</span>
+        <button className="ss-choose" type="button" onClick={loadRefSample}>
+          {s.tool.refSampleAction}
+        </button>
+      </div>
+      </div>
+      <p className="cs-hint cs-usage-hint">{s.tool.usageHint}</p>
       <div aria-label={s.tool.outfitGroupLabel} className="cs-outfit" role="group">
         <div className="cs-field">
           <label className="cs-field-label" htmlFor="cs-source">{s.tool.sourceLabel}</label>
@@ -829,26 +882,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const optionsPane = (
     <div className="cs-more">
-      <div className="cs-field">
-        <label className="cs-field-label" htmlFor="cs-ref">{s.tool.referenceLabel}</label>
-        <div className="cs-garment-row">
-          <label className="ss-file ss-secondary cs-filebtn">
-            <input
-              ref={refInputRef}
-              accept="image/jpeg,image/png,image/webp"
-              className="ss-file-input"
-              data-tool-input="referencegarment"
-              id="cs-ref"
-              name="referencegarment"
-              type="file"
-              onChange={(e) => onRefPicked(e.target.files)}
-            />
-            {refFile ? s.tool.changeReference : s.tool.chooseReference}
-          </label>
-          {refUrl ? <img alt={s.tool.referenceAlt} className="cs-ref-thumb" src={refUrl} /> : null}
-        </div>
-        <span className="cs-hint">{refFile ? refFile.name : s.tool.referenceHint}</span>
-      </div>
       <label className="cs-switch">
         <input checked={keepFile} name="keepfile" type="checkbox" onChange={(e) => setKeepFile(e.target.checked)} />
         <span>{s.tool.keepFileLabel}</span>

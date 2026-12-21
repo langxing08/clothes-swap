@@ -19,6 +19,31 @@
   ],
   "sections": [
     {
+      "body": "AI clothes swap replaces the outfit in a photo with another look — a preset, a garment photo or a written description — while the person, pose and background stay untouched. Clothes Swap runs that whole job inside your browser: upload a photo, press Swap outfit, download the result — no account, no upload of your picture.",
+      "id": "what-it-does",
+      "title": "What AI clothes swap does"
+    },
+    {
+      "body": "A real run on this site, with the real numbers: the sample photo is already loaded and the preset \"Black leather jacket\" is on, so pressing Swap outfit starts straight away. The first swap fetches the on-device model — Google MediaPipe's selfie_multiclass_256x256.tflite, about 16 MB, once — and on a recent device the swap finishes in about half a minute. The download is a free watermarked 720px preview (sign in to download); full-size HD without the watermark belongs to the paid cloud tiers, which open soon.",
+      "id": "measured-example",
+      "title": "A measured example: the sample photo, the preset, the real wait, the real download"
+    },
+    {
+      "body": "On the free lane your photo never leaves your device. The person in the picture is found by Google MediaPipe's Selfie Multiclass segmentation (selfie_multiclass_256x256.tflite, via MediaPipe Vision Tasks) running in your browser tab, and the new outfit is composited in-browser on top of your own picture. Nothing uploads, no account is created, and the about-16-MB model is the only thing this site ever sends you.",
+      "id": "never-leaves-device",
+      "title": "What never leaves your device"
+    },
+    {
+      "body": "The free lane here beats the usual cloud swap tools on three points. No sign-up: the page is the tool — open it and swap. Your photo stays local: nothing about you or your picture is stored or sent anywhere. And when you want a print-ready result, the paid cloud tiers keep full HD without the watermark — open soon, with the free lane staying exactly as it is.",
+      "id": "beats-cloud-tools",
+      "title": "Where it beats cloud tools"
+    },
+    {
+      "body": "That is the whole promise: upload a photo, choose the outfit, download the result. Scroll back to the [swap tool](#swap-tool) and try your first AI clothes swap now.",
+      "id": "back-to-tool",
+      "title": "Ready when you are"
+    },
+    {
       "body": "Three steps, and the whole job stays on your device.",
       "id": "how-it-works",
       "steps": [
@@ -53,7 +78,7 @@
       "title": "Does the photo get uploaded? Free on-device vs paid cloud, clearly drawn"
     },
     {
-      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) will sell cloud uses — cloud HD swaps open soon.",
+      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) will sell cloud uses once they open.",
       "id": "free-and-cloud",
       "items": [],
       "title": "Free on your device"

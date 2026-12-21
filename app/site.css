@@ -213,7 +213,7 @@
    field reads label-left like the preset groups, so the photo field stops
    being the tool's tallest block. A narrow phone keeps the stacked drop. */
 @container ss-tool (min-width: 640px) {
-  .cs-inputs > .cs-field > .ss-drop.cs-drop-wrap {
+  .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap {
     flex-direction: row;
     justify-content: flex-start;
     text-align: left;
@@ -236,10 +236,13 @@
     grid-column: 2;
   }
 }
-.cs-inputs > .cs-field:has(> .ss-drop) {
+.cs-upload-row > .cs-field {
+  display: flex;
+  flex-direction: column;
   flex: 1 1 auto;
+  min-width: 0;
 }
-.cs-inputs > .cs-field > .ss-drop {
+.cs-upload-row > .cs-field > .ss-drop {
   flex: 1;
 }
 
@@ -560,14 +563,23 @@ button.ss-choose:hover {
     min-block-size: 3.25rem;
   }
 }
-.cs-garment-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3xs-2xs);
+/* The two uploads — person photo and the optional garment photo — sit side
+   by side on a wide tool card and stack into one column on a phone. */
+.cs-upload-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: stretch;
 }
-.cs-garment-row .ss-choose {
-  min-height: 44px;
+@container ss-tool (min-width: 640px) {
+  .cs-upload-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.cs-usage-hint { margin: 0; }
+.cs-hero-hint {
+  margin: 6px 0 14px;
+  text-wrap: pretty;
 }
 
 /* Sliders in the folded options: label, track, and the value as text.
@@ -1166,15 +1178,6 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
    answers in accent via .ss-drop.cs-drop-wrap[data-over] above (post-launch
    item 2: the drag handlers sit on the photo field itself, no wrapper). */
 .cs-drop-wrap { height: 100%; }
-
-/* Reference garment thumbnail beside its picker. */
-.cs-ref-thumb {
-  width: 44px;
-  height: 44px;
-  object-fit: cover;
-  border-radius: var(--radius-s, 8px);
-  border: 1px solid var(--line-soft, #e3e4de);
-}
 
 /* The outfit-source group and the folded options. */
 .cs-outfit,

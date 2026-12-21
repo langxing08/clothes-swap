@@ -11,7 +11,7 @@
 // every anonymous path keeps working; the feature turns on by itself once the
 // owner's keys are added.
 
-import { json, errorJson, getCookie, setCookieHeader, randomHex, nowIso, wantsHtml, rateLimit } from "./util.mjs";
+import { json, errorJson, getCookie, setCookieHeader, randomHex, nowIso, wantsHtml, rateLimit, redirectResponse } from "./util.mjs";
 
 export const SESSION_COOKIE = "shipsite_session";
 export const HINT_COOKIE = "shipsite_session_hint";
@@ -141,7 +141,7 @@ export async function handleAuth(request, env, url, path) {
       // No keys yet (backend contract be-2): a browser lands back on the home
       // page with the reason in its query; a script gets the 409 JSON error.
       if (wantsHtml(request)) {
-        return Response.redirect(`${url.origin}/?sign_in=google_auth_not_configured`, 302);
+        return redirectResponse(`${url.origin}/?sign_in=google_auth_not_configured`, 302);
       }
       return errorJson(409, { error: "google_auth_not_configured" });
     }
