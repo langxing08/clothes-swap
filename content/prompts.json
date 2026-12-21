@@ -2,8 +2,9 @@
   "title": "AI Clothes Swap Prompts: Free Copy-Paste Templates",
   "description": "Free prompt templates for AI clothes swap results: copy a written outfit, paste it into the tool, and get the look you meant. Plus how to write your own.",
   "h1": "AI clothes swap prompts to copy and paste",
-  "dateModified": "2026-12-19",
-  "heroText": "The outfit description is the part you control most in an AI clothes changer. These templates cover the looks people ask for most; copy one, paste it into the tool on the [home page](/), and adjust the details to your own taste.",
+  "dateModified": "2026-12-21",
+  "faqTitle": "Prompt questions",
+  "heroText": "The outfit description is the part you control most in an AI clothes changer. These outfit swap prompt templates cover the looks people ask for most; copy one, paste it into the tool on the [home page](/), and adjust the details to your own taste.",
   "ctas": [
     {
       "label": "Try a prompt now",
@@ -38,7 +39,7 @@
     {
       "id": "templates",
       "title": "Copy-paste templates",
-      "body": "Each line is written to drop straight into the description box.",
+      "body": "Each of these AI outfit swap prompts is written to drop straight into the description box.",
       "items": [
         {
           "title": "Smart casual office",
@@ -80,13 +81,9 @@
           "body": "Wear clothes that follow your shape. Baggy originals blur where your body ends and the new outfit begins."
         }
       ]
-    },
-    {
-      "id": "try-it",
-      "title": "Try it in the tool now",
-      "body": "Pick a line from the templates above, open the [tool on the home page](/), upload your photo, and see the outfit on you."
     }
   ],
+  "closingNote": "Pick a template above, open the [tool on the home page](/), and paste the clothes swap prompt into the description box. The swap runs entirely in your browser on your own device — nothing you upload ever leaves it — and the result downloads as a free 720px watermarked preview you can keep.",
   "faq": [
     {
       "answer": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for.",

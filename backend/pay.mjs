@@ -51,6 +51,67 @@ export function salesAllowed(env) {
   return raw !== "false" && raw !== "0" && raw !== "off";
 }
 
+// --- server-side retrieval --------------------------------------------------
+// The grant must not depend on a webhook arriving. On return and on the
+// buyer's own plan refresh the Worker retrieves that exact original store
+// order from Waffo (by the merchant external id the checkout was created
+// with) and grants with the same atomic, idempotent SQL the signed webhook
+// uses — only when the order settled for the saved amount, in the right
+// mode, for this project, for this buyer.
+async function retrieveSettledOrder(env, row) {
+  const { client, mode } = waffoClient(env);
+  const storeId = String(env.WAFFO_STORE_ID || "");
+  if (!client || !storeId) return false;
+  let orders = [];
+  try {
+    const res = await client.graphql.query({
+      query: `query($s: String!, $ext: StringFilter) { onetimeOrders(storeId: $s, filter: { orderMerchantExternalId: $ext }, limit: 5) { id status testMode orderMerchantExternalId metadata total { amount } merchantProvidedBuyerIdentity } }`,
+      variables: { s: storeId, ext: { eq: String(row.id).slice(0, 64) } },
+    });
+    orders = (res && res.data && res.data.onetimeOrders) || [];
+  } catch {
+    return false;
+  }
+  const order = orders.find((o) => String((o && o.orderMerchantExternalId) || "") === String(row.id));
+  if (!order || String(order.status || "") !== "completed") return false;
+  const test = mode === "test";
+  if (typeof order.testMode === "boolean" && order.testMode !== test) return false;
+  let meta = {};
+  try {
+    meta = typeof order.metadata === "string" ? JSON.parse(order.metadata) : (order.metadata || {});
+  } catch {
+    meta = {};
+  }
+  const projectId = String(meta.shipsite_project_id || "");
+  if (projectId && env.SHIPSITE_PROJECT_ID && projectId !== String(env.SHIPSITE_PROJECT_ID)) return false;
+  if (order.merchantProvidedBuyerIdentity && String(row.google_sub || "") && String(order.merchantProvidedBuyerIdentity) !== String(row.google_sub)) return false;
+  const amount = Number(String((order.total && order.total.amount) ?? "").replace(/[^0-9.]/g, ""));
+  const saved = Number(row.amount);
+  if (Number.isFinite(amount) && amount > 0 && Number.isFinite(saved) && Math.abs(amount - saved) > 0.005) return false;
+  try {
+    await env.DB.prepare("UPDATE orders SET status = 'paid' WHERE id = ?1 AND status <> 'paid' AND status <> 'refunded'").bind(row.id).run();
+    if (row.google_sub && ["pack", "pro", "pro-annual"].includes(String(row.plan))) {
+      await env.DB
+        .prepare("INSERT OR IGNORE INTO entitlements (subject, tier, order_id, created_at) VALUES (?1, ?2, ?3, ?4)")
+        .bind(String(row.google_sub).slice(0, 128), String(row.plan), row.id, nowIso())
+        .run();
+    }
+  } catch {
+    return false;
+  }
+  const amountUsd = Number.isFinite(amount) && amount > 0 ? amount : saved;
+  await writeEvent(env, "purchase", "/api/pay/return", {
+    plan: row.plan,
+    amount_usd: Number.isFinite(amountUsd) ? amountUsd : undefined,
+    order_id: row.id,
+    provider: "waffo",
+    source: "retrieval",
+    test,
+  });
+  await writeEvent(env, "checkout_completed", "/api/pay/return", { plan_id: row.plan, order_id: row.id, provider: "waffo", test });
+  return true;
+}
+
 // --- funnel events (the Worker's own writes) -------------------------------
 
 export async function writeEvent(env, name, path, props) {
@@ -223,6 +284,19 @@ export async function handleCheckout(request, env) {
 export async function handleReturn(request, env) {
   const url = new URL(request.url);
   const session = url.searchParams.get("session_id") || "";
+  if (/^cs_/.test(session)) {
+    // Retrieval on return: settle the order now if Waffo already has it, so
+    // the grant does not wait for a webhook (the redirect never breaks on it).
+    try {
+      const row = await env.DB
+        .prepare("SELECT id, google_sub, plan, amount, status FROM orders WHERE waffo_ref = ?1")
+        .bind(session.slice(0, 200))
+        .first();
+      if (row && row.status !== "paid" && row.status !== "refunded") await retrieveSettledOrder(env, row);
+    } catch {
+      // The redirect must happen either way.
+    }
+  }
   const base = keptHref(request);
   const params = new URLSearchParams();
   params.set("checkout", "success");
@@ -281,6 +355,20 @@ export async function handlePlan(request, env) {
       row = await env.DB.prepare("SELECT plan, status FROM orders WHERE waffo_ref = ?1").bind(String(session).slice(0, 200)).first();
     } catch {
       row = null;
+    }
+    if (row && row.status !== "paid" && row.status !== "refunded") {
+      // Bounded authenticated plan refresh: only the buyer the order belongs
+      // to may ask the Worker to retrieve and settle it server-side.
+      try {
+        const info = await subjectFor(request, env);
+        if (info.subject && String(row.google_sub || "") === String(info.subject)) {
+          const full = await env.DB.prepare("SELECT id, google_sub, plan, amount, status FROM orders WHERE waffo_ref = ?1").bind(String(session).slice(0, 200)).first();
+          if (full) await retrieveSettledOrder(env, full);
+          row = await env.DB.prepare("SELECT plan, status FROM orders WHERE waffo_ref = ?1").bind(String(session).slice(0, 200)).first();
+        }
+      } catch {
+        // Report the stored status if retrieval failed.
+      }
     }
     const status = row ? (row.status === "paid" ? "active" : row.status === "refunded" ? "refunded" : row.status === "canceled" ? "canceled" : "pending") : "pending";
     return json({ status, plan: row ? row.plan : null, paid: Boolean(row && row.status === "paid") });

@@ -1,9 +1,9 @@
 // The prompts guide: the approved words in content/prompts.json, rendered as
 // they are, in the same family as the pricing and legal pages — the page's own
 // h1 and intro with its one CTA, the approved sections in order (prose first,
-// item lists as columns, the questions section as an item list), and the one
-// closing action back to the tool.
-import { Closing, Faq, Points, Section } from "../Layout";
+// item lists as columns), the heading-less closing invitation (paste a template
+// into the home tool), and the page's own questions under "Prompt questions".
+import { Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -65,10 +65,15 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
             </Section>
           );
         })}
+        {/* The page's own closing invitation (no heading): paste a template
+            into the home tool's description box — one invite, not a repeated
+            trial section. */}
+        {content.closingNote ? <Section id="try-it">{content.closingNote}</Section> : null}
         {/* The questions live once, in page.faq — rendered here under the
-            shared #faq anchor, as on the home, pricing and legal pages. */}
+            shared #faq anchor, with the page's own heading ("Prompt questions")
+            instead of the shared home-page one. */}
         {content.faq?.length ? (
-          <Section id="faq" title={s.faqTitle}>
+          <Section id="faq" title={content.faqTitle ?? s.faqTitle}>
             <Faq
               items={content.faq.map((entry) => ({
                 key: entry.question,
@@ -78,14 +83,8 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
             />
           </Section>
         ) : null}
-        <Closing
-          id="back-to-the-tool"
-          title={s.legal.backTitle}
-          line={s.legal.backLine}
-          action={<a className="ss-primary" href="/">{s.legal.backAction}</a>}
-        />
+        <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
       </main>
-      <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>
   );
 }
