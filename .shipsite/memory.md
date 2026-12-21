@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-21 · 商业节奏：前期不接任何付费生成 API（Replicate 不绑、云端档不上），先跑免费档验证商业价值，达标后再评估是否接付费 API；站点保持云端「即将开放」标法 — owner's words: "之前已经说过了，前期先不接付费api，待验证商业价值后再评估是否接付费api" — why: 站长重申商业化节奏，避免任何一侧提前把云端付费生成或收款对访客放开 (from dijiang:turn_000583f95a324435a054)
 - 2026-12-20 · Clothes Swap 转化漏斗规则（站长拍板）：免费=水印+非高清，付费=高清+无水印；首次下载即强制登录；真实性底线与成本护栏（免费层零成本、日上限、去重、失败不扣费）不动。 — owner's words: "改成第一次生成免费，但第一次下载就要强制登录（不再是第二次起）；免费和付费的感知差异改为：免费版带水印+非高清，付费版高清+无水印+优先队列。成本护栏和真实性底线仍守住。" — why: 站长两轮明确拍板的漏斗方向，后续方案与实施都以此为准。 (from dijiang:turn_4f1e2553c4fc44fc880b)
 - 2026-12-20 · 工具区重做：必须先出方案获站长点头；确认前不改代码、不恢复自动上线、不动任何线上文件 — owner's words: "我点头确认后再改代码；确认之前不要恢复自动工作、不要动任何线上文件。" — why: 站长三轮重申的最高优先级规则 (from dijiang:turn_724ae83754674b40991f)
 
@@ -15,6 +16,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
+- 2026-12-21 · Clothes Swap Google sign-in uses the site's own GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET directly on both Workers (no Shipsite broker); /api/auth/google/start redirects to accounts.google.com with its own /api/auth/google/c — why: Owner added its own client in Studio (2026-12-21); live code already preferred it over the broker, secrets piped to prod and preview Workers, sign_in_ready:true verified live, broker secrets never existed on either Worker. (from run_1e068998-b88)
 - 2026-12-20 · Waffo store STO_4guBuG5yqQUKdqZUBEHF0t (test+live shared, ZCode-built) already matches the pricing canon: pack $2.99 one-time, Pro $5/mo, Pro-annual $50/yr, Free not a product — no product created, edited or deleted. The — why: orq_rsetfnv1w8 inventory audit 2026-12-20: inventory showed the 3 canon products, nothing extra, nothing missing; baseline per the owner's own instruction is backend/pricing.mjs. store.prodEnabled=false — production selling waits on Waffo KYB. (from run_1155cb54-e49)
 - 2026-12-18 · When paid features launch on Clothes Swap, turn the swap-processing wait into a paid upsell (pay to speed up processing / priority queue) to raise conversion. — why: Owner request 2026-12-18: record for later, do not build now. Pair with the new progress feedback during the wait. (from dijiang:turn_95923fa1e93e4285b695)
 - 2026-12-16 · 站长域名 swaptryon.com（Spaceship 注册）：Cloudflare zone 已建（pending），NS=dakota.ns.cloudflare.com / maria.ns.cloudflare.com，已设 SSL Full(strict)+TLS1.2+Always HTTPS；站长在注册商改 NS 激活后，下次生产部署自动绑 apex/www 并设 NEXT_PUBLIC_SITE_URL=https:/ — why: orq_r58qp8x14d：站长问非 Cloudflare 购买的域名名称服务器怎么配；zone 激活前不设站点 URL、不手动绑 apex/www（平台域名规则）。 (from run_8cbdd9db-e9b)

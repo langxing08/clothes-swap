@@ -23,6 +23,15 @@ export function redirectToHome(request) {
   return new Response(null, { status: 303, headers: { location: "/", "cache-control": "no-store" } });
 }
 
+/** Same as Response.redirect(), but with mutable headers: the dispatch layer
+ *  rewrites security headers on every answer, and Response.redirect's headers
+ *  are immutable there — that TypeError turned the 303 into a 500 (the
+ *  provider checkout was already created, so the buyer saw an error with an
+ *  order on the books). Only ever called with an https URL built in code. */
+export function redirectResponse(location, status = 303) {
+  return new Response(null, { status, headers: { location, "cache-control": "no-store" } });
+}
+
 export function getCookie(request, name) {
   const header = request.headers.get("cookie");
   if (!header) return null;

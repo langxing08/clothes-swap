@@ -45,6 +45,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <section id="swap-tool" aria-labelledby="swap-tool-title" className="ss-hero ss-lines cs-hero">
           <div className="ss-hero-head">
             <h1 id="swap-tool-title">{content.h1}</h1>
+            <p className="cs-hint cs-hero-hint">{s.tool.usageHint}</p>
           </div>
           <div className="ss-hero-tool">
             {/* No checkout control while the site launches free first: with
