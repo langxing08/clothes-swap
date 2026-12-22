@@ -83,7 +83,7 @@
       ]
     }
   ],
-  "closingNote": "Pick a template above, open the [tool on the home page](/), and paste the clothes swap prompt into the description box. The swap runs entirely in your browser on your own device — nothing you upload ever leaves it — and the result downloads as a free 720px watermarked preview you can keep.",
+  "closingNote": "Pick a template above, open the [tool on the home page](/), and paste the clothes swap prompt into the description box. The swap runs entirely in your browser on your own device — nothing you upload ever leaves it — and [the ai model behind the swap](/ai-models/) names exactly which model does that work. The result downloads as a free 720px watermarked preview you can keep.",
   "faq": [
     {
       "answer": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for.",

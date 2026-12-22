@@ -1,25 +1,40 @@
 {
   "title": "AI Models and How Results Are Made — Clothes Swap",
   "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and the CAT-VTON model through Replicate for the paid cloud lane, which is not yet enabled.",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-22",
   "h1": "AI Models and How Results Are Made",
   "heroText": "This page names the actual models behind Clothes Swap and states plainly where each one runs, what it does to your photo, and which parts are live today versus announced but not yet enabled.",
   "ctas": [],
   "sections": [
     {
-      "id": "on-device-lane",
-      "title": "The free lane: on-device segmentation and in-browser compositing",
-      "body": "The free swap runs on your device. It uses Google MediaPipe Selfie Multiclass segmentation (the selfie_multiclass_256x256.tflite model from MediaPipe Vision Tasks) to find the person and the garment region in your photo, all locally in your browser. The outfit you choose is then painted onto that region by an image compositing pipeline in the page. No model server, no upload and no cloud call is involved at any step: the photo you give the tool stays in your browser the whole time."
+      "id": "which-model",
+      "title": "Which model the swap uses",
+      "body": "The AI clothes swap model behind every free swap on this site is Google MediaPipe's Selfie Multiclass segmentation model — the file selfie_multiclass_256x256.tflite, taken from MediaPipe Vision Tasks — and it runs entirely on your device. That is the whole answer for the free lane: there is no server-side model today, and the on-device clothes swap model does two jobs at once, finding the person in your picture and separating the regions of it, so the page can put a new outfit where the old clothes were. Many AI models could do this job in the cloud; the reason this site picks a small segmentation model over a large generative one is covered below, in what the model does on your device and in what it can't do. The one-sentence version: a small, on-device clothes swap model keeps your photo private and your pose exact, and the paid cloud lane exists for the fidelity a local model cannot reach. So when you read about AI models for clothes swapping and wonder which one this tool actually uses, the answer is MediaPipe Selfie Multiclass on your device for the free swap, and the CAT-VTON model through Replicate for the paid cloud lane, which is coming soon and not yet enabled."
+    },
+    {
+      "id": "on-your-device",
+      "title": "What this model does on your device",
+      "body": "Here is what happens, in order, when you press Swap outfit. First, the page fetches the on-device clothes swap model — selfie_multiclass_256x256.tflite, about 16 MB — once, on your first swap, and keeps it for the rest of the session. Second, that segmentation model reads your photo locally in your browser tab and marks which pixels belong to the person and their clothes. Third, an image compositing pipeline in the same page paints the outfit you chose — a preset like the black leather jacket, a garment photo you dropped in, or a look you described — onto the region the model found, while everything outside it, your pose, your face and your background, is left untouched. A worked example with the real numbers: the sample photo on the home page is already loaded, the \"Black leather jacket\" preset is on, and on a recent device the whole on-device run finishes in about half a minute; the download it hands you is a free watermarked 720px preview, with sign-in asked for at the download step. Every one of those steps happens on your hardware. No model server is contacted, nothing about your picture is sent anywhere, and the only thing this site ever sends you is the model file itself."
+    },
+    {
+      "id": "does-it-upload",
+      "title": "Does the model see or upload your photo",
+      "body": "No. If you are asking \"does ai clothes swap upload my photo\", the answer for the free lane on this site is that your photo never leaves your browser. The question matters, because most clothes swap tools work the other way: they take your picture, send it to a server where their AI models run, and you have to take the operator's word for what happens to it next. This tool is built so that trust is not needed. The model file is the only thing that travels, downloaded to you once at about 16 MB; after that the segmentation and the compositing both run inside your own browser tab, on your own device, with no upload of your picture at any step, no account created to run a swap, and nothing about you or your photo stored or sent anywhere. There is no server in the free lane to see your photo, because no request containing it ever exists. The paid cloud lane is different by design: when it opens, it will send your photo and outfit to a cloud model, which is exactly why it is gated, announced as coming soon, not yet enabled, and guarded by the content safety scan described in the acceptable use policy before any model is called."
+    },
+    {
+      "id": "limits",
+      "title": "What it can't do",
+      "body": "An honest page about AI models for clothes swapping states the limits of the one it uses. Because the free lane is segmentation plus compositing rather than a generative model, its strength is speed, privacy and a result that keeps your own pose and background exactly; its limit is that the garment is painted onto the region the model found rather than re-draped by a generative network. Fine fabric physics — how a skirt falls, how cloth folds at a joint — can differ from what a full virtual try-on model would draw, and the composite works within the region the segmentation model marks, so extreme poses or unusual garment shapes are where an on-device clothes swap model is least at home. The download is also, deliberately, a watermarked 720px preview on the free lane rather than a full-resolution file. These are the trade-offs of running the whole job on your device instead of a server, and they are the reason the paid cloud lane exists: to close the fidelity gap with a generative try-on model while the free lane stays exactly as it is — fast, free, and private."
     },
     {
       "id": "cloud-lane",
-      "title": "The paid cloud lane: CAT-VTON through Replicate",
-      "body": "The paid plans are planned to use CAT-VTON, a virtual try-on model, served through Replicate. That lane is coming soon and is not yet enabled: cloud generation is not currently available on this site, no checkout is offered, and nothing is charged. When the cloud lane opens it will send your photo and outfit to that model to produce a higher-fidelity result than on-device compositing can, and the content safety scan described in the acceptable use policy will run on every request before the model is called."
+      "title": "When cloud models join",
+      "body": "The paid plans are planned to use CAT-VTON, a virtual try-on model, served through Replicate. That lane is coming soon and is not yet enabled: cloud generation is not currently available on this site, no checkout is offered, and nothing is charged. When the cloud lane opens it will send your photo and outfit to that model to produce a higher-fidelity result than on-device compositing can, and it will be clearly separated from the free lane, which does not change. Until then, the model this page describes is the only one running: MediaPipe Selfie Multiclass on your device, in your browser. This page will be updated the day the cloud lane is switched on, naming the model, what it is sent and what the safety scan checks before it is called."
     },
     {
-      "id": "what-this-means",
-      "title": "What this means for your result",
-      "body": "Because the free lane is segmentation plus compositing rather than a generative model, its strength is speed, privacy and a result that keeps your own pose and background exactly; its limit is that the garment is painted rather than re-draped, so fine fabric physics differ from a full try-on model. The paid cloud lane exists to close that gap with CAT-VTON, and this page will be updated the day it is switched on."
+      "id": "try-it",
+      "title": "Back to the tool to try it",
+      "body": "That is the whole story of the AI models behind Clothes Swap: one small segmentation model on your device for the free swap, CAT-VTON through Replicate announced but not yet enabled. You do not need any of this page to use the tool — open the [swap tool on the home page](/), upload a photo, pick a preset and press Swap outfit. Your first swap fetches the on-device clothes swap model once, the run finishes on your device in about half a minute, and the watermarked 720px preview downloads without your photo ever having left your browser. Try it now and judge the result yourself."
     }
   ],
   "schema": {

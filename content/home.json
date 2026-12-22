@@ -29,7 +29,7 @@
       "title": "A measured example: the sample photo, the preset, the real wait, the real download"
     },
     {
-      "body": "On the free lane your photo never leaves your device. The person in the picture is found by Google MediaPipe's Selfie Multiclass segmentation (selfie_multiclass_256x256.tflite, via MediaPipe Vision Tasks) running in your browser tab, and the new outfit is composited in-browser on top of your own picture. Nothing uploads, no account is created, and the about-16-MB model is the only thing this site ever sends you.",
+      "body": "On the free lane your photo never leaves your device. The person in the picture is found by Google MediaPipe's Selfie Multiclass segmentation (selfie_multiclass_256x256.tflite, via MediaPipe Vision Tasks) running in your browser tab, and the new outfit is composited in-browser on top of your own picture. Nothing uploads, no account is created, and the about-16-MB model is the only thing this site ever sends you. If you want the details of [the ai model behind the swap](/ai-models/), the models page names it, states what it does on your device, and answers what is and is not sent anywhere.",
       "id": "never-leaves-device",
       "title": "What never leaves your device"
     },
