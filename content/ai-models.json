@@ -1,31 +1,78 @@
 {
-  "title": "AI Models and How Results Are Made — Clothes Swap",
-  "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and the CAT-VTON model through Replicate for the paid cloud lane, which is not yet enabled.",
-  "dateModified": "2026-12-20",
-  "h1": "AI Models and How Results Are Made",
-  "heroText": "This page names the actual models behind Clothes Swap and states plainly where each one runs, what it does to your photo, and which parts are live today versus announced but not yet enabled.",
-  "ctas": [],
+  "title": "The AI Models Behind Clothes Swap | Clothes Swap",
+  "description": "How the Clothes Swap ai clothes changer works: a free swap made on your own device, and a stronger cloud model for paid swaps. Facts and limits, plainly stated.",
+  "h1": "The AI models behind Clothes Swap",
+  "heroText": "Clothes Swap runs two engines: a free swap made on your own device, and a stronger cloud model that paid plans use. This page says what each does and where the line between them sits.",
+  "ctas": [
+    {
+      "label": "Try a free swap",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "on-device-lane",
-      "title": "The free lane: on-device segmentation and in-browser compositing",
-      "body": "The free swap runs on your device. It uses Google MediaPipe Selfie Multiclass segmentation (the selfie_multiclass_256x256.tflite model from MediaPipe Vision Tasks) to find the person and the garment region in your photo, all locally in your browser. The outfit you choose is then painted onto that region by an image compositing pipeline in the page. No model server, no upload and no cloud call is involved at any step: the photo you give the tool stays in your browser the whole time."
+      "id": "on-device",
+      "title": "The on-device engine",
+      "body": "The free swap keeps ai clothes swap free and private: the whole job — reading your photo, fitting the outfit, redrawing the garment — happens in your browser, so the photo never leaves your device. It suits a clear, well-lit photo of one person standing front-on, and it needs a recent desktop or mobile browser to run well."
     },
     {
-      "id": "cloud-lane",
-      "title": "The paid cloud lane: CAT-VTON through Replicate",
-      "body": "The paid plans are planned to use CAT-VTON, a virtual try-on model, served through Replicate. That lane is coming soon and is not yet enabled: cloud generation is not currently available on this site, no checkout is offered, and nothing is charged. When the cloud lane opens it will send your photo and outfit to that model to produce a higher-fidelity result than on-device compositing can, and the content safety scan described in the acceptable use policy will run on every request before the model is called."
+      "id": "cloud",
+      "title": "The cloud engine",
+      "body": "Paid swaps run a stronger cloud model on the site's server. It handles harder photos better: unusual poses, loose or layered garments, and details like fabric pattern and collar shape, which is what makes the before and after difference most visible. Each cloud swap counts against your plan's allowance."
     },
     {
-      "id": "what-this-means",
-      "title": "What this means for your result",
-      "body": "Because the free lane is segmentation plus compositing rather than a generative model, its strength is speed, privacy and a result that keeps your own pose and background exactly; its limit is that the garment is painted rather than re-draped, so fine fabric physics differ from a full try-on model. The paid cloud lane exists to close that gap with CAT-VTON, and this page will be updated the day it is switched on."
+      "id": "limits",
+      "title": "What the engines cannot do",
+      "body": "Neither engine invents a person: the face and body in the result are the ones in your photo. Very blurry photos, heavy side angles and group photos are the cases where results come out least reliable, on either engine. A better source photo is worth more than any setting change.",
+      "items": [
+        {
+          "title": "Pose",
+          "body": "Front-on or slight angle works best; extreme side or lying-down poses confuse the garment fit on both engines."
+        },
+        {
+          "title": "Garment reference",
+          "body": "An uploaded garment photo or a clear text description both work; a flat, well-lit garment photo gives the cleanest result."
+        },
+        {
+          "title": "One person at a time",
+          "body": "Swapping an outfit on one person in a photo is the job the engines are built for; a second person in frame is left alone."
+        }
+      ]
+    },
+    {
+      "id": "outputs",
+      "title": "What you get back",
+      "body": "Both engines return a finished photo of the same person wearing the new outfit, ready to download with no watermark. The ai clothes changer does not retouch faces, change backgrounds or generate a person from text — those are different jobs for different tools."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the free swap really free?",
+      "answer": "Yes. The on-device swap needs no sign-up, no payment and has no daily count, because the work happens on your own device. Paid plans buy the cloud engine's allowance on top of it."
+    },
+    {
+      "question": "Why does a cloud swap look better on hard photos?",
+      "answer": "The cloud model is stronger at fitting a garment to unusual poses, layered clothing and fine fabric detail. On a clean front-on photo the two engines come out close; the gap opens on difficult inputs."
+    },
+    {
+      "question": "Can I use my own outfit swap prompts?",
+      "answer": "Yes. Describe the outfit in your own words or start from the ideas on the prompts page; the prompt shapes the garment the engine draws onto your photo."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "AI Models and How Results Are Made — Clothes Swap",
-    "url": "https://swaptryon.com/ai-models/"
+    "@type": "Article",
+    "headline": "The AI models behind Clothes Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }

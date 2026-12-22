@@ -2,10 +2,11 @@
   "available": [
     "/images/outfit-rack.png",
     "/images/vision-manifest.json",
-    "/images/entities/tier-free.svg",
-    "/images/entities/tier-pro.svg",
-    "/images/entities/tier-pro-annual.svg",
-    "/images/entities/tier-pack.svg"
+    "/images/entities/quota.svg",
+    "/images/entities/queue.svg",
+    "/images/entities/garments.svg",
+    "/images/entities/batch.svg",
+    "/images/entities/resolution.svg"
   ],
   "missing": []
 }

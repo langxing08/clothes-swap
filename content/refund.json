@@ -1,36 +1,47 @@
 {
-  "title": "Refunds and Cancellations — Clothes Swap",
-  "description": "How to cancel a Clothes Swap plan, when unused cloud credits carry over, and when to ask for a refund.",
-  "h1": "Refunds and cancellations",
-  "heroText": "",
-  "ctas": [],
+  "title": "Refunds | Clothes Swap",
+  "description": "Refund and cancellation policy for Clothes Swap paid plans: cancel a subscription any time, request a refund for a mistaken charge through the contact form.",
+  "h1": "Refunds",
+  "heroText": "Clothes Swap sells cloud swaps on subscription plans and a one-time pack. This page says how cancelling and refunds work for each.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "You can cancel the Pro subscription at any time through the payment provider's own account page, or by writing to us through the [contact form](/contact/). Cancelling stops the next charge. The plan and its 13 monthly cloud outfits stay active until the end of the period you already paid for."
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Pro is $9 a month and Studio is $19 a month, each with a monthly allowance of cloud swaps; yearly versions of both are billed once a year. You can cancel at any time, and your allowance keeps working to the end of the period you paid for. Cancelling stops the next charge; it does not return a period already paid for."
     },
     {
-      "id": "credits",
-      "title": "Unused credits",
-      "body": "The monthly cloud allowance resets with each billing cycle, so unused outfits do not roll over past the month you paid for. Credits from a one-time pack are different: they never expire, and they stay on your account even after you cancel a subscription."
+      "id": "first-month-offer",
+      "title": "The first-month offer",
+      "body": "New customers pay $2.99 for their first month of Pro. The offer applies once, to the first month only; from the second month the regular $9 price applies unless you cancel before the month ends."
     },
     {
-      "id": "when-to-ask-for-a-refund",
-      "title": "When to ask for a refund",
-      "body": "If a paid feature does not work for you, or you were charged after cancelling, tell us what happened and we will make it right — a fix, credits, or a refund of the affected charge. Send one message through the [contact form](/contact/) with the email you paid under, the date of the charge and a short description of the problem (which paid dress try-on request failed, or what the result looked like), and we will reply there."
+      "id": "swap-pack",
+      "title": "The 40-Swap Pack",
+      "body": "The pack is $9 once and its 40 cloud swaps never expire, so there is no subscription to cancel. A pack can be refunded within 14 days if none of its swaps have been used."
     },
     {
-      "id": "charges",
-      "title": "What each plan charges",
-      "body": "The current prices and allowances are on the [pricing page](/pricing/): a monthly and a yearly Pro plan, and a one-time credit pack. What a paid cloud dress try-on does, and how it works, are explained on the tool's own page; this one covers what happens after a charge."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "A mistaken or duplicate charge is refunded through the message form on the contact page. Include the plan, the date of the charge and the email address you paid with, and the owner will act on it directly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my remaining swaps when I cancel?",
+      "answer": "You keep your full monthly allowance until the end of the period you paid for, then the plan simply stops. Nothing else is charged."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds and Cancellations",
-    "url": "https://swaptryon.com/refund/",
+    "@type": "Article",
+    "headline": "Refunds",
     "publisher": {
       "@type": "Organization",
       "name": "Clothes Swap",

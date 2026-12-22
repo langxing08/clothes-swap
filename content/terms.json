@@ -1,40 +1,40 @@
 {
-  "title": "Terms of Service — Clothes Swap",
-  "description": "The terms of using Clothes Swap: acceptable use, what the tool promises and does not, liability, termination, and the site's independence.",
+  "title": "Terms of Service | Clothes Swap",
+  "description": "The terms of use for Clothes Swap: use the tool on photos you have the right to edit, pay plans through the payment provider, and cancel a subscription any time.",
   "h1": "Terms of service",
-  "heroText": "By using Clothes Swap you agree to these terms. The short version: use your own photos, results are generated without guarantee, and the site is independent.",
-  "ctas": [],
+  "heroText": "These terms govern your use of Clothes Swap. By using the site you agree to the acceptable use policy alongside them; the refund page covers money questions.",
+  "ctas": [
+    {
+      "label": "Read the acceptable use policy",
+      "href": "/acceptable-use/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool only with photos you have the right to use, and only to dress the person in them. Do not use it to create misleading or harmful images of real people, and do not resell the service itself."
+      "id": "the-service",
+      "title": "The service",
+      "body": "Clothes Swap swaps outfits on a photo you provide, free on your own device and in larger or faster versions on paid plans. Results are generated images and may not be perfect; you are responsible for checking a result before you use it."
     },
     {
-      "id": "warranty",
-      "title": "What the tool promises",
-      "body": "The tool generates images, and generated results are not guaranteed: a swap may not match your description, and no result is warranted accurate or fit for a particular purpose. Free use is provided as is; paid cloud uses are sold as attempts, not as outcomes."
+      "id": "payments",
+      "title": "Payments and plans",
+      "body": "Paid plans are billed through the payment provider at the prices shown on the pricing page. Subscriptions renew each period until you cancel, and cancelling keeps your remaining swaps until the end of the period you paid for. Swap packs are one-time purchases and their swaps do not expire."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent local law allows, the site is not liable for indirect or consequential loss arising from use of the tool or from any result made with it. Nothing here limits liability that cannot be limited by law."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "Your account can be suspended for breaking these terms. If that happens, unused paid cloud uses for the current period are not renewed but the period already paid is not refunded beyond the refund policy."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Clothes Swap is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any brand, garment maker or tool named anywhere on the site."
+      "body": "The service is provided as is, without warranties. To the extent the law allows, the owner is not liable for losses arising from your use of the site or the results it produces."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service — Clothes Swap",
-    "url": "https://swaptryon.com/terms/"
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }

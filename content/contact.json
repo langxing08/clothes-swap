@@ -1,57 +1,53 @@
 {
   "title": "Contact Clothes Swap",
-  "description": "Write to Clothes Swap about a wrong result, a missing feature, a billing question or a privacy request. What to include so your message can be acted on.",
+  "description": "Write to Clothes Swap about a swap result that looks wrong, a missing feature, a paid plan question or a photo privacy request. The form on this page reaches the owner.",
   "h1": "Contact Clothes Swap",
-  "heroText": "The form on this page reaches the owner directly. Write in English or plain words in any language; each message is read and answered.",
-  "ctas": [],
+  "heroText": "Clothes Swap is an independent site run by its owner. Use the message form on this page for anything about your swaps, your photos or a payment — there is no support desk, the owner reads every message personally.",
+  "ctas": [
+    {
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Any of these, with the details listed beside each.",
+      "body": "Pick the kind of message below and include what it needs, so the message can be acted on without another round of questions.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the photo and outfit wording you used, and what you expected instead. Without the input, a wrong result cannot be reproduced."
+          "body": "Describe what you expected and attach or describe the photo and the outfit you used: the pose, the garment and the exact wording of any prompt. A result you can point at gets fixed faster than a general report."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you tried to do and where you got stuck. Requests shape what gets built next."
+          "body": "Say what you tried to do and where the tool stopped you. Requests that name the job you wanted done are the ones that shape what gets built next."
         },
         {
-          "title": "A billing or plan question",
-          "body": "Include the email you paid with and roughly when. Receipts come from the checkout, so that email identifies the purchase."
+          "title": "A paid plan or billing question",
+          "body": "Name the plan and the date of the charge. Cancellation and refund questions are answered on the refunds page; send the form when you need a person to act on one."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you want removed and the email tied to the account. Free use stores nothing, so most requests concern account email only."
+          "body": "Say what you want removed and the approximate date you used the tool. The privacy policy explains what the site keeps in the first place."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "Said once, so nobody writes in vain.",
-      "items": [
-        {
-          "title": "Guaranteed results",
-          "body": "Results are generated, and no swap can be promised in advance. Wrong results are improved, not compensated."
-        },
-        {
-          "title": "Images of other people",
-          "body": "The tool is for photos you have the right to use. The site does not arbitrate disputes over someone else's picture."
-        },
-        {
-          "title": "Legal advice on image rights",
-          "body": "Whether a photo may be used where you live is a question for local law, not something this site can decide for you."
-        }
-      ]
+      "body": "The owner can answer questions about Clothes Swap only. Requests to edit a photo of a real person without their consent are refused, and questions about other AI tools are out of scope — those belong to their own makers."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Clothes Swap",
-    "url": "https://swaptryon.com/contact/"
+    "@type": "Article",
+    "headline": "Contact Clothes Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }
