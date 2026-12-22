@@ -24,7 +24,7 @@ import {
   type OutfitSpec,
 } from "./swap-engine";
 
-type Phase = "empty" | "working" | "done" | "error";
+type Phase = "empty" | "working" | "done" | "error" | "hint";
 type Source = "preset" | "reference" | "description";
 
 const SAMPLE_PHOTO = "/examples/sample-person.jpg";
@@ -70,6 +70,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [description, setDescription] = useState("");
   const [keepFile, setKeepFile] = useState(true);
   const [phase, setPhase] = useState<Phase>("empty");
+  const [answer, setAnswer] = useState<string | null>(null);
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -264,6 +265,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     setCaption(null);
     setRemaining(null);
     setProgress(0);
+    setAnswer(null);
     setPhase("empty");
   };
 
