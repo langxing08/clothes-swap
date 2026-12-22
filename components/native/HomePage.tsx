@@ -13,15 +13,16 @@ import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
 import { DeviceCloudTable, SwapGlance } from "./HomeFigures";
 
-// The entry offer — the pack, the lowest-friction paid way in the pricing
-// contract gives. Built once here from the contract's own numbers; the tool's
-// Paywall cards render it, never a price of their own.
-const packOffer: PaywallOffer = {
-  id: "pack-entry",
-  tierId: "pack",
-  button: `Get ${PLAN_PRICING.pack.generations} cloud swaps — $${PLAN_PRICING.pack.once.toFixed(2)}`,
-  terms: null,
-  href: "/api/pay/checkout?plan=pack",
+// The entry offer — Pro's first month at the contract's intro price, the
+// lowest-friction paid way in the pricing contract. Built once here from the
+// contract's own numbers; the tool's Paywall cards render it, never a price of
+// their own.
+const introOffer: PaywallOffer = {
+  id: "pro-intro",
+  tierId: "pro",
+  button: `Try the cloud lane — $${PLAN_PRICING.pro.intro.toFixed(2)} first month`,
+  terms: `Then $${PLAN_PRICING.pro.monthly} a month · ${PLAN_PRICING.pro.generations} cloud swaps a month · cancel anytime`,
+  href: "/api/pay/checkout?plan=pro",
 };
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
@@ -52,7 +53,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
                 publicSalesAllowed false the paywall cards stay off entirely
                 (nothing to buy today); flipping the config flag brings the
                 cards and their checkout back with no other change. */}
-            <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
+            <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : introOffer} />
           </div>
           <div className="ss-hero-intro">
             {/* The lede, moved under the tool (post-launch item 1: at most

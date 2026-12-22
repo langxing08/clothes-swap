@@ -16,24 +16,26 @@ export function LegalPage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <Section id="top" level={1} title={content.h1} lead={content.heroText} />
-        {sections.map((section) => {
-          const items: Point[] = (section.items ?? []).map((item, index) => ({
-            key: `${section.id}-${index}`,
-            title: item.title,
-            text: item.body,
-          }));
-          return (
-            <Section key={section.id} id={section.id} title={section.title}>
-              {section.body}
-              {items.length ? <Points items={items} /> : null}
+        <article className="cs-legal">
+          {sections.map((section) => {
+            const items: Point[] = (section.items ?? []).map((item, index) => ({
+              key: `${section.id}-${index}`,
+              title: item.title,
+              text: item.body,
+            }));
+            return (
+              <Section key={section.id} id={section.id} title={section.title}>
+                {section.body}
+                {items.length ? <Points items={items} /> : null}
+              </Section>
+            );
+          })}
+          {content.faq?.length ? (
+            <Section id="faq" title={s.faqTitle}>
+              <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
             </Section>
-          );
-        })}
-        {content.faq?.length ? (
-          <Section id="faq" title={s.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
-          </Section>
-        ) : null}
+          ) : null}
+        </article>
         <Closing
           id="back-to-the-tool"
           title={s.legal.backTitle}

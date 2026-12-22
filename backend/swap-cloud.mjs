@@ -1,114 +1,141 @@
-// The paid cloud lane (backend contract):
-//   POST /api/swap/cloud    — signed-in buyers only; photos as data URIs to
-//                             Replicate; one credit per started prediction,
-//                             refunded when the prediction fails (失败不扣额度).
-//   GET  /api/swap/jobs/:id — the caller's own job only; anyone else's 404.
-//   GET  /api/swap/presets  — public preset metadata (probe-safe).
-// The anonymous daily allowance is 0: a visitor without a session answers
-// 401 sign_in_required. A missing owner key answers 503
-// replicate_not_connected. Over allowance: 429 quota_exceeded. Rate limit:
-// 10 per minute per visitor. Job rows (and the result pointer) expire after
-// 7 days; expired rows are purged as new jobs arrive.
+// POST /api/swap/cloud — the paid cloud lane, synchronous (backend contract).
+// One request, one answer: { result_png, swaps_remaining }. Check order is the
+// contract's: anonymous or free-tier → 402 upgrade_required (pointing at the
+// paid plans), exhausted quota → 403 quota_exhausted, missing key → 503
+// OPENAI_API_KEY_not_connected. The owner has not added OPENAI_API_KEY yet, and
+// until the business case is validated the cloud lane stays closed (owner
+// decision) — the UI presents the cloud plans as opening soon and the free
+// on-device lane remains the product visitors use. Inputs are forwarded to the
+// provider only for the duration of the call: nothing lands in any storage.
+// A credit is consumed only after a successful generation (owner: 失败不扣额度).
+// GET /api/swap/presets lists the preset outfits (be-8).
 
-import { errorJson, json, nowIso, randomId, rateLimit } from "./util.mjs";
+import { errorJson, json, textValue } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
-import { resolveEntitlement, consumeSwap, refundSwap } from "./entitlement.mjs";
-import { createPrediction, getPrediction, firstOutputUrl, replicateConnected } from "./replicate.mjs";
+import { resolveEntitlement, consumeSwap } from "./entitlement.mjs";
 import { scanPrompt } from "./content-safety.mjs";
 
-const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // one data URI per photo (~3 MB image)
+const OPENAI_EDIT_URL = "https://api.openai.com/v1/images/edits";
+const OPENAI_MODEL = "gpt-image-1";
+const OPENAI_TIMEOUT_MS = 100_000; // bounded: the swap lands or fails inside this window (P49)
+const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
 const MAX_DESCRIPTION = 600;
-const JOB_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-// The three outfit presets the cloud lane ships (backend contract be-8).
+// be-8: three preset outfits, keyed by the ids the tool's cloud lane sends.
 const PRESETS = [
-  { id: "leather", label: "Black leather jacket and jeans" },
-  { id: "dress", label: "White summer dress" },
-  { id: "suit", label: "Grey business suit" },
+  { id: "leather", label: "a black leather jacket over a plain tee" },
+  { id: "dress", label: "a knee-length summer dress" },
+  { id: "suit", label: "a navy business suit with a white shirt" },
 ];
 
 export function handleSwapPresets() {
   return json({ presets: PRESETS });
 }
 
-function isDataUri(value) {
-  return (
-    typeof value === "string" &&
-    /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=\s]+$/.test(value)
-  );
+function presetLabelFor(id) {
+  const preset = PRESETS.find((p) => p.id === id);
+  if (preset) return preset.label;
+  return String(id || "").replace(/[-_]+/g, " ").trim();
 }
 
-async function purgeExpiredJobs(env) {
-  try {
-    await env.DB.prepare("DELETE FROM swap_jobs WHERE expires_at < ?1").bind(nowIso()).run();
-  } catch {
-    /* best effort */
+function isImageFile(value) {
+  return value instanceof File && /^image\//.test(value.type) && value.size > 0 && value.size <= MAX_PHOTO_BYTES;
+}
+
+async function openAiEdit({ key, personFile, garmentFile, prompt }) {
+  const form = new FormData();
+  form.append("model", OPENAI_MODEL);
+  form.append("prompt", prompt);
+  form.append("size", "1024x1536");
+  form.append("input_fidelity", "high");
+  form.append("image", personFile, personFile.name || "person.png");
+  if (garmentFile) form.append("image[]", garmentFile, garmentFile.name || "garment.png");
+  const response = await fetch(OPENAI_EDIT_URL, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}` },
+    body: form,
+    signal: AbortSignal.timeout(OPENAI_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    const detail = (await response.text().catch(() => "")).slice(0, 300);
+    throw new Error(`openai_${response.status}:${detail}`);
   }
+  const data = await response.json();
+  const b64 = data?.data?.[0]?.b64_json;
+  if (!b64) throw new Error("openai_empty_result");
+  return `data:image/png;base64,${b64}`;
 }
 
 export async function handleSwapCloudPost(request, env) {
   const info = await subjectFor(request, env);
-  if (!info.subject) {
-    return errorJson(401, { error: "sign_in_required", detail: "Cloud swaps are part of the paid plans; sign in first." });
-  }
-
-  let body = null;
-  try {
-    body = await request.json();
-  } catch {
-    return errorJson(400, { error: "invalid_input", detail: "The body must be JSON." });
-  }
-  const person = isDataUri(body?.person_photo) && body.person_photo.length <= MAX_PHOTO_CHARS ? body.person_photo : null;
-  const source = body?.outfit_source;
-  const validSource = source === "preset" || source === "reference" || source === "description";
-  if (!person || !validSource) {
-    return errorJson(400, {
-      error: "invalid_input",
-      detail: "Send person_photo as an image data URI and outfit_source as preset, reference or description.",
+  if (!info?.subject) {
+    return errorJson(402, {
+      error: "upgrade_required",
+      detail: "Cloud swaps come with the paid plans. The free on-device swap needs no account.",
     });
-  }
-  let reference = null;
-  let prompt = "";
-  if (source === "reference") {
-    reference = isDataUri(body?.reference_garment) && body.reference_garment.length <= MAX_PHOTO_CHARS ? body.reference_garment : null;
-    if (!reference) {
-      return errorJson(400, { error: "invalid_input", detail: "outfit_source reference needs reference_garment as an image data URI." });
-    }
-  } else if (source === "description") {
-    prompt = String(body?.outfit_description || "").trim();
-    if (!prompt || prompt.length > MAX_DESCRIPTION) {
-      return errorJson(400, { error: "invalid_input", detail: "outfit_source description needs outfit_description (1-600 characters)." });
-    }
-  }
-
-  if (!replicateConnected(env)) {
-    return errorJson(503, { error: "replicate_not_connected", detail: "Cloud swaps are paused: the owner has not added REPLICATE_API_TOKEN yet." });
-  }
-
-  if (!rateLimit(request, "swap-cloud", 10)) {
-    return errorJson(429, { error: "rate_limited", detail: "Too many swaps in a minute; try again shortly." });
   }
 
   const ent = await resolveEntitlement(env, info.subject);
-  if (!ent.plan || ent.left <= 0) {
-    return errorJson(429, { error: "quota_exceeded", detail: "No cloud swaps left on your plan." });
+  if (!ent.plan) {
+    return errorJson(402, {
+      error: "upgrade_required",
+      detail: "Cloud swaps come with the paid plans. The free on-device swap needs no account.",
+    });
+  }
+  if (typeof ent.left === "number" && ent.left <= 0) {
+    return errorJson(403, {
+      error: "quota_exhausted",
+      detail: "No cloud swaps left on your plan this period.",
+    });
   }
 
-  const presetLabel = source === "preset" ? String(body?.preset || "").trim() : "";
-  if (source === "preset" && (!presetLabel || presetLabel.length > 80)) {
-    return errorJson(400, { error: "invalid_input", detail: "outfit_source preset needs a preset id." });
+  const key = env.OPENAI_API_KEY;
+  if (!key) {
+    return errorJson(503, {
+      error: "OPENAI_API_KEY_not_connected",
+      detail: "The cloud lane is not connected yet. The free on-device swap is unaffected.",
+    });
   }
 
-  // Waffo content-safety gate: every generation path is scanned before any
-  // prediction is created. Block or review never reaches the provider and no
-  // credit is consumed (consumeSwap still runs only after the job is created).
-  const scannedText =
-    source === "description"
-      ? prompt
-      : source === "preset"
-        ? PRESETS.find((p) => p.id === presetLabel)?.label || presetLabel
-        : "Swap the garment from the uploaded reference photo onto the person in the photo";
-  const { verdict } = await scanPrompt(env, scannedText);
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return errorJson(400, { error: "invalid_input", detail: "The body must be multipart form data." });
+  }
+
+  const person = form.get("person_image");
+  if (!isImageFile(person)) {
+    return errorJson(400, { error: "invalid_input", detail: "Send person_image as an image file of up to 12 MB." });
+  }
+
+  const garment = form.get("garment_image");
+  const reference = isImageFile(garment) ? garment : null;
+  const description = textValue(form.get("description"), MAX_DESCRIPTION) || "";
+  const presetId = textValue(form.get("preset"), 80) || "";
+
+  let outfitWords = "";
+  if (reference) {
+    outfitWords = "the garment shown in the second image";
+  } else if (description) {
+    outfitWords = description;
+  } else if (presetId) {
+    outfitWords = presetLabelFor(presetId);
+  }
+  if (!outfitWords) {
+    return errorJson(400, {
+      error: "invalid_input",
+      detail: "Send garment_image, description, or preset to say what to wear.",
+    });
+  }
+
+  // The Waffo content-safety scan runs before any generation (owner request):
+  // a block never reaches the provider and consumes nothing; a review pauses
+  // the swap instead of silently generating.
+  const { verdict } = await scanPrompt(
+    env,
+    `Change the clothing worn by the person in the photo to ${outfitWords}. Keep the person's face, pose and background unchanged.`
+  );
   if (verdict.action === "block") {
     return errorJson(422, {
       error: "content_blocked",
@@ -118,85 +145,23 @@ export async function handleSwapCloudPost(request, env) {
   if (verdict.action !== "allow") {
     return errorJson(503, {
       error: "content_review_pending",
-      detail: "The content check is temporarily unavailable, so we paused this swap. Please try again in a few minutes.",
+      detail: "The content check is temporarily unavailable, so this swap was paused. Nothing was charged — please try again shortly.",
     });
   }
 
-  const input = {
-    image: person,
-    ...(reference ? { garment: reference } : {}),
-    ...(prompt ? { prompt } : {}),
-    ...(presetLabel ? { prompt: PRESETS.find((p) => p.id === presetLabel)?.label || presetLabel } : {}),
-  };
-
-  let prediction;
+  let resultPng;
   try {
-    prediction = await createPrediction(env, input);
-  } catch {
-    return errorJson(502, { error: "provider_failed", detail: "The swap provider did not accept the job; nothing was charged." });
+    resultPng = await openAiEdit({
+      key,
+      personFile: person,
+      garmentFile: reference,
+      prompt: `Replace the clothing the person in the first image is wearing with ${outfitWords}. Photorealistic result: same person, same face, same pose, same lighting and background.`,
+    });
+  } catch (err) {
+    // Provider failure: the credit is not consumed (owner: 失败不扣额度).
+    return errorJson(502, { error: "provider_failed", detail: String(err?.message || err).slice(0, 200) });
   }
 
-  const jobId = randomId("job");
-  const expiresAt = new Date(Date.now() + JOB_TTL_MS).toISOString();
-  try {
-    await env.DB
-      .prepare("INSERT INTO swap_jobs (id, user_id, status, replicate_prediction_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
-      .bind(jobId, info.subject, "processing", String(prediction.id).slice(0, 120), nowIso(), expiresAt)
-      .run();
-    await consumeSwap(env, info.subject, ent.plan);
-  } catch {
-    return errorJson(502, { error: "job_failed", detail: "The swap could not be recorded; nothing was charged." });
-  }
-  await purgeExpiredJobs(env);
-
-  return json({ job_id: jobId, status: "processing", credits_remaining: Math.max(0, ent.left - 1) });
-}
-
-export async function handleSwapJobGet(request, env, jobId) {
-  const info = await subjectFor(request, env);
-  if (!info.subject) {
-    return errorJson(401, { error: "sign_in_required", detail: "Sign in to see your swap jobs." });
-  }
-  let row = null;
-  try {
-    row = await env.DB
-      .prepare("SELECT id, status, replicate_prediction_id, result_url, expires_at FROM swap_jobs WHERE id = ?1 AND user_id = ?2")
-      .bind(String(jobId || "").slice(0, 80), info.subject)
-      .first();
-  } catch {
-    row = null;
-  }
-  if (!row) return errorJson(404, { error: "not_found", detail: "No such swap job." });
-
-  let status = String(row.status || "processing");
-  let resultUrl = row.result_url || null;
-  if (status === "processing" && replicateConnected(env) && row.replicate_prediction_id) {
-    try {
-      const prediction = await getPrediction(env, row.replicate_prediction_id);
-      if (prediction.status === "succeeded") {
-        const outcome = firstOutputUrl(prediction);
-        if (outcome) {
-          status = "succeeded";
-          resultUrl = outcome;
-          await env.DB.prepare("UPDATE swap_jobs SET status = ?2, result_url = ?3 WHERE id = ?1").bind(row.id, "succeeded", outcome).run();
-        } else {
-          status = "failed";
-          await env.DB.prepare("UPDATE swap_jobs SET status = ?2 WHERE id = ?1").bind(row.id, "failed").run();
-          const ent = await resolveEntitlement(env, info.subject);
-          await refundSwap(env, info.subject, ent.plan);
-        }
-      } else if (prediction.status === "failed" || prediction.status === "canceled") {
-        status = "failed";
-        await env.DB.prepare("UPDATE swap_jobs SET status = ?2 WHERE id = ?1").bind(row.id, "failed").run();
-        const ent = await resolveEntitlement(env, info.subject);
-        await refundSwap(env, info.subject, ent.plan);
-      }
-    } catch {
-      /* transient provider error: stay processing; the client polls again */
-    }
-  }
-
-  const payload = { job_id: row.id, status, expires_at: row.expires_at };
-  if (status === "succeeded" && resultUrl) payload.result_url = resultUrl;
-  return json(payload);
+  const left = await consumeSwap(env, info.subject, ent.plan);
+  return json({ result_png: resultPng, swaps_remaining: typeof left === "number" ? left : null });
 }

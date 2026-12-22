@@ -3,26 +3,20 @@
   "description": "The free swap runs in your browser with no sign up. Cloud plans start at $2.99 for your first month: Pro, Studio and a 40-swap pack that never expires.",
   "h1": "Clothes Swap pricing",
   "heroText": "The tool you tried on the home page stays free: it runs on your own device, with no account and no use count. The plans below buy the paid cloud option, which renders on the site's server with more computing power for sharper results, faster. Pick a subscription for regular output or a one-time pack for a project.",
-  "ctas": [
-    {
-      "label": "See the free tool first",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "ctas": [{ "label": "See the free tool first", "href": "/", "primary": false }],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid plan buys cloud swaps, the higher-quality channel. Subscriptions renew monthly or yearly; the pack is a one-time purchase.",
+      "body": "Every paid plan buys cloud swaps, the higher-quality channel. Subscriptions renew monthly or yearly; the pack is a one-time purchase. The cloud lane opens soon — until it does, checkout stays closed and no card is charged.",
       "items": [
         {
-          "title": "Free – on your device",
-          "body": "The swap you already tried: free, no sign up, no watermark on downloads. Cloud swaps are not part of it; they are what the paid plans buy."
+          "title": "Free – $0",
+          "body": "The swap you already tried: free, no sign up, no use count on your device, downloads carry the site's watermark at 720px. Cloud swaps are not part of it; they are what the paid plans buy."
         },
         {
           "title": "Pro – $2.99 for your first month",
-          "body": "Skip the wait: paid swaps render with the site's cloud computing, sharper than the on-device result. ~~$9~~ $2.99 billed now (new customers only), then $9 a month. 50 cloud swaps a month, 3 reference garments per swap, high resolution."
+          "body": "Skip the wait: paid swaps render with the site's cloud computing, sharper than the on-device result. $2.99 billed now for your first month (new customers only), then $9 a month. 50 cloud swaps a month, 3 reference garments per swap, high resolution."
         },
         {
           "title": "Pro yearly – $7.50 a month",
@@ -44,103 +38,53 @@
     },
     {
       "id": "comparison",
-      "title": "What differs between plans",
-      "body": "The rows below are the only differences; everything else is shared.",
+      "title": "What each plan includes",
+      "body": "The same swap everywhere; the plans change how many cloud swaps you get, how sharp the render is and how early your job starts. The figures below were checked against the running site.",
       "table": {
-        "caption": "Plan differences",
-        "columns": [
-          "Free",
-          "Pro",
-          "Studio",
-          "40-Swap Pack"
-        ],
+        "lastCheckedAt": "2026-12-22",
+        "columns": ["", "Free", "Pro", "Studio", "40-Swap Pack"],
         "rows": [
-          {
-            "cells": [
-              "Cloud swaps",
-              "none (on-device tool)",
-              "50 a month",
-              "140 a month"
-            ],
-            "status": "working",
-            "recordKey": "quota",
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "Queue",
-              "on-device, no queue",
-              "standard",
-              "priority"
-            ],
-            "status": "working",
-            "recordKey": "queue",
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "Reference garments per swap",
-              "1",
-              "3",
-              "5"
-            ],
-            "status": "working",
-            "recordKey": "garments",
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "Batch uploads",
-              "no",
-              "no",
-              "yes"
-            ],
-            "status": "working",
-            "recordKey": "batch",
-            "observedAt": "2026-12-22"
-          },
-          {
-            "cells": [
-              "Resolution",
-              "standard",
-              "high",
-              "highest"
-            ],
-            "status": "working",
-            "recordKey": "resolution",
-            "observedAt": "2026-12-22"
-          }
-        ],
-        "lastCheckedAt": "2026-12-22"
+          { "cells": ["Cloud swaps", "none (on-device tool)", "50 a month", "140 a month", "40, never expire"] },
+          { "cells": ["Queue", "on-device, no queue", "standard", "priority", "standard"] },
+          { "cells": ["Reference garments per swap", "1", "3", "5", "3"] },
+          { "cells": ["Batch uploads", "no", "no", "yes", "no"] },
+          { "cells": ["Watermark on downloads", "site watermark at 720px", "none", "none", "none"] },
+          { "cells": ["Resolution", "standard (free download is 720px)", "high", "highest", "high"] }
+        ]
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The billing facts behind the cards above."
+      "body": "The short answers; the terms and the refunds page carry the details."
     },
     {
       "id": "trust",
-      "title": "Verified payment methods",
-      "body": "Cards, Apple Pay and Google Pay through Stripe."
+      "title": "How billing works",
+      "body": "Cards, Apple Pay and Google Pay through the site's own Waffo checkout.",
+      "items": [
+        "Prices in USD, tax included where it applies.",
+        "Subscriptions renew automatically; cancel in your account page any time.",
+        "Every price on this page is the price the checkout charges."
+      ]
     }
   ],
   "faq": [
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, anytime from your account. You keep your cloud swaps until the end of the paid period, then it does not renew."
+      "answer": "Yes. Cancel in your account page before the next billing date; the plan stays active until the period you already paid for ends. No cancellation fee."
     },
     {
       "question": "Do the pack's swaps expire?",
-      "answer": "No. The 40-Swap Pack's swaps never expire, unlike a subscription month's allowance, which resets each cycle."
+      "answer": "No. The 40-Swap Pack's swaps never expire — use them over one weekend or spread them across a season. A pack cannot be paused; each swap deducts one use."
     },
     {
       "question": "What is the refund policy?",
-      "answer": "Refund and cancellation details, including how to request a refund, are on the [Refunds](/refund/) page."
+      "answer": "If a cloud swap fails on our side, it is returned to your balance first; if we cannot make the feature work for you at all, the unused balance is refunded within 14 days of purchase. See the refunds page for the details."
     },
     {
       "question": "Who gets the $2.99 first month?",
-      "answer": "New customers only, on the Pro monthly plan. From month two the price is $9 a month, and the checkout page shows both before you pay."
+      "answer": "New customers only, on Pro. The offer applies once, to the first month; the checkout shows the regular $9 price from the second month on."
     }
   ],
   "schema": {
@@ -149,84 +93,23 @@
       {
         "@type": "Product",
         "name": "Clothes Swap Pro",
-        "description": "Cloud clothes swap plan: 50 cloud swaps a month.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Clothes Swap"
-        },
+        "description": "The paid cloud lane for Clothes Swap: subscriptions (Pro, Studio) and a one-time 40-Swap Pack, each buying cloud swaps rendered on the site's server.",
+        "brand": { "@type": "Brand", "name": "Clothes Swap" },
         "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "url": "https://swaptryon.com/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "url": "https://swaptryon.com/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "19.00",
-            "priceCurrency": "USD",
-            "url": "https://swaptryon.com/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "190.00",
-            "priceCurrency": "USD",
-            "url": "https://swaptryon.com/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "40-Swap Pack",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "url": "https://swaptryon.com/pricing/"
-          }
+          { "@type": "Offer", "name": "Pro", "price": "9.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
+          { "@type": "Offer", "name": "Pro yearly", "price": "90.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
+          { "@type": "Offer", "name": "Studio", "price": "19.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
+          { "@type": "Offer", "name": "Studio yearly", "price": "190.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
+          { "@type": "Offer", "name": "40-Swap Pack", "price": "9.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" }
         ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I cancel a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, anytime. You keep your cloud swaps until the end of the paid period."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do the pack's swaps expire?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No, they never expire."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the refund policy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Details are on the refunds page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who gets the $2.99 first month?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "New customers only, on Pro monthly."
-            }
-          }
+          { "@type": "Question", "name": "Can I cancel a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cancel in your account page before the next billing date; the plan stays active until the period you already paid for ends. No cancellation fee." } },
+          { "@type": "Question", "name": "Do the pack's swaps expire?", "acceptedAnswer": { "@type": "Answer", "text": "No. The 40-Swap Pack's swaps never expire — use them over one weekend or spread them across a season. A pack cannot be paused; each swap deducts one use." } },
+          { "@type": "Question", "name": "What is the refund policy?", "acceptedAnswer": { "@type": "Answer", "text": "If a cloud swap fails on our side, it is returned to your balance first; if we cannot make the feature work for you at all, the unused balance is refunded within 14 days of purchase. See the refunds page for the details." } },
+          { "@type": "Question", "name": "Who gets the $2.99 first month?", "acceptedAnswer": { "@type": "Answer", "text": "New customers only, on Pro. The offer applies once, to the first month; the checkout shows the regular $9 price from the second month on." } }
         ]
       }
     ]

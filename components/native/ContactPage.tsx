@@ -29,6 +29,11 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
             <div className="cs-contact-form">
               <h2>{s.contact.formTitle}</h2>
               <p className="cs-hint">{s.contact.formLead}</p>
+              <p className="cs-hint">
+                {s.contact.directEmailLead}{" "}
+                <a href={`mailto:${s.contact.directEmail}`}>{s.contact.directEmail}</a>{" "}
+                {s.contact.directEmailTail}
+              </p>
               <ContactForm strings={s.contact} />
             </div>
             <div className="cs-contact-aside">

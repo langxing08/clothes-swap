@@ -162,25 +162,29 @@
   --line-soft: var(--line);
   --line-strong: #7d876f;
   --text-muted: var(--text-quiet);
-  --accent-ink: var(--accent-deep);
-  --accent-soft: #f7e7e9;
-  --accent-line: #e6c9cd;
-  --secondary-ink: #1f3a33;
-  --secondary-soft: #e4ece7;
-  --secondary-line: #c7d3cb;
+  --accent-ink: var(--accent);
+  /* The recipe's ground is dark (design stage replaced the daylight stage),
+     so every ink and every tinted surface follows the ground it paints on:
+     a share of --text or of the family colour mixed into --background, never
+     a light-stage hex. */
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--background));
+  --accent-line: color-mix(in srgb, var(--accent) 38%, var(--background));
+  --secondary-ink: color-mix(in srgb, var(--text) 70%, var(--background));
+  --secondary-soft: color-mix(in srgb, var(--text) 8%, var(--background));
+  --secondary-line: color-mix(in srgb, var(--text) 22%, var(--background));
   --radius-control: 10px;
   --ok: #2e7d4f;
-  --ok-ink: #1d5637;
-  --ok-soft: #e2efe6;
-  --ok-line: #bfdcc9;
+  --ok-ink: color-mix(in srgb, var(--ok) 70%, var(--text));
+  --ok-soft: color-mix(in srgb, var(--ok) 18%, var(--background));
+  --ok-line: color-mix(in srgb, var(--ok) 40%, var(--background));
   --warn: #8a5c10;
-  --warn-ink: #6f490c;
-  --warn-soft: #f7ecd7;
-  --warn-line: #e6d3aa;
+  --warn-ink: color-mix(in srgb, var(--warn) 70%, var(--text));
+  --warn-soft: color-mix(in srgb, var(--warn) 16%, var(--background));
+  --warn-line: color-mix(in srgb, var(--warn) 40%, var(--background));
   --bad: #b0323f;
-  --bad-ink: #8e2531;
-  --bad-soft: #f7e6e8;
-  --bad-line: #e6c6cb;
+  --bad-ink: color-mix(in srgb, var(--bad) 70%, var(--text));
+  --bad-soft: color-mix(in srgb, var(--bad) 16%, var(--background));
+  --bad-line: color-mix(in srgb, var(--bad) 40%, var(--background));
 }
 
 /* Tool surface — the comp's split: the inputs left, the mirror right.
@@ -1088,13 +1092,15 @@ button.ss-choose:hover {
 main :where(p, li, dd) { max-inline-size: 46ch; }
 .ss-head > :where(p) { max-inline-size: 46ch; }
 
-/* The featured plan separates by fill (one tone step), not an at-rest ring:
-   shadows and outlines are for things that really float (design tells). */
+/* Plans separate by fill (one tone step), not at-rest rings: shadows and
+   outlines are for things that really float (design tells). The featured
+   card takes the accent tint instead of a ring. */
+.ss-plan { border-color: transparent; }
 .ss-plan[data-featured] { box-shadow: none; background: var(--accent-soft); }
 
 /* The photo drop and the mirror's empty state read as tone-step fills inside
    the tool card, not as nested boxes; drag-over still answers in accent. */
-.ss-drop.cs-drop-wrap { border-color: transparent; background: var(--surface-alt); }
+.ss-drop.cs-drop-wrap { border-color: var(--line-strong); background: transparent; }
 .ss-drop.cs-drop-wrap[data-over] { border-color: var(--accent); background: var(--accent-soft); }
 .cs-mirror > .cs-mirror-empty { background: transparent; }
 

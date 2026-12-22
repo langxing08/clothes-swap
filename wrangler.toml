@@ -23,9 +23,11 @@ NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.d
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
-# The paid cloud lane runs on Replicate (backend contract). REPLICATE_API_TOKEN
-# is a secret on the Worker; REPLICATE_MODEL pins the try-on model.
-REPLICATE_MODEL = "cuuupid/cat-vton"
+# The paid cloud lane calls OpenAI's image-edit API (backend contract).
+# OPENAI_API_KEY is the owner's secret on the Worker; until it is added the
+# cloud route answers 503 OPENAI_API_KEY_not_connected and the UI presents the
+# cloud plans as opening soon (owner decision: no paid generation API until
+# the business case is validated).
 # The one Waffo store for this site (ZCode built it; the owner named it as the
 # baseline, orq_riwelcwg83): found, never made, by the owner-accounts store command.
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
@@ -51,7 +53,6 @@ NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.d
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
-REPLICATE_MODEL = "cuuupid/cat-vton"
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
 PAYMENT_PRODUCT_IDS = "{\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\"}"
 
@@ -85,7 +86,6 @@ NEXT_PUBLIC_SITE_URL = "https://swaptryon.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
-REPLICATE_MODEL = "cuuupid/cat-vton"
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
 PAYMENT_PRODUCT_IDS = "{\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\"}"
 

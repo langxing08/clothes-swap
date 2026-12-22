@@ -1,21 +1,28 @@
 // The plan prices, as one source of truth (the pricing contract, plan
-// pricing.md). backend/swap-cloud.mjs meters the paid cloud lane against
-// /pricing/ states the prices, and scripts/pricing-check.mjs cross-checks every
-// price string the pricing page renders against them — so a price can only
-// change here. All amounts in USD. The free tier swaps on the visitor's device
-// and costs the site nothing; every cloud swap sold here is a paid one.
+// pricing.md, monetization/1.3). backend/swap-cloud.mjs meters the paid cloud
+// lane against /pricing/ states the prices, and scripts/pricing-check.mjs
+// cross-checks every price string the pricing page renders against them — so a
+// price can only change here. All amounts in USD. The free tier swaps on the
+// visitor's device and costs the site nothing; every cloud swap sold here is a
+// paid one. Pro's first month is $2.99 for new customers (their first
+// subscription period only), then $9 a month.
 export const PLAN_PRICING = {
-  free: { label: "Free", price: 0, deviceSwaps: "unlimited" },
-  pack: { label: "3 Swap Pack", once: 2.99, generations: 3 },
-  pro: { label: "Pro", monthly: 5, generations: 13 },
-  "pro-annual": { label: "Pro yearly", yearly: 50, yearlyPerMonth: 4.17, generations: 13 },
+  free: { label: "Free", price: 0, deviceSwaps: "no use count" },
+  pack: { label: "40-Swap Pack", once: 9, generations: 40, perSwap: 0.225 },
+  pro: { label: "Pro", monthly: 9, intro: 2.99, generations: 50, garments: 3 },
+  "pro-annual": { label: "Pro yearly", yearly: 90, yearlyPerMonth: 7.5, generations: 50, garments: 3 },
+  studio: { label: "Studio", monthly: 19, generations: 140, garments: 5, batch: true },
+  "studio-annual": { label: "Studio yearly", yearly: 190, yearlyPerMonth: 15.83, generations: 140, garments: 5, batch: true },
 };
 
-// The 402 allowance card: the entry offer (the pack, the lowest-friction paid
-// way in) first, then the Pro tiers as the comparison. The client tool renders
-// these numbers inside its Paywall cards, never as its own invented price.
+// The 402 allowance card: the entry offer (Pro's first month, the
+// lowest-friction paid way in the contract) first, then the other tiers as the
+// comparison. The client tool renders these numbers inside its Paywall cards,
+// never as its own invented price.
 export const PAID_TIERS = [
+  { id: "pro", name: PLAN_PRICING.pro.label, price_usd: PLAN_PRICING.pro.monthly, intro_usd: PLAN_PRICING.pro.intro, generations: PLAN_PRICING.pro.generations },
+  { id: "pro-annual", name: PLAN_PRICING["pro-annual"].label, price_usd: PLAN_PRICING["pro-annual"].yearly, yearlyPerMonth: PLAN_PRICING["pro-annual"].yearlyPerMonth, generations: PLAN_PRICING["pro-annual"].generations },
   { id: "pack", name: PLAN_PRICING.pack.label, price_usd: PLAN_PRICING.pack.once, generations: PLAN_PRICING.pack.generations },
-  { id: "pro", name: PLAN_PRICING.pro.label, price_usd: PLAN_PRICING.pro.monthly, generations: PLAN_PRICING.pro.generations },
-  { id: "pro-annual", name: PLAN_PRICING["pro-annual"].label, price_usd: PLAN_PRICING["pro-annual"].yearly, generations: PLAN_PRICING["pro-annual"].generations },
+  { id: "studio", name: PLAN_PRICING.studio.label, price_usd: PLAN_PRICING.studio.monthly, generations: PLAN_PRICING.studio.generations },
+  { id: "studio-annual", name: PLAN_PRICING["studio-annual"].label, price_usd: PLAN_PRICING["studio-annual"].yearly, yearlyPerMonth: PLAN_PRICING["studio-annual"].yearlyPerMonth, generations: PLAN_PRICING["studio-annual"].generations },
 ];

@@ -8,9 +8,10 @@
 //
 // Pricing source of truth: PLAN_PRICING in backend/pricing.mjs. Free swaps run
 // on the visitor's device (no cloud lane, no cost), so every unit sold here is
-// a cloud swap: the 3-swap pack ($2.99 once, entry offer), Pro ($5/mo) and
-// Pro yearly ($50/yr), 13 cloud swaps a month on the Pro plans. Products live
-// in the owner's Waffo store; PAYMENT_PRODUCT_IDS maps tier -> product id.
+// a cloud swap: the 40-Swap Pack ($9 once), Pro ($9/mo, $2.99 the first
+// month, the entry offer), Pro yearly ($90/yr, $7.50/mo) and Studio ($19/mo,
+// $190/yr): 50 cloud swaps a month on the Pro plans, 140 on Studio. Products
+// live in the owner's Waffo store; PAYMENT_PRODUCT_IDS maps tier -> product id.
 // The Worker picks its keys by the environment it runs in ([env.preview] gets
 // PAYMENT_TEST_*, production the live PAYMENT_*), so production always charges
 // with the live pair. Webhooks are verified with @waffo/pancake-ts's
@@ -90,7 +91,7 @@ async function retrieveSettledOrder(env, row) {
   if (Number.isFinite(amount) && amount > 0 && Number.isFinite(saved) && Math.abs(amount - saved) > 0.005) return false;
   try {
     await env.DB.prepare("UPDATE orders SET status = 'paid' WHERE id = ?1 AND status <> 'paid' AND status <> 'refunded'").bind(row.id).run();
-    if (row.google_sub && ["pack", "pro", "pro-annual"].includes(String(row.plan))) {
+    if (row.google_sub && ["pack", "pro", "pro-annual", "studio", "studio-annual"].includes(String(row.plan))) {
       await env.DB
         .prepare("INSERT OR IGNORE INTO entitlements (subject, tier, order_id, created_at) VALUES (?1, ?2, ?3, ?4)")
         .bind(String(row.google_sub).slice(0, 128), String(row.plan), row.id, nowIso())
@@ -391,20 +392,22 @@ export async function handlePlan(request, env) {
   const plans = {
     free: { limits: { device_swaps: "unlimited", cloud_swaps_per_month: 0 } },
     pack: { limits: { cloud_swaps: SWAPS_PER_PACK } },
-    pro: { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH } },
-    "pro-annual": { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH } },
+    pro: { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH.pro } },
+    "pro-annual": { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH["pro-annual"] } },
+    studio: { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH.studio } },
+    "studio-annual": { limits: { cloud_swaps_per_month: SWAPS_PER_MONTH["studio-annual"] } },
   };
   const paid = Boolean(ent.plan);
   const limits =
     ent.plan === "pack"
       ? { cloud_swaps: SWAPS_PER_PACK }
       : ent.plan
-        ? { cloud_swaps_per_month: SWAPS_PER_MONTH }
+        ? { cloud_swaps_per_month: SWAPS_PER_MONTH[ent.plan] }
         : plans.free.limits;
   return json({
     tier: ent.plan || "free",
     cloud_uses_remaining: ent.left,
-    cloud_uses_per_month: ent.plan && ent.plan !== "pack" ? SWAPS_PER_MONTH : 0,
+    cloud_uses_per_month: ent.plan && ent.plan !== "pack" ? SWAPS_PER_MONTH[ent.plan] : 0,
     paid,
     plan: ent.plan,
     cloud: {

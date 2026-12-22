@@ -19,19 +19,31 @@ type PlanItem = { title: string; body: string };
 type ComparisonTable = {
   columns?: readonly string[];
   rows?: readonly { label?: string; cells?: readonly string[]; observedAt?: string }[];
+  lastCheckedAt?: string;
 };
 
 /** Each plan card's structure: which of the item's own words go beside the price. */
 const PLAN_SPECS: Record<
   string,
-  { billing?: "month" | "year"; featured?: boolean; struck?: string; termsFromBody?: boolean }
+  { billing?: "month" | "year"; featured?: boolean; struck?: string }
 > = {
   Free: {},
-  Pro: { billing: "month", featured: true },
-  "Pro yearly": { billing: "year", termsFromBody: true },
+  // Pro is the entry offer: its intro price is the card's big price and the
+  // contract's regular $9 sits struck beside it.
+  Pro: { billing: "month", struck: "$9", featured: true },
+  "Pro yearly": { billing: "year" },
   Studio: { billing: "month" },
-  "Studio yearly": { billing: "year", termsFromBody: true },
-  "40 Swap Pack": {},
+  "Studio yearly": { billing: "year" },
+  "40-Swap Pack": {},
+};
+
+/** The checkout tier id each paid card's link charges (backend/pricing.mjs). */
+const PLAN_IDS: Record<string, string> = {
+  "40-Swap Pack": "pack",
+  Pro: "pro",
+  "Pro yearly": "pro-annual",
+  Studio: "studio",
+  "Studio yearly": "studio-annual",
 };
 
 /** The body's sentences, kept whole, become the card's feature lines. */
@@ -44,8 +56,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
   const plans = sections.find((section) => section.id === "plans");
   const comparison = sections.find((section) => section.id === "comparison");
   const faqSection = sections.find((section) => section.id === "faq");
+  const trust = sections.find((section) => section.id === "trust");
   const table = (comparison as unknown as { table?: ComparisonTable } | undefined)?.table;
-  const observedAt = table?.rows?.find((row) => row.observedAt)?.observedAt;
+  const observedAt = table?.lastCheckedAt ?? table?.rows?.find((row) => row.observedAt)?.observedAt;
   const observedLabel = observedAt
     ? new Date(`${observedAt}T00:00:00Z`).toLocaleDateString("en-US", {
         timeZone: "UTC",
@@ -77,23 +90,22 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               const amount = amountMatch ? amountMatch[0] : pricePart;
               const rest = amountMatch ? pricePart.slice(amount.length).trim() : "";
               const spec = PLAN_SPECS[name] ?? {};
-              let terms: string | undefined =
-                rest && rest !== "/mo" && rest !== "once" ? rest : undefined;
-              let features = sentences(item.body);
-              if (spec.termsFromBody) {
-                const saveAt = item.body.indexOf(", save ");
-                if (saveAt !== -1) {
-                  features = [`${item.body.slice(0, saveAt)}.`];
-                  terms = item.body.slice(saveAt + 2);
-                }
-              }
+              const terms: string | undefined =
+                rest && rest !== "/mo" && rest !== "a month" && rest !== "once" ? rest : undefined;
+              const features = sentences(item.body);
               return (
                 <PlanCard
                   key={item.title}
                   name={name}
                   price={amount}
                   period={
-                    spec.struck ? <s>{spec.struck}</s> : rest === "/mo" ? "/mo" : rest === "once" ? "once" : undefined
+                    spec.struck ? (
+                      <s>{spec.struck}</s>
+                    ) : rest === "/mo" || rest === "a month" ? (
+                      "/mo"
+                    ) : rest === "once" ? (
+                      "once"
+                    ) : undefined
                   }
                   terms={terms}
                   features={features}
@@ -104,7 +116,23 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                       <a className="ss-secondary" href={startCta.href}>
                         {startCta.label}
                       </a>
-                    ) : undefined
+                    ) : (
+                      // The cloud lane is opening soon (owner decision): each paid card keeps
+                      // its own plan's checkout link for the funnel, but nothing is on sale
+                      // yet, so the link carries the coming-soon state.
+                      <a
+                        aria-disabled="true"
+                        className="ss-secondary cs-plan-soon"
+                        data-product={PLAN_IDS[name] ?? ""}
+                        data-shipsite-checkout=""
+                        data-shipsite-cta=""
+                        data-shipsite-moment="page"
+                        data-shipsite-offer={PLAN_IDS[name] ?? ""}
+                        href={`/api/pay/checkout?plan=${PLAN_IDS[name] ?? name}`}
+                      >
+                        {s.pricing.openSoon}
+                      </a>
+                    )
                   }
                 />
               );
@@ -174,6 +202,19 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
             }))}
           />
         </Section>
+        {trust ? (
+          <Section id="trust" title={trust.title} lead={trust.body}>
+            {trust.items?.length ? (
+              <ul className="cs-trust-list">
+                {trust.items.map((item, index) => (
+                  <li key={`trust-${index}`}>
+                    {typeof item === "string" ? item : item.title}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </Section>
+        ) : null}
       </main>
       <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>

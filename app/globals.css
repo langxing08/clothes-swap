@@ -43,3 +43,6 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* The paid plans open with the cloud lane (owner decision): the coming-soon link keeps the checkout shape for the funnel but takes no click. */
+.cs-plan-soon { pointer-events: none; cursor: default; }

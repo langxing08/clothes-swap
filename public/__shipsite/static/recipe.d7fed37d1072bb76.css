@@ -1,0 +1,29 @@
+:root{--background:#0f272b;--surface:#16363b;--surface-alt:#1d4449;--text:#f4efe6;--text-quiet:#c3d4d2;--accent:#ffd166;--on-accent:#221a04;--secondary:#8fb8bd;--line:#2b5459;--radius:8px;--radius-lg:14px}
+html{background:var(--background);color:var(--text)}
+body{font-family:'Spline Sans',ui-sans-serif,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Big Shoulders Display','Spline Sans',sans-serif;font-weight:600;letter-spacing:0}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;cursor:pointer}
+.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;min-height:48px;padding:0 28px;font-weight:700;transition:transform 120ms cubic-bezier(0.3,0,0.2,1),filter 120ms}
+.ss-primary:hover{filter:brightness(1.06)}
+.ss-primary:active{transform:scale(0.96)}
+.ss-primary[aria-disabled='true']{filter:saturate(0.45) brightness(0.7);cursor:not-allowed}
+.ss-secondary{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;min-height:44px;padding:0 18px}
+.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.ss-secondary:active{background:var(--surface-alt)}
+input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font:inherit;min-height:44px}
+input:hover,select:hover,textarea:hover{border-color:var(--secondary)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);outline:none}
+ 
+select{appearance:none;padding-right:40px}
+input[type=range]{accent-color:var(--accent);border:0;padding:0;min-height:44px}
+.ss-tool{background:var(--surface);border-radius:var(--radius-lg)}
+.ss-tool-more summary{color:var(--text-quiet);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ss-tool-more summary:hover{color:var(--accent)}
+.mirror{border:1.5px solid var(--accent);border-radius:180px 180px 14px 14px;background:var(--surface-alt);overflow:hidden}
+.chip{border:1px solid var(--line);border-radius:999px;color:var(--text-quiet)}
+.chip[aria-pressed='true']{background:var(--surface-alt);border-color:var(--accent);color:var(--accent)}
+.bar{background:var(--line);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);transition:width 300ms linear}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

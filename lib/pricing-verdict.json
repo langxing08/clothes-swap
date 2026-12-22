@@ -1,37 +1,51 @@
 {
-  "checkedAt": "2026-12-21T05:19:33.013Z",
+  "checkedAt": "2026-12-22T23:00:07.961Z",
   "page": "/pricing/",
   "sourceOfTruth": "backend/pricing.mjs",
   "renderedPageChecked": true,
   "tiers": [
     {
       "tier": "free",
-      "page": "$0 (unlimited device swaps)",
+      "page": "$0 (device swaps, no use count)",
       "expected": "$0",
       "rendered": "$0",
       "verdict": "matched"
     },
     {
       "tier": "pack",
-      "page": "$2.99 once (3 uses)",
-      "expected": "$2.99",
-      "rendered": "$2.99",
+      "page": "$9 once (40 swaps)",
+      "expected": "$9, $0.225",
+      "rendered": "$9, $0.225",
       "verdict": "matched"
     },
     {
       "tier": "pro",
-      "page": "$5/mo (13 uses/mo)",
-      "expected": "$5",
-      "rendered": "$5",
+      "page": "$9/mo, $2.99 first month (50 swaps/mo)",
+      "expected": "$2.99, $9",
+      "rendered": "$2.99, $9",
       "verdict": "matched"
     },
     {
       "tier": "pro-annual",
-      "page": "$50/yr ($4.17/mo, 13 uses/mo)",
-      "expected": "$4.17, $50",
-      "rendered": "$4.17, $50",
+      "page": "$90/yr ($7.5/mo, 50 swaps/mo)",
+      "expected": "$7.5, $90",
+      "rendered": "$7.5, $90",
+      "verdict": "matched"
+    },
+    {
+      "tier": "studio",
+      "page": "$19/mo (140 swaps/mo)",
+      "expected": "$19",
+      "rendered": "$19",
+      "verdict": "matched"
+    },
+    {
+      "tier": "studio-annual",
+      "page": "$190/yr ($15.83/mo, 140 swaps/mo)",
+      "expected": "$15.83, $190",
+      "rendered": "$15.83, $190",
       "verdict": "matched"
     }
   ],
-  "summary": "Step-4 price verification closed: 4/4 tiers matched against backend/pricing.mjs — Free $0 (unlimited device swaps); Credit pack $2.99 once (3 uses); Pro $5/mo (13 uses/mo); Pro yearly $50/yr ($4.17/mo, 13 uses/mo); rendered /pricing/ carries no off-canon price."
+  "summary": "Step-4 price verification closed: 6/6 tiers matched against backend/pricing.mjs — Free $0 (device swaps, no use count); 40-Swap Pack $9 once (40 swaps); Pro $9/mo, $2.99 first month (50 swaps/mo); Pro yearly $90/yr ($7.5/mo, 50 swaps/mo); Studio $19/mo (140 swaps/mo); Studio yearly $190/yr ($15.83/mo, 140 swaps/mo); rendered /pricing/ carries no off-canon price."
 }

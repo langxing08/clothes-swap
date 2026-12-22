@@ -7,8 +7,10 @@
 // purchase row has nothing here. Consumption lives in the contract-shaped
 // usage_counts(user_id, period, used, pack_remaining) table; a failed
 // prediction refunds the credit (the owner's rule: 失败不扣额度).
-export const SWAPS_PER_PACK = 3;
-export const SWAPS_PER_MONTH = 13;
+export const SWAPS_PER_PACK = 40;
+// Monthly cloud allowances by tier (the pricing contract): Pro and its yearly
+// plan 50 a month, Studio and its yearly plan 140.
+export const SWAPS_PER_MONTH = { pro: 50, "pro-annual": 50, studio: 140, "studio-annual": 140 };
 
 // The shape resolveEntitlement returns (a comment, not a type — this is .mjs):
 // { plan: "pro" | "pro-annual" | "pack" | null,
@@ -48,11 +50,9 @@ export async function resolveEntitlement(env, subject) {
   const monthlyUsed = Number(monthly.used || 0);
   const packUsed = Number(pack.used || 0);
   const packs = tiers.filter((t) => t === "pack").length;
-  if (tiers.includes("pro")) {
-    return { plan: "pro", left: Math.max(0, SWAPS_PER_MONTH - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
-  }
-  if (tiers.includes("pro-annual")) {
-    return { plan: "pro-annual", left: Math.max(0, SWAPS_PER_MONTH - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
+  const monthlyTier = tiers.find((t) => t === "studio" || t === "studio-annual" || t === "pro" || t === "pro-annual");
+  if (monthlyTier) {
+    return { plan: monthlyTier, left: Math.max(0, (SWAPS_PER_MONTH[monthlyTier] || 0) - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
   }
   if (packs > 0) {
     return { plan: "pack", left: Math.max(0, packs * SWAPS_PER_PACK - packUsed), resets: "never", charge: { kind: "pack", period: "pack" } };

@@ -4,13 +4,14 @@
 // with aria-current from the real pathname) and the footer (the config's link
 // groups and its smallprint). The kit's Header and Footer (components/Layout.tsx)
 // draw the structure and mount SiteEvents; this file only chooses what goes into
-// them. Free-first launch (owner-accounts.md): no sign-in control anywhere, not
-// even a disabled one, so the header's right end carries the Contact link.
+// them. The header's right end carries the account area (Google sign-in is
+// live; the download gate and the paid plans use it) and then the Contact link.
 import { usePathname } from "next/navigation";
 
 import { Header, Footer, Brand } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
+import { AccountArea } from "../AccountArea";
 
 export type SiteHeaderProps = {
   config: SiteConfig;
@@ -55,7 +56,12 @@ export function SiteHeader({ config, path, currentPath }: SiteHeaderProps) {
             {item.label}
           </a>
         ))}
-        actions={<a className="ss-choose ss-header-contact" href="/contact/">{s.chrome.contact}</a>}
+        actions={
+          <>
+            <AccountArea />
+            <a className="ss-choose ss-header-contact" href="/contact/">{s.chrome.contact}</a>
+          </>
+        }
         menuLabel={s.chrome.menuLabel}
       />
     </>

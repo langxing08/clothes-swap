@@ -4,7 +4,7 @@
 
 import { errorJson, wantsHtml, redirectToHome } from "./util.mjs";
 import { handleAuth } from "./auth.mjs";
-import { handleSwapCloudPost, handleSwapJobGet, handleSwapPresets } from "./swap-cloud.mjs";
+import { handleSwapCloudPost, handleSwapPresets } from "./swap-cloud.mjs";
 import { handlePay } from "./pay.mjs";
 import { handleContact, handleEvents, handleStats } from "./contact.mjs";
 
@@ -17,9 +17,8 @@ export async function handleApiRequest(request, env, url, ctx) {
   if (path === "/swap/cloud" && method === "POST") return handleSwapCloudPost(request, env);
   if (path === "/swap/cloud") return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
 
-  const job = path.match(/^\/swap\/jobs\/([^/]+)$/);
-  if (job && method === "GET") return handleSwapJobGet(request, env, decodeURIComponent(job[1]), ctx);
-
+  // The cloud swap is synchronous (backend contract): POST /api/swap/cloud
+  // answers { result_png, swaps_remaining } — there are no job ids to poll.
   if (path === "/swap/presets" && method === "GET") return handleSwapPresets();
 
   if (path.startsWith("/pay/")) return handlePay(request, env, url, path);

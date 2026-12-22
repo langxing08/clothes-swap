@@ -11,6 +11,57 @@
       "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
+      "id": "prohibited-content",
+      "title": "Prohibited content",
+      "body": "Clothes Swap is a clothing tool. The six uses below are prohibited on it without exception, and content in any of them is refused when detected.",
+      "items": [
+        {
+          "title": "Sexual content and NSFW material",
+          "body": "No sexual, pornographic or sexually suggestive photos, prompts or results."
+        },
+        {
+          "title": "Violence and gore",
+          "body": "No graphic violence, gore, mutilation, or content that glorifies violence."
+        },
+        {
+          "title": "Hate speech",
+          "body": "No content that attacks or demeans people for their race, ethnicity, religion, nationality, gender, sexuality or disability."
+        },
+        {
+          "title": "Child sexual abuse material",
+          "body": "Absolutely prohibited and never processed. Suspected CSAM is reported to the relevant authorities and child-protection hotlines."
+        },
+        {
+          "title": "Deepfakes and impersonation",
+          "body": "No changing the clothes of a real, identifiable person without their consent, and no content made to pass as someone else — including a public figure — in order to deceive."
+        },
+        {
+          "title": "Copyright and trademark infringement",
+          "body": "No use of photos, garments or brand assets you have no right to use; you keep the rights to whatever you upload."
+        }
+      ]
+    },
+    {
+      "id": "photos-of-real-people",
+      "title": "Photos of real people",
+      "body": "Upload photos of yourself or photos you have permission to edit. A person's consent to appear in a photo is not consent to have their clothing changed without their knowledge, so a photo of someone else — a friend, a stranger from social media, a public figure — may not be used to alter what they wear. Consent never covers impersonation either: the deepfake rule above applies whatever the subject agreed to."
+    },
+    {
+      "id": "moderation",
+      "title": "How content is reviewed",
+      "body": "Any request that would run on the site's server — the paid cloud lane — passes an automated content-safety scan before generation starts, and prohibited content is refused at that point. The free swap runs entirely in your browser and uploads no file, so no scan sees it; the prohibited categories still apply to what you do with it. Reports from visitors are read and acted on by a person, and the owner reviews this policy and the handling of reports regularly."
+    },
+    {
+      "id": "enforcement",
+      "title": "What happens when content breaks these rules",
+      "body": "Prohibited content is refused when detected, and a swap that produced it may be removed. Repeat abuse loses access to the tool. Suspected CSAM and credible threats are reported to the relevant authorities. If you believe your content was refused in error, say so through the contact form and a person reviews it."
+    },
+    {
+      "id": "reporting",
+      "title": "How to report a violation",
+      "body": "Reports go to dennis8bupt@gmail.com, an inbox the owner monitors. Say where you saw the content, which rule it breaks and, if you have the right to share it, attach the material. Reports are confidential and are answered within two working days."
+    },
+    {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
       "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."

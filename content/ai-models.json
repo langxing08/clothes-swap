@@ -2,7 +2,7 @@
   "title": "The AI Models Behind Clothes Swap | Clothes Swap",
   "description": "How the Clothes Swap ai clothes changer works: a free swap made on your own device, and a stronger cloud model for paid swaps. Facts and limits, plainly stated.",
   "h1": "The AI models behind Clothes Swap",
-  "heroText": "Clothes Swap runs two engines: a free swap made on your own device, and a stronger cloud model that paid plans use. This page says what each does and where the line between them sits.",
+  "heroText": "Clothes Swap runs two engines: a free swap made on your own device, and a stronger cloud model that paid plans will use once the cloud lane opens. This page says what each does and where the line between them sits.",
   "ctas": [
     {
       "label": "Try a free swap",
@@ -19,12 +19,12 @@
     {
       "id": "on-device",
       "title": "The on-device engine",
-      "body": "The free swap keeps ai clothes swap free and private: the whole job — reading your photo, fitting the outfit, redrawing the garment — happens in your browser, so the photo never leaves your device. It suits a clear, well-lit photo of one person standing front-on, and it needs a recent desktop or mobile browser to run well."
+      "body": "The free swap keeps ai clothes swap free and private: the whole job happens in your browser, so the photo never leaves your device. Concretely, it runs Google MediaPipe's Selfie Multiclass segmentation model (selfie_multiclass_256x256.tflite, via MediaPipe Vision Tasks) to find the clothing in your photo, then fits and paints the chosen outfit into that region using the photo's own shading — a compositing pass, not a diffusion render. The model file is about 16 MB, downloaded once and kept on your device; if it cannot load, the job still finishes with a deterministic fit and says so. It suits a clear, well-lit photo of one person standing front-on, and it needs a recent desktop or mobile browser to run well."
     },
     {
       "id": "cloud",
       "title": "The cloud engine",
-      "body": "Paid swaps run a stronger cloud model on the site's server. It handles harder photos better: unusual poses, loose or layered garments, and details like fabric pattern and collar shape, which is what makes the before and after difference most visible. Each cloud swap counts against your plan's allowance."
+      "body": "Paid cloud swaps run OpenAI's gpt-image-1 image-edit model on the site's server. It handles harder photos better: unusual poses, loose or layered garments, and details like fabric pattern and collar shape, which is what makes the before and after difference most visible. Every cloud job passes an automated content-safety check before generation starts. The cloud lane is not open yet — it opens with the paid plans, and each swap then counts against the plan's allowance."
     },
     {
       "id": "limits",
@@ -48,7 +48,7 @@
     {
       "id": "outputs",
       "title": "What you get back",
-      "body": "Both engines return a finished photo of the same person wearing the new outfit, ready to download with no watermark. The ai clothes changer does not retouch faces, change backgrounds or generate a person from text — those are different jobs for different tools."
+      "body": "Both engines return a finished photo of the same person wearing the new outfit, ready to download: free swaps carry the site watermark at 720px, and paid cloud swaps download in HD without it. The ai clothes changer does not retouch faces, change backgrounds or generate a person from text — those are different jobs for different tools."
     }
   ],
   "faq": [

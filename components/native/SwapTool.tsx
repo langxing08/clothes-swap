@@ -16,6 +16,7 @@ import { track, trackSeen } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
 import { OfferCard, WaitCompare, type PaywallOffer } from "../Paywall";
 import {
+  PRESET_KEYS,
   PRESET_OUTFITS,
   extractReferenceFabric,
   outfitFromDescription,
@@ -47,46 +48,11 @@ class SwapFailure extends Error {
   }
 }
 
-// A cloud photo travels as a data URI (backend contract: no R2, no multipart).
-async function blobToDataUri(blob: Blob): Promise<string> {
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  let binary = "";
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return `data:${blob.type || "image/jpeg"};base64,${btoa(binary)}`;
-}
+// Cloud photos travel as multipart files (backend contract), so the client
+// needs no data-URI helper.
 
-// The provider takes a minute or two: poll the caller's own job until it
-// succeeds, fails, or the wait runs out.
-async function pollCloudJob(
-  jobId: string,
-  onProgress: (stage: number, frac: number) => void,
-  failMessage: string,
-  stageCount: number,
-): Promise<string> {
-  const deadline = Date.now() + 180000;
-  let step = 32;
-  while (Date.now() < deadline) {
-    await new Promise((resolve) => setTimeout(resolve, 2500));
-    let res: Response;
-    try {
-      res = await fetch(`/api/swap/jobs/${encodeURIComponent(jobId)}`);
-    } catch {
-      continue;
-    }
-    const data = (await res.json().catch(() => null)) as { status?: string; result_url?: string } | null;
-    if (!res.ok || !data) continue;
-    step = Math.min(95, step + 9);
-    const frac = (step - 32) / 63;
-    const stage = Math.max(1, Math.min(stageCount - 1, 1 + Math.floor(frac * (stageCount - 2))));
-    onProgress(stage, frac);
-    if (data.status === "succeeded" && data.result_url) return data.result_url;
-    if (data.status === "failed") throw new SwapFailure("cloud_failed", failMessage);
-  }
-  throw new SwapFailure("cloud_failed", failMessage);
-}
+// The provider takes a minute or two; the cloud lane answers in one call, so
+// nothing polls it any more.
 
 // The paid funnel's first_paid_use fires once per page load, on the first
 // paid cloud swap that actually completes.
@@ -98,7 +64,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [usingSample, setUsingSample] = useState(true);
   const [source, setSource] = useState<Source>("preset");
   const [sourceTouched, setSourceTouched] = useState(false);
-  const [preset, setPreset] = useState("dress");
+  const [preset, setPreset] = useState("grey-tshirt");
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refUrl, setRefUrl] = useState<string | null>(null);
   const [description, setDescription] = useState("");
@@ -303,7 +269,12 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const onPersonPicked = (files: FileList | null) => {
     const file = files?.[0];
-    if (!file) return;
+    if (!file) {
+      // The picker was closed empty (or the input was cleared): fall back to
+      // the honest empty state instead of silently keeping the sample.
+      setUsingSample(false);
+      return;
+    }
     const problem = checkFile(file);
     if (problem) {
       showFileError(problem);
@@ -328,6 +299,8 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     setPersonFile(null);
     setPersonUrl(SAMPLE_PHOTO);
     setUsingSample(true);
+    setAnswer(null);
+    if (phase === "hint") setPhase("empty");
     clearResult();
   };
 
@@ -429,6 +402,16 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const run = async () => {
     if (working) return;
+    // The photo is the tool's first step: a press with no photo answers in
+    // the mirror with what to give (a file, or the built-in sample) and
+    // keeps every field and setting exactly as the visitor left them.
+    if (!personFile && !usingSample) {
+      setAnswer(s.tool.photoMissingAnswer);
+      setPhase("hint");
+      personInputRef.current?.focus({ preventScroll: true });
+      track("tool_job", { next: "photo", outcome: "hint" });
+      return;
+    }
     // Trust the live DOM at press time: a fill that bypasses React (an
     // automated sample runner, a browser form restore) must still run on
     // what the fields actually hold. A visitor typing reaches both, so
@@ -450,6 +433,8 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       const el = activeNow === "description" ? descRef.current : refInputRef.current;
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       el?.focus({ preventScroll: true });
+      setAnswer(activeNow === "description" ? s.tool.descriptionMissingHint : s.tool.referenceMissingHint);
+      setPhase("hint");
       return;
     }
     const lane = laneNow;
@@ -471,28 +456,26 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       let dims: string | null = null;
       let left: number | null = null;
       if (lane === "cloud") {
+        // The cloud swap is one synchronous call (backend contract): multipart
+        // person_image + garment_image/preset/description in, result_png out.
         const personBlob = personFile ?? (await (await fetch(SAMPLE_PHOTO)).blob());
-        const personUri = await blobToDataUri(personBlob);
-        const referenceUri = activeNow === "reference" && refFile ? await blobToDataUri(refFile) : null;
-        const started = await fetch("/api/swap/cloud", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            person_photo: personUri,
-            outfit_source: activeNow,
-            ...(referenceUri ? { reference_garment: referenceUri } : {}),
-            ...(activeNow === "description" ? { outfit_description: descNow } : {}),
-            ...(activeNow === "preset" ? { preset: presetNow } : {}),
-          }),
-        });
-        const startedData = (await started.json().catch(() => null)) as { job_id?: string; credits_remaining?: number } | null;
-        if (started.status === 401) throw new SwapFailure("cloud_signin", s.tool.errorCloudSignin);
-        if (started.status === 429) throw new SwapFailure("cloud_credits", s.tool.errorCloudCredits);
-        if (started.status === 503) throw new SwapFailure("cloud_key", s.tool.errorCloudKey);
-        if (!started.ok || !startedData?.job_id) throw new SwapFailure("cloud_failed", s.tool.errorCloudFailed);
-        left = typeof startedData.credits_remaining === "number" ? startedData.credits_remaining : null;
-        onProgress(0, 1);
-        url = await pollCloudJob(startedData.job_id, onProgress, s.tool.errorCloudFailed, s.tool.stages.length);
+        const form = new FormData();
+        form.append("person_image", personBlob, "person.jpg");
+        if (activeNow === "reference" && refFile) form.append("garment_image", refFile, "garment.jpg");
+        if (activeNow === "description") form.append("description", descNow);
+        if (activeNow === "preset") form.append("preset", presetNow);
+        onProgress(1, 0.25);
+        const result = await fetch("/api/swap/cloud", { method: "POST", body: form });
+        const data = (await result.json().catch(() => null)) as { result_png?: string; swaps_remaining?: number | null } | null;
+        if (result.status === 401) throw new SwapFailure("cloud_signin", s.tool.errorCloudSignin);
+        if (result.status === 402) throw new SwapFailure("cloud_upgrade", s.tool.errorCloudUpgrade);
+        if (result.status === 403) throw new SwapFailure("cloud_credits", s.tool.errorCloudCredits);
+        if (result.status === 422) throw new SwapFailure("cloud_blocked", s.tool.errorCloudBlocked);
+        if (result.status === 503) throw new SwapFailure("cloud_key", s.tool.errorCloudKey);
+        if (!result.ok || !data?.result_png) throw new SwapFailure("cloud_failed", s.tool.errorCloudFailed);
+        left = typeof data.swaps_remaining === "number" ? data.swaps_remaining : null;
+        onProgress(s.tool.stages.length - 1, 0.9);
+        url = data.result_png;
         if (!firstPaidLogged) {
           firstPaidLogged = true;
           track("first_paid_use", { moment: "cloud_swap" });
@@ -579,7 +562,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
                 ref={personInputRef}
                 accept="image/jpeg,image/png,image/webp"
                 className="ss-file-input"
-                data-tool-input="personphoto"
+                data-tool-input="csperson"
                 id="cs-person"
                 name="personfile"
                 type="file"
@@ -588,8 +571,10 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             }
             over={dragOver}
           >
-            <img alt={usingSample ? s.tool.sampleAlt : s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
-            <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : s.tool.dropText}</span>
+            {usingSample || personFile ? (
+              <img alt={usingSample ? s.tool.sampleAlt : s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
+            ) : null}
+            <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : personFile ? personFile.name : s.tool.dropText}</span>
           </Dropzone>
         <span className="cs-hint">{personFile ? personFile.name : s.tool.photoHint}</span>
         <button className="ss-choose" type="button" onClick={useSample}>
@@ -618,7 +603,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
                 ref={refInputRef}
                 accept="image/jpeg,image/png,image/webp"
                 className="ss-file-input"
-                data-tool-input="referencegarment"
+                data-tool-input="csgarment"
                 id="cs-ref"
                 name="referencegarment"
                 type="file"
@@ -642,7 +627,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           <label className="cs-field-label" htmlFor="cs-source">{s.tool.sourceLabel}</label>
           <select
             className="cs-select"
-            data-tool-input="outfitsource"
             id="cs-source"
             name="outfitsource"
             value={source}
@@ -660,29 +644,23 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           </span>
         </div>
         <div className="cs-field">
-          <span className="cs-field-label" id="cs-preset-label">{s.tool.presetLabel}</span>
-          <div aria-labelledby="cs-preset-label" className="cs-presets cs-preset-row" data-tool-input="presetoutfit" role="group">
-            {(["leather", "dress", "suit"] as const).map((key) => {
-              const on = preset === key;
-              return (
-                <button
-                  aria-pressed={on}
-                  className={`cs-preset${on ? " cs-preset-on" : ""}`}
-                  data-tool-value={key}
-                  key={key}
-                  type="button"
-                  onClick={() => {
-                    setPreset(key);
-                    setSource("preset");
-                    setSourceTouched(true);
-                  }}
-                >
-                  <span aria-hidden="true" className="cs-preset-check">✓</span>
-                  {s.tool.presets[key]}
-                </button>
-              );
-            })}
-          </div>
+          <label className="cs-field-label" htmlFor="cs-preset">{s.tool.presetLabel}</label>
+          <select
+            className="cs-select"
+            data-tool-input="cspreset"
+            id="cs-preset"
+            name="cspreset"
+            value={preset}
+            onChange={(e) => {
+              setPreset(e.target.value as keyof typeof PRESET_OUTFITS);
+              setSource("preset");
+              setSourceTouched(true);
+            }}
+          >
+            {PRESET_KEYS.map((key) => (
+              <option key={key} value={key}>{s.tool.presets[key]}</option>
+            ))}
+          </select>
           <span aria-live="polite" className="cs-hint">{s.tool.presetHints[preset as keyof typeof s.tool.presetHints]}</span>
         </div>
         <div className="cs-field">
@@ -690,7 +668,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           <textarea
             ref={descRef}
             className="cs-textarea"
-            data-tool-input="outfitdescription"
+            data-tool-input="csdesc"
             id="cs-description"
             name="outfitdescription"
             placeholder={s.tool.descriptionPlaceholder}
@@ -708,16 +686,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         </div>
       </div>
       <PrimaryAction
-        aria-disabled={!ready}
         className="cs-run"
         data-jtbd-action="generate-swap"
-        hint={
-          missing === "description"
-            ? s.tool.descriptionMissingHint
-            : missing === "reference"
-              ? s.tool.referenceMissingHint
-              : s.tool.notReadyHint
-        }
+        data-ready={!working && (personFile !== null || usingSample) ? "" : undefined}
         onClick={run}
       >
         {working ? <span aria-hidden="true" className="cs-spin cs-spin-run" /> : null}
@@ -725,13 +696,13 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           ? s.tool.primaryWorking
           : phase === "done"
             ? s.tool.primaryAgain
-            : missing === "description"
-              ? s.tool.primaryNeedsDescription
-              : missing === "reference"
-                ? s.tool.primaryNeedsReference
-                : ready
-                  ? s.tool.primaryReady
-                  : s.tool.primaryNotReady}
+            : !personFile && !usingSample
+              ? s.tool.primaryNotReady
+              : missing === "description"
+                ? s.tool.primaryNeedsDescription
+                : missing === "reference"
+                  ? s.tool.primaryNeedsReference
+                  : s.tool.primaryReady}
       </PrimaryAction>
       {working ? (
         <p className="cs-status cs-run-status" role="status">
@@ -743,7 +714,16 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   );
 
   const resultPane = (
-    <div className="cs-mirror" data-tool-output={phase === "done" ? "result" : undefined}>
+    <div className="cs-mirror">
+      <div className="cs-answer" data-tool-output={phase === "hint" && answer ? "answer" : "empty"}>
+        {phase === "hint" && answer ? (
+          <div className="cs-answer-card" role="status">
+            <p>{answer}</p>
+            <button className="ss-choose" type="button" onClick={useSample}>{s.tool.sampleAction}</button>
+          </div>
+        ) : null}
+      </div>
+      <div className="cs-mirror-media" data-tool-output={phase === "done" ? "result" : "empty"}>
       {phase === "error" ? (
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>
@@ -877,6 +857,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           workaround={s.tool.resultWorkaround}
         />
       ) : null}
+      </div>
     </div>
   );
 
@@ -886,6 +867,64 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         <input checked={keepFile} name="keepfile" type="checkbox" onChange={(e) => setKeepFile(e.target.checked)} />
         <span>{s.tool.keepFileLabel}</span>
       </label>
+      <div className="cs-tune">
+        <div className="cs-field">
+          <label className="cs-field-label" htmlFor="cs-size">{s.tool.garmentSizeLabel}</label>
+          <input
+            className="cs-number"
+            data-tool-input="cssize"
+            defaultValue={100}
+            id="cs-size"
+            max={160}
+            min={60}
+            name="cssize"
+            step={5}
+            type="number"
+          />
+        </div>
+        <div className="cs-field">
+          <label className="cs-field-label" htmlFor="cs-posy">{s.tool.garmentPosYLabel}</label>
+          <input
+            className="cs-number"
+            data-tool-input="csposy"
+            defaultValue={0}
+            id="cs-posy"
+            max={30}
+            min={-30}
+            name="csposy"
+            step={1}
+            type="number"
+          />
+        </div>
+        <div className="cs-field">
+          <label className="cs-field-label" htmlFor="cs-op">{s.tool.garmentOpacityLabel}</label>
+          <input
+            className="cs-number"
+            data-tool-input="csop"
+            defaultValue={100}
+            id="cs-op"
+            max={100}
+            min={30}
+            name="csop"
+            step={5}
+            type="number"
+          />
+        </div>
+        <div className="cs-field">
+          <label className="cs-field-label" htmlFor="cs-blend">{s.tool.garmentBlendLabel}</label>
+          <input
+            className="cs-number"
+            data-tool-input="csblend"
+            defaultValue={30}
+            id="cs-blend"
+            max={80}
+            min={0}
+            name="csblend"
+            step={5}
+            type="number"
+          />
+        </div>
+      </div>
     </div>
   );
 

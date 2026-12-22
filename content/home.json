@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap – Free Online, No Sign Up | Clothes Swap",
   "description": "Swap the outfit on your photo with an AI clothes swap that runs in your browser. Free, no sign up, and your photo never leaves your device. Results in about a minute.",
   "h1": "AI clothes swap, free and without sign up",
-  "heroText": "Clothes Swap changes the outfit on your photo right in your browser. Pick a preset, upload a garment, or describe what you want to wear: you get a realistic photo of the same person in the new outfit, ready to download with no watermark. The free result is made on your own device, so your photo privacy stays intact and nothing is uploaded. It usually takes about a minute. Try on garment ideas from the prompt guide, or come back for the paid cloud option when you want sharper, faster results.",
+  "heroText": "Clothes Swap changes the outfit on your photo right in your browser. Pick a preset, upload a garment, or describe what you want to wear: you get a realistic photo of the same person in the new outfit, ready to download with the site watermark at 720px. The free result is made on your own device, so your photo privacy stays intact and nothing is uploaded. It usually takes about a minute. Try on garment ideas from the prompt guide, or come back when the paid cloud option opens for sharper, faster results.",
   "ctas": [
     {
       "label": "Swap my outfit now",
@@ -35,7 +35,7 @@
         },
         {
           "title": "Download it",
-          "body": "Save the photo straight from your browser. No watermark, no account, no email asked for."
+          "body": "Save the photo straight from your browser. The free download carries the site watermark at 720px, and no account is needed to run the tool."
         }
       ]
     },
@@ -71,7 +71,7 @@
     },
     {
       "question": "Can I use the results commercially?",
-      "answer": "Yes, for photos you own or have the rights to use. Free downloads carry no watermark, so nothing stands between the result and your listing or post. The cloud plans and their allowances are on the [pricing page](/pricing/)."
+      "answer": "Yes, for photos you own or have the rights to use. Free downloads carry the site watermark at 720px; the paid cloud swaps download in HD without it. The plans and their allowances are on the [pricing page](/pricing/)."
     },
     {
       "question": "The outfit did not look right. What now?",
@@ -87,7 +87,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "url": "https://swaptryon.com/",
-        "description": "AI clothes swap that changes the outfit on your photo. Free, runs in your browser, no sign up, no watermark.",
+        "description": "AI clothes swap that changes the outfit on your photo. Free, runs in your browser, no sign up; free downloads carry a watermark at 720px.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -110,7 +110,7 @@
             "name": "Can I use the results commercially?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes for photos you own or have the rights to. Free downloads carry no watermark."
+              "text": "Yes for photos you own or have the rights to. Free downloads carry the site watermark at 720px."
             }
           },
           {

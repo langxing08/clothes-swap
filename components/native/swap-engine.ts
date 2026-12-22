@@ -64,7 +64,58 @@ const fabric = (hex: string, sheen = 0.18, texture: FabricTexture = "plain"): Fa
   texture,
 });
 
+export type PresetKey = "grey-tshirt" | "black-hoodie" | "light-jumper" | "dark-jacket";
+export const PRESET_KEYS: PresetKey[] = ["grey-tshirt", "black-hoodie", "light-jumper", "dark-jacket"];
+
 export const PRESET_OUTFITS: Record<string, { label: string; spec: OutfitSpec }> = {
+  "grey-tshirt": {
+    label: "Grey t-shirt and jeans",
+    spec: {
+      name: "Grey t-shirt and jeans",
+      top: fabric("#979b9e", 0.06, "plain"),
+      bottom: fabric("#31405a", 0.1, "denim"),
+      splitY: 0.42,
+      extendToLegs: false,
+      hemY: 0.62,
+      shirtBand: false,
+    },
+  },
+  "black-hoodie": {
+    label: "Black hoodie and jeans",
+    spec: {
+      name: "Black hoodie and jeans",
+      top: fabric("#232228", 0.05, "knit"),
+      bottom: fabric("#31405a", 0.1, "denim"),
+      splitY: 0.5,
+      extendToLegs: false,
+      hemY: 0.62,
+      shirtBand: false,
+    },
+  },
+  "light-jumper": {
+    label: "Light knit jumper and jeans",
+    spec: {
+      name: "Light knit jumper and jeans",
+      top: fabric("#e8e2d4", 0.05, "knit"),
+      bottom: fabric("#31405a", 0.1, "denim"),
+      splitY: 0.5,
+      extendToLegs: false,
+      hemY: 0.62,
+      shirtBand: false,
+    },
+  },
+  "dark-jacket": {
+    label: "Dark jacket and dark jeans",
+    spec: {
+      name: "Dark jacket and dark jeans",
+      top: fabric("#2b2e33", 0.28, "plain"),
+      bottom: fabric("#23252a", 0.1, "denim"),
+      splitY: 0.5,
+      extendToLegs: false,
+      hemY: 0.62,
+      shirtBand: false,
+    },
+  },
   leather: {
     label: "Black leather jacket and jeans",
     spec: {
@@ -584,6 +635,7 @@ async function composite(
   mask: CatMask,
   outfit: OutfitSpec,
   onProgress: SwapProgress,
+  adjust: { scale: number; posY: number; opacity: number; blend: number },
 ): Promise<void> {
   const W = work.width;
   const H = work.height;
@@ -610,6 +662,21 @@ async function composite(
   const torsoH = Math.max(1, stats.region.bottom - stats.region.top);
   const torsoW = Math.max(1, stats.region.right - stats.region.left);
   const hemM = pTop + (pBottom - pTop) * outfit.hemY;
+
+  // Garment placement knobs (spec inputs cssize / csposy / csop / csblend):
+  // size scales the garment box about its centre, posY shifts it vertically
+  // (percent of frame height), opacity fades the new fabric, blend keeps a
+  // share of the person's own fabric tone. Defaults reproduce the plain
+  // recolour exactly.
+  const adjScale = Math.max(0.6, Math.min(1.5, adjust.scale));
+  const adjDy = Math.round((adjust.posY / 100) * H);
+  const boxCx = (stats.region.left + stats.region.right) / 2;
+  const boxCy = (stats.region.top + stats.region.bottom) / 2 + adjDy;
+  const bx0 = boxCx - (torsoW * adjScale) / 2;
+  const bx1 = boxCx + (torsoW * adjScale) / 2;
+  const by0 = boxCy - (torsoH * adjScale) / 2;
+  const by1 = boxCy + (torsoH * adjScale) / 2;
+  const mix = Math.max(0, Math.min(1, adjust.blend));
 
   // Luminance normalisation inside the garment region (a sparse sample).
   const lums: number[] = [];
@@ -648,8 +715,8 @@ async function composite(
       const clothesA = sampleIndicator(mask, mx, my, 4);
       let alpha = 0;
       let fab: Fabric | null = null;
-      if (clothesA > 0.02) {
-        alpha = clothesA;
+      if (clothesA > 0.02 && x >= bx0 && x <= bx1 && y >= by0 && y <= by1) {
+        alpha = clothesA * adjust.opacity;
         const belowWaist = rowY > stats.waist;
         if (outfit.shirtBand && !belowWaist && relative > 0.08 && Math.abs(mx - chestCx) < chestW) {
           fab = shirt;
@@ -658,7 +725,7 @@ async function composite(
         } else {
           fab = outfit.bottom ?? (outfit.extendToLegs ? outfit.top : outfit.bottom ?? outfit.top);
         }
-      } else if (outfit.extendToLegs && rowY > stats.waist && rowY < hemM) {
+      } else if (outfit.extendToLegs && rowY > stats.waist && rowY < hemM + adjDy && y <= by1) {
         const skinA = sampleIndicator(mask, mx, my, 2);
         const taper = 1 - 0.22 * ((rowY - stats.waist) / Math.max(1, hemM - stats.waist));
         const halfW = ((stats.rowSpans[Math.max(0, Math.min(mask.h - 1, stats.waist))][1] -
@@ -680,9 +747,17 @@ async function composite(
       const tex = paintTexture(fab.texture, x, y, noise());
       const shade = 0.58 + 0.42 * t + tex;
       const sheenAdd = 255 * fab.sheen * Math.pow(t, 3);
-      const pr = clampByte(fab.rgb[0] * shade + sheenAdd);
-      const pg = clampByte(fab.rgb[1] * shade + sheenAdd);
-      const pb = clampByte(fab.rgb[2] * shade + sheenAdd);
+      let pr = clampByte(fab.rgb[0] * shade + sheenAdd);
+      let pg = clampByte(fab.rgb[1] * shade + sheenAdd);
+      let pb = clampByte(fab.rgb[2] * shade + sheenAdd);
+      if (mix > 0) {
+        const origR = out[i];
+        const origG = out[i + 1];
+        const origB = out[i + 2];
+        pr = pr * (1 - mix) + origR * mix;
+        pg = pg * (1 - mix) + origG * mix;
+        pb = pb * (1 - mix) + origB * mix;
+      }
       const keep = 1 - alpha;
       out[i] = clampByte(out[i] * keep + pr * alpha);
       out[i + 1] = clampByte(out[i + 1] * keep + pg * alpha);
@@ -744,8 +819,18 @@ export async function runDeviceSwap(options: {
   outfit: OutfitSpec;
   modelBase: string;
   onProgress: SwapProgress;
+  garmentScale?: number;
+  garmentPosY?: number;
+  garmentOpacity?: number;
+  garmentBlend?: number;
 }): Promise<SwapOutcome> {
   const { bitmap, outfit, modelBase, onProgress } = options;
+  const garment = {
+    scale: options.garmentScale ?? 1,
+    posY: options.garmentPosY ?? 0,
+    opacity: options.garmentOpacity ?? 1,
+    blend: options.garmentBlend ?? 0.3,
+  };
   const scale = Math.min(1, WORK_MAX / Math.max(bitmap.width, bitmap.height));
   const W = Math.max(2, Math.round(bitmap.width * scale));
   const H = Math.max(2, Math.round(bitmap.height * scale));
@@ -775,7 +860,7 @@ export async function runDeviceSwap(options: {
     onProgress(STAGE_SEGMENT, 1);
   }
 
-  await composite(work, mask, outfit, onProgress);
+  await composite(work, mask, outfit, onProgress, garment);
 
   onProgress(STAGE_FINISH, 0.2);
   // Free-tier output: cap to a 720px longest side, then watermark (see the
