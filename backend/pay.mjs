@@ -58,6 +58,27 @@ export function salesAllowed(env) {
 // with) and grants with the same atomic, idempotent SQL the signed webhook
 // uses — only when the order settled for the saved amount, in the right
 // mode, for this project, for this buyer.
+// Waffo's GraphQL order totals come back in the currency's minor units
+// ("299" for a USD $2.99 order — verified against this store's settled test
+// orders) while saved order rows and the webhook's display strings carry
+// dollars, so both representations are accepted against the amount the
+// checkout saved. Returns the dollars the order settled for, NaN when the
+// order settled for a different amount, null when the total could not be read.
+function settledUsd(rawAmount, savedUsd) {
+  if (!Number.isFinite(rawAmount) || rawAmount <= 0) return null;
+  if (!Number.isFinite(savedUsd) || savedUsd <= 0) return rawAmount;
+  if (Math.abs(rawAmount - savedUsd) <= 0.005) return rawAmount;
+  if (Math.abs(rawAmount - Math.round(savedUsd * 100)) <= 1) return rawAmount / 100;
+  return NaN;
+}
+
+// What the purchase/refund events report: the settled amount when it matches
+// the saved order in either representation, else the saved amount itself.
+function reportedUsd(rawAmount, savedUsd) {
+  const v = settledUsd(rawAmount, savedUsd);
+  return Number.isFinite(v) && v > 0 ? v : savedUsd;
+}
+
 async function retrieveSettledOrder(env, row) {
   const { client, mode } = waffoClient(env);
   const storeId = String(env.WAFFO_STORE_ID || "");
@@ -85,9 +106,8 @@ async function retrieveSettledOrder(env, row) {
   const projectId = String(meta.shipsite_project_id || "");
   if (projectId && env.SHIPSITE_PROJECT_ID && projectId !== String(env.SHIPSITE_PROJECT_ID)) return false;
   if (order.merchantProvidedBuyerIdentity && String(row.google_sub || "") && String(order.merchantProvidedBuyerIdentity) !== String(row.google_sub)) return false;
-  const amount = Number(String((order.total && order.total.amount) ?? "").replace(/[^0-9.]/g, ""));
-  const saved = Number(row.amount);
-  if (Number.isFinite(amount) && amount > 0 && Number.isFinite(saved) && Math.abs(amount - saved) > 0.005) return false;
+  const amount = settledUsd(Number(String((order.total && order.total.amount) ?? "").replace(/[^0-9.]/g, "")), Number(row.amount));
+  if (Number.isNaN(amount)) return false;
   try {
     await env.DB.prepare("UPDATE orders SET status = 'paid' WHERE id = ?1 AND status <> 'paid' AND status <> 'refunded'").bind(row.id).run();
     if (row.google_sub && ["pack", "pro", "pro-annual"].includes(String(row.plan))) {
@@ -99,7 +119,7 @@ async function retrieveSettledOrder(env, row) {
   } catch {
     return false;
   }
-  const amountUsd = Number.isFinite(amount) && amount > 0 ? amount : saved;
+  const amountUsd = Number.isFinite(amount) && amount > 0 ? amount : Number(row.amount);
   await writeEvent(env, "purchase", "/api/pay/return", {
     plan: row.plan,
     amount_usd: Number.isFinite(amountUsd) ? amountUsd : undefined,
@@ -478,7 +498,7 @@ export async function handleWebhook(request, env) {
       } catch { /* best effort; the plan route re-reads orders */ }
     }
     if (!already) {
-      const amountUsd = Number.isFinite(amountFromEvent) && amountFromEvent > 0 ? amountFromEvent : Number(order.amount);
+      const amountUsd = settledUsd(amountFromEvent, Number(order.amount));
       await writeEvent(env, "purchase", "/api/pay/webhook", {
         plan: tier,
         amount_usd: Number.isFinite(amountUsd) ? amountUsd : undefined,
