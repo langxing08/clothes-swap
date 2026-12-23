@@ -185,7 +185,8 @@ function cleanTag(value, max) {
 
 // --- routes -----------------------------------------------------------------
 
-// POST /api/pay/checkout?plan=<tier> — sign in if needed, then straight to the
+// GET (the pricing cards' anchors) or POST /api/pay/checkout?plan=<tier> — sign
+// in if needed, then straight to the
 // provider's hosted checkout. The query may carry funnel tags (sfr, offer,
 // variant, moment); they ride on the provider checkout's metadata and come
 // back on the webhook's order, so a purchase can be attributed without any
@@ -531,7 +532,7 @@ export async function handlePay(request, env, url, path) {
   const method = request.method;
   if (path === "/pay/plan" && method === "GET") return handlePlan(request, env);
   if (path === "/pay/status" && method === "GET") return handleStatus(env);
-  if (path === "/pay/checkout" && method === "POST") return handleCheckout(request, env, url);
+  if (path === "/pay/checkout" && (method === "GET" || method === "POST")) return handleCheckout(request, env, url);
   if (path === "/pay/return" && method === "GET") return handleReturn(request, env, url);
   if (path === "/pay/portal" && (method === "GET" || method === "POST")) return handlePortal(request, env, url);
   if (path === "/pay/webhook" && method === "POST") return handleWebhook(request, env);
