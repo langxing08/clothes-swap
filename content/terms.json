@@ -19,7 +19,7 @@
     {
       "id": "payments",
       "title": "Payments and plans",
-      "body": "Paid plans are billed through the payment provider at the prices shown on the pricing page. Subscriptions renew each period until you cancel, and cancelling keeps your remaining swaps until the end of the period you paid for. Swap packs are one-time purchases and their swaps do not expire."
+      "body": "Paid plans are billed through the payment provider at the prices shown on the pricing page. Subscriptions renew each period until you cancel in the billing portal (open it from the pricing page), and cancelling keeps your remaining swaps until the end of the period you paid for. Swap packs are one-time purchases and their swaps do not expire."
     },
     {
       "id": "liability",

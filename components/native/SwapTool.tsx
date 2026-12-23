@@ -230,7 +230,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         : null;
   const ready = Boolean(personFile || usingSample) && missing === null;
   const working = phase === "working";
-  const state: "idle" | "working" | "success" | "error" = working ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
+  const state: "idle" | "working" | "success" | "error" = working ? "working" : phase === "done" ? "success" : phase === "error" || phase === "hint" ? "error" : "idle";
   const laneNow: "device" | "cloud" = cloud.allowed && (cloud.remaining === null || cloud.remaining > 0) ? "cloud" : "device";
   const stageWord = s.tool.stages[Math.min(stage, s.tool.stages.length - 1)];
   // A full staged sentence under the spinner, so the wait reads as work in

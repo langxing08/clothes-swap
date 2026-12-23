@@ -91,7 +91,7 @@ async function retrieveSettledOrder(env, row) {
   if (Number.isFinite(amount) && amount > 0 && Number.isFinite(saved) && Math.abs(amount - saved) > 0.005) return false;
   try {
     await env.DB.prepare("UPDATE orders SET status = 'paid' WHERE id = ?1 AND status <> 'paid' AND status <> 'refunded'").bind(row.id).run();
-    if (row.google_sub && ["pack", "pro", "pro-annual", "studio", "studio-annual"].includes(String(row.plan))) {
+    if (row.google_sub && ["pack-40", "pack", "pro", "pro-annual", "studio", "studio-annual"].includes(String(row.plan))) {
       await env.DB
         .prepare("INSERT OR IGNORE INTO entitlements (subject, tier, order_id, created_at) VALUES (?1, ?2, ?3, ?4)")
         .bind(String(row.google_sub).slice(0, 128), String(row.plan), row.id, nowIso())
@@ -399,7 +399,7 @@ export async function handlePlan(request, env) {
   };
   const paid = Boolean(ent.plan);
   const limits =
-    ent.plan === "pack"
+    ent.plan === "pack-40" || ent.plan === "pack"
       ? { cloud_swaps: SWAPS_PER_PACK }
       : ent.plan
         ? { cloud_swaps_per_month: SWAPS_PER_MONTH[ent.plan] }
@@ -407,7 +407,7 @@ export async function handlePlan(request, env) {
   return json({
     tier: ent.plan || "free",
     cloud_uses_remaining: ent.left,
-    cloud_uses_per_month: ent.plan && ent.plan !== "pack" ? SWAPS_PER_MONTH[ent.plan] : 0,
+    cloud_uses_per_month: ent.plan && ent.plan !== "pack-40" && ent.plan !== "pack" ? SWAPS_PER_MONTH[ent.plan] : 0,
     paid,
     plan: ent.plan,
     cloud: {
@@ -472,7 +472,7 @@ export async function handleWebhook(request, env) {
       } catch { /* grant still tried below */ }
     }
     const tier = String(order.plan || meta.shipsite_plan || "");
-    if (["pack", "pro", "pro-annual"].includes(tier) && order.google_sub) {
+    if (["pack-40", "pro", "pro-annual", "studio", "studio-annual"].includes(tier) && order.google_sub) {
       try {
         await env.DB
           .prepare("INSERT OR IGNORE INTO entitlements (subject, tier, order_id, created_at) VALUES (?1, ?2, ?3, ?4)")
@@ -533,7 +533,7 @@ export async function handlePay(request, env, url, path) {
   if (path === "/pay/status" && method === "GET") return handleStatus(env);
   if (path === "/pay/checkout" && method === "POST") return handleCheckout(request, env, url);
   if (path === "/pay/return" && method === "GET") return handleReturn(request, env, url);
-  if (path === "/pay/portal" && method === "POST") return handlePortal(request, env, url);
+  if (path === "/pay/portal" && (method === "GET" || method === "POST")) return handlePortal(request, env, url);
   if (path === "/pay/webhook" && method === "POST") return handleWebhook(request, env);
   if (method === "GET") return payOrEventsGet(request);
   return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });

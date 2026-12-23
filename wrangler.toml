@@ -54,7 +54,7 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
-PAYMENT_PRODUCT_IDS = "{\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\"}"
+PAYMENT_PRODUCT_IDS = "{\"pack-40\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\",\"studio\":\"PROD_5cNKBeN8CpyZwRhpMwwwM5\",\"studio-annual\":\"PROD_7SbNRm1dkoiFmATiVKTDE8\"}"
 
 # QA data stays separate from production's: preview has its own database and bucket.
 [[env.preview.d1_databases]]
@@ -87,7 +87,7 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
-PAYMENT_PRODUCT_IDS = "{\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\"}"
+PAYMENT_PRODUCT_IDS = "{\"pack-40\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\",\"studio\":\"PROD_5cNKBeN8CpyZwRhpMwwwM5\",\"studio-annual\":\"PROD_7SbNRm1dkoiFmATiVKTDE8\"}"
 
 [[env.production.d1_databases]]
 binding = "DB"

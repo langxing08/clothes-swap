@@ -39,7 +39,7 @@ const PLAN_SPECS: Record<
 
 /** The checkout tier id each paid card's link charges (backend/pricing.mjs). */
 const PLAN_IDS: Record<string, string> = {
-  "40-Swap Pack": "pack",
+  "40-Swap Pack": "pack-40",
   Pro: "pro",
   "Pro yearly": "pro-annual",
   Studio: "studio",
@@ -82,6 +82,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
             periods={{ month: s.pricing.billingMonthly, year: s.pricing.billingYearly }}
             defaultPeriod="month"
           >
+            <p className="cs-paused-note">
+              <a href="/api/pay/portal" data-shipsite-billing-portal="">{s.pricing.managePlan}</a>
+            </p>
             {items.map((item) => {
               const dash = item.title.indexOf(" – ");
               const name = dash === -1 ? item.title : item.title.slice(0, dash);
@@ -117,12 +120,10 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                         {startCta.label}
                       </a>
                     ) : (
-                      // The cloud lane is opening soon (owner decision): each paid card keeps
-                      // its own plan's checkout link for the funnel, but nothing is on sale
-                      // yet, so the link carries the coming-soon state.
+                      // Each paid card keeps its own plan's checkout link:
+                      // the click goes straight to that plan's checkout.
                       <a
-                        aria-disabled="true"
-                        className="ss-secondary cs-plan-soon"
+                        className="ss-secondary"
                         data-product={PLAN_IDS[name] ?? ""}
                         data-shipsite-checkout=""
                         data-shipsite-cta=""
@@ -130,7 +131,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                         data-shipsite-offer={PLAN_IDS[name] ?? ""}
                         href={`/api/pay/checkout?plan=${PLAN_IDS[name] ?? name}`}
                       >
-                        {s.pricing.openSoon}
+                        {s.pricing.buyPlan}
                       </a>
                     )
                   }

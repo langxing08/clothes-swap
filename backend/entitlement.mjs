@@ -13,7 +13,7 @@ export const SWAPS_PER_PACK = 40;
 export const SWAPS_PER_MONTH = { pro: 50, "pro-annual": 50, studio: 140, "studio-annual": 140 };
 
 // The shape resolveEntitlement returns (a comment, not a type — this is .mjs):
-// { plan: "pro" | "pro-annual" | "pack" | null,
+// { plan: "pro" | "pro-annual" | "studio" | "studio-annual" | "pack-40" | null,
 //   left: number,                   // cloud swaps still allowed
 //   resets: "month" | "never" | null,
 //   charge: { kind: "monthly" | "pack", period: string } | null }
@@ -49,13 +49,13 @@ export async function resolveEntitlement(env, subject) {
   const pack = (await usageRow(env.DB, subject, "pack")) || { used: 0, pack_remaining: 0 };
   const monthlyUsed = Number(monthly.used || 0);
   const packUsed = Number(pack.used || 0);
-  const packs = tiers.filter((t) => t === "pack").length;
+  const packs = tiers.filter((t) => t === "pack-40" || t === "pack").length;
   const monthlyTier = tiers.find((t) => t === "studio" || t === "studio-annual" || t === "pro" || t === "pro-annual");
   if (monthlyTier) {
     return { plan: monthlyTier, left: Math.max(0, (SWAPS_PER_MONTH[monthlyTier] || 0) - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
   }
   if (packs > 0) {
-    return { plan: "pack", left: Math.max(0, packs * SWAPS_PER_PACK - packUsed), resets: "never", charge: { kind: "pack", period: "pack" } };
+    return { plan: "pack-40", left: Math.max(0, packs * SWAPS_PER_PACK - packUsed), resets: "never", charge: { kind: "pack", period: "pack" } };
   }
   return { plan: null, left: 0, resets: null, charge: null };
 }
@@ -76,13 +76,13 @@ export async function usageSummary(env, subject) {
 // authoritative counter; pack_remaining mirrors what is left (the contract's
 // column), so a reader never has to recompute it from entitlements.
 export async function consumeSwap(env, subject, plan) {
-  const isPack = plan === "pack";
+  const isPack = plan === "pack-40" || plan === "pack";
   const period = isPack ? "pack" : monthKey();
   const current = (await usageRow(env.DB, subject, period)) || { used: 0, pack_remaining: 0 };
   const used = Number(current.used || 0) + 1;
   let packRemaining = 0;
   if (isPack) {
-    const packs = (await tiersOf(env, subject)).filter((t) => t === "pack").length;
+    const packs = (await tiersOf(env, subject)).filter((t) => t === "pack-40" || t === "pack").length;
     packRemaining = Math.max(0, packs * SWAPS_PER_PACK - used);
   }
   await env.DB
@@ -104,14 +104,14 @@ export async function getUsageUsed(db, subject, period) {
 
 // A failed prediction must not charge the buyer: put the credit back.
 export async function refundSwap(env, subject, plan) {
-  const isPack = plan === "pack";
+  const isPack = plan === "pack-40" || plan === "pack";
   const period = isPack ? "pack" : monthKey();
   const current = await usageRow(env.DB, subject, period);
   if (!current) return;
   const used = Math.max(0, Number(current.used || 0) - 1);
   let packRemaining = 0;
   if (isPack) {
-    const packs = (await tiersOf(env, subject)).filter((t) => t === "pack").length;
+    const packs = (await tiersOf(env, subject)).filter((t) => t === "pack-40" || t === "pack").length;
     packRemaining = Math.max(0, packs * SWAPS_PER_PACK - used);
   }
   await env.DB

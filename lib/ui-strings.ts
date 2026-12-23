@@ -169,6 +169,8 @@ export const en = {
     pausedNote:
       "Buying is paused while payment setup finishes, the plans below show exactly what each tier includes, at the prices listed.",
     openSoon: "Cloud swaps open soon, not on sale yet",
+  buyPlan: "Get this plan",
+  managePlan: "Manage or cancel your subscription",
     billingMonthly: "Monthly",
     billingYearly: "Yearly (save 17%)",
     factsChecked: "Plan facts checked",

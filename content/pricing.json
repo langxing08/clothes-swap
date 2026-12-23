@@ -8,7 +8,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid plan buys cloud swaps, the higher-quality channel. Subscriptions renew monthly or yearly; the pack is a one-time purchase. The cloud lane opens soon — until it does, checkout stays closed and no card is charged.",
+      "body": "Every paid plan buys cloud swaps, the higher-quality channel. Subscriptions renew monthly or yearly; the pack is a one-time purchase. Checkout is open now; the cloud lane itself opens soon, and your purchased swaps wait on your balance until it does.",
       "items": [
         {
           "title": "Free – $0",
@@ -64,7 +64,7 @@
       "body": "Cards, Apple Pay and Google Pay through the site's own Waffo checkout.",
       "items": [
         "Prices in USD, tax included where it applies.",
-        "Subscriptions renew automatically; cancel in your account page any time.",
+        "Subscriptions renew automatically; cancel any time in the billing portal (Manage your subscription on this page).",
         "Every price on this page is the price the checkout charges."
       ]
     }
@@ -72,7 +72,7 @@
   "faq": [
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes. Cancel in your account page before the next billing date; the plan stays active until the period you already paid for ends. No cancellation fee."
+      "answer": "Yes. Cancel in the billing portal — open it with the Manage your subscription link on this page — before the next billing date; the plan stays active until the period you already paid for ends. No cancellation fee."
     },
     {
       "question": "Do the pack's swaps expire?",
@@ -96,17 +96,17 @@
         "description": "The paid cloud lane for Clothes Swap: subscriptions (Pro, Studio) and a one-time 40-Swap Pack, each buying cloud swaps rendered on the site's server.",
         "brand": { "@type": "Brand", "name": "Clothes Swap" },
         "offers": [
-          { "@type": "Offer", "name": "Pro", "price": "9.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
-          { "@type": "Offer", "name": "Pro yearly", "price": "90.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
-          { "@type": "Offer", "name": "Studio", "price": "19.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
-          { "@type": "Offer", "name": "Studio yearly", "price": "190.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" },
-          { "@type": "Offer", "name": "40-Swap Pack", "price": "9.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/PreOrder" }
+          { "@type": "Offer", "name": "Pro", "price": "9.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/InStock" },
+          { "@type": "Offer", "name": "Pro yearly", "price": "90.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/InStock" },
+          { "@type": "Offer", "name": "Studio", "price": "19.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/InStock" },
+          { "@type": "Offer", "name": "Studio yearly", "price": "190.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/InStock" },
+          { "@type": "Offer", "name": "40-Swap Pack", "price": "9.00", "priceCurrency": "USD", "url": "https://swaptryon.com/pricing/", "availability": "https://schema.org/InStock" }
         ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "Can I cancel a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cancel in your account page before the next billing date; the plan stays active until the period you already paid for ends. No cancellation fee." } },
+          { "@type": "Question", "name": "Can I cancel a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cancel in the billing portal — open it with the Manage your subscription link on this page — before the next billing date; the plan stays active until the period you already paid for ends. No cancellation fee." } },
           { "@type": "Question", "name": "Do the pack's swaps expire?", "acceptedAnswer": { "@type": "Answer", "text": "No. The 40-Swap Pack's swaps never expire — use them over one weekend or spread them across a season. A pack cannot be paused; each swap deducts one use." } },
           { "@type": "Question", "name": "What is the refund policy?", "acceptedAnswer": { "@type": "Answer", "text": "If a cloud swap fails on our side, it is returned to your balance first; if we cannot make the feature work for you at all, the unused balance is refunded within 14 days of purchase. See the refunds page for the details." } },
           { "@type": "Question", "name": "Who gets the $2.99 first month?", "acceptedAnswer": { "@type": "Answer", "text": "New customers only, on Pro. The offer applies once, to the first month; the checkout shows the regular $9 price from the second month on." } }

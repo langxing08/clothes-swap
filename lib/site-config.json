@@ -1100,7 +1100,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1302,5 +1301,6 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "swaptryon.com"
     }
-  }
+  },
+  "googleSiteVerification": "ilDoHhbJNGwfEGUDgGo0y6blfxTXS3H7kLjpyyQIdOg"
 }
