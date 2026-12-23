@@ -1,19 +1,21 @@
 // The paid cloud lane (backend contract):
 //   POST /api/swap/cloud    — signed-in buyers only; photos as data URIs to
-//                             Replicate; one credit per started prediction,
-//                             refunded when the prediction fails (失败不扣额度).
+//                             the OpenAI images API; one credit per completed
+//                             swap, refunded when it fails (失败不扣额度).
 //   GET  /api/swap/jobs/:id — the caller's own job only; anyone else's 404.
 //   GET  /api/swap/presets  — public preset metadata (probe-safe).
 // The anonymous daily allowance is 0: a visitor without a session answers
-// 401 sign_in_required. A missing owner key answers 503
-// replicate_not_connected. Over allowance: 429 quota_exceeded. Rate limit:
-// 10 per minute per visitor. Job rows (and the result pointer) expire after
-// 7 days; expired rows are purged as new jobs arrive.
+// 401 sign_in_required. A missing owner key answers 503 api_key_missing.
+// Over allowance: 429 quota_exceeded. Rate limit: 10 per minute per visitor.
+// Job rows (and the result pointer) expire after 7 days; expired rows are
+// purged as new jobs arrive. Generation is synchronous: the finished image
+// comes back in the POST response as a compressed-JPEG data URI stored in the
+// job row — the provider is never polled.
 
 import { errorJson, json, nowIso, randomId, rateLimit } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
 import { resolveEntitlement, consumeSwap, refundSwap } from "./entitlement.mjs";
-import { createPrediction, getPrediction, firstOutputUrl, replicateConnected } from "./replicate.mjs";
+import { createImageEdit, openaiConnected } from "./openai.mjs";
 import { scanPrompt } from "./content-safety.mjs";
 
 const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // one data URI per photo (~3 MB image)
@@ -81,8 +83,11 @@ export async function handleSwapCloudPost(request, env) {
     }
   }
 
-  if (!replicateConnected(env)) {
-    return errorJson(503, { error: "replicate_not_connected", detail: "Cloud swaps are paused: the owner has not added REPLICATE_API_TOKEN yet." });
+  if (!openaiConnected(env)) {
+    return errorJson(503, {
+      error: "api_key_missing",
+      detail: "Cloud swaps are not connected yet: the owner has not added the image-API key, so this lane stays closed.",
+    });
   }
 
   if (!rateLimit(request, "swap-cloud", 10)) {
@@ -93,14 +98,13 @@ export async function handleSwapCloudPost(request, env) {
   if (!ent.plan || ent.left <= 0) {
     return errorJson(429, { error: "quota_exceeded", detail: "No cloud swaps left on your plan." });
   }
-
   const presetLabel = source === "preset" ? String(body?.preset || "").trim() : "";
   if (source === "preset" && (!presetLabel || presetLabel.length > 80)) {
     return errorJson(400, { error: "invalid_input", detail: "outfit_source preset needs a preset id." });
   }
 
   // Waffo content-safety gate: every generation path is scanned before any
-  // prediction is created. Block or review never reaches the provider and no
+  // provider call is made. Block or review never reaches the provider and no
   // credit is consumed (consumeSwap still runs only after the job is created).
   const scannedText =
     source === "description"
@@ -122,26 +126,31 @@ export async function handleSwapCloudPost(request, env) {
     });
   }
 
-  const input = {
-    image: person,
-    ...(reference ? { garment: reference } : {}),
-    ...(prompt ? { prompt } : {}),
-    ...(presetLabel ? { prompt: PRESETS.find((p) => p.id === presetLabel)?.label || presetLabel } : {}),
-  };
+  const promptText = prompt
+    ? `Dress the person in the photo in: ${prompt}. Keep the person's face, pose and background unchanged.`
+    : reference
+      ? "Dress the person in the first photo in the garment from the second photo. Keep the person's face, pose and background unchanged."
+      : `Dress the person in the photo in: ${PRESETS.find((p) => p.id === presetLabel)?.label || presetLabel}. Keep the person's face, pose and background unchanged.`;
 
-  let prediction;
+  // Synchronous generation: the image either comes back finished (job row
+  // recorded as succeeded, then the credit consumed) or nothing happened and
+  // nothing is charged.
+  let imageB64;
   try {
-    prediction = await createPrediction(env, input);
+    imageB64 = await createImageEdit(env, { image: person, reference, prompt: promptText });
   } catch {
-    return errorJson(502, { error: "provider_failed", detail: "The swap provider did not accept the job; nothing was charged." });
+    return errorJson(502, { error: "provider_failed", detail: "The image service did not complete the swap; nothing was charged." });
   }
 
   const jobId = randomId("job");
   const expiresAt = new Date(Date.now() + JOB_TTL_MS).toISOString();
+  const resultUri = `data:image/jpeg;base64,${imageB64}`;
   try {
     await env.DB
-      .prepare("INSERT INTO swap_jobs (id, user_id, status, replicate_prediction_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
-      .bind(jobId, info.subject, "processing", String(prediction.id).slice(0, 120), nowIso(), expiresAt)
+      .prepare(
+        "INSERT INTO swap_jobs (id, user_id, status, provider_job_id, result_url, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)"
+      )
+      .bind(jobId, info.subject, "succeeded", null, resultUri, nowIso(), expiresAt)
       .run();
     await consumeSwap(env, info.subject, ent.plan);
   } catch {
@@ -149,7 +158,7 @@ export async function handleSwapCloudPost(request, env) {
   }
   await purgeExpiredJobs(env);
 
-  return json({ job_id: jobId, status: "processing", credits_remaining: Math.max(0, ent.left - 1) });
+  return json({ job_id: jobId, status: "succeeded", result_url: resultUri, credits_remaining: Math.max(0, ent.left - 1) });
 }
 
 export async function handleSwapJobGet(request, env, jobId) {
@@ -160,7 +169,7 @@ export async function handleSwapJobGet(request, env, jobId) {
   let row = null;
   try {
     row = await env.DB
-      .prepare("SELECT id, status, replicate_prediction_id, result_url, expires_at FROM swap_jobs WHERE id = ?1 AND user_id = ?2")
+      .prepare("SELECT id, status, provider_job_id, result_url, expires_at FROM swap_jobs WHERE id = ?1 AND user_id = ?2")
       .bind(String(jobId || "").slice(0, 80), info.subject)
       .first();
   } catch {
@@ -170,30 +179,19 @@ export async function handleSwapJobGet(request, env, jobId) {
 
   let status = String(row.status || "processing");
   let resultUrl = row.result_url || null;
-  if (status === "processing" && replicateConnected(env) && row.replicate_prediction_id) {
+
+  // Legacy rows from the retired asynchronous lane can never finish (the old
+  // provider is gone): settle them as failed and refund the credit.
+  if (status === "processing") {
     try {
-      const prediction = await getPrediction(env, row.replicate_prediction_id);
-      if (prediction.status === "succeeded") {
-        const outcome = firstOutputUrl(prediction);
-        if (outcome) {
-          status = "succeeded";
-          resultUrl = outcome;
-          await env.DB.prepare("UPDATE swap_jobs SET status = ?2, result_url = ?3 WHERE id = ?1").bind(row.id, "succeeded", outcome).run();
-        } else {
-          status = "failed";
-          await env.DB.prepare("UPDATE swap_jobs SET status = ?2 WHERE id = ?1").bind(row.id, "failed").run();
-          const ent = await resolveEntitlement(env, info.subject);
-          await refundSwap(env, info.subject, ent.plan);
-        }
-      } else if (prediction.status === "failed" || prediction.status === "canceled") {
-        status = "failed";
-        await env.DB.prepare("UPDATE swap_jobs SET status = ?2 WHERE id = ?1").bind(row.id, "failed").run();
-        const ent = await resolveEntitlement(env, info.subject);
-        await refundSwap(env, info.subject, ent.plan);
-      }
+      await env.DB.prepare("UPDATE swap_jobs SET status = ?2 WHERE id = ?1").bind(row.id, "failed").run();
+      const ent = await resolveEntitlement(env, info.subject);
+      await refundSwap(env, info.subject, ent.plan);
     } catch {
-      /* transient provider error: stay processing; the client polls again */
+      /* best effort */
     }
+    status = "failed";
+    resultUrl = null;
   }
 
   const payload = { job_id: row.id, status, expires_at: row.expires_at };

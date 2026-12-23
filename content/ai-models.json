@@ -1,7 +1,7 @@
 {
   "title": "AI Models and How Results Are Made — Clothes Swap",
-  "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and the CAT-VTON model through Replicate for the paid cloud lane, which is not yet enabled.",
-  "dateModified": "2026-12-20",
+  "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and OpenAI's gpt-image-1 image model for the paid cloud lane, which is not yet enabled.",
+  "dateModified": "2026-12-23",
   "h1": "AI Models and How Results Are Made",
   "heroText": "This page names the actual models behind Clothes Swap and states plainly where each one runs, what it does to your photo, and which parts are live today versus announced but not yet enabled.",
   "ctas": [],
@@ -13,13 +13,13 @@
     },
     {
       "id": "cloud-lane",
-      "title": "The paid cloud lane: CAT-VTON through Replicate",
-      "body": "The paid plans are planned to use CAT-VTON, a virtual try-on model, served through Replicate. That lane is coming soon and is not yet enabled: cloud generation is not currently available on this site, no checkout is offered, and nothing is charged. When the cloud lane opens it will send your photo and outfit to that model to produce a higher-fidelity result than on-device compositing can, and the content safety scan described in the acceptable use policy will run on every request before the model is called."
+      "title": "The paid cloud lane: an OpenAI image model",
+      "body": "The paid plans are planned to use OpenAI's gpt-image-1 image model, served through OpenAI's API. That lane is coming soon and is not yet enabled: cloud generation is not currently available on this site, no checkout is offered, and nothing is charged. When the cloud lane opens it will send your photo and outfit to that model to produce a higher-fidelity result than on-device compositing can, and the content safety scan described in the acceptable use policy will run on every request before the model is called."
     },
     {
       "id": "what-this-means",
       "title": "What this means for your result",
-      "body": "Because the free lane is segmentation plus compositing rather than a generative model, its strength is speed, privacy and a result that keeps your own pose and background exactly; its limit is that the garment is painted rather than re-draped, so fine fabric physics differ from a full try-on model. The paid cloud lane exists to close that gap with CAT-VTON, and this page will be updated the day it is switched on."
+      "body": "Because the free lane is segmentation plus compositing rather than a generative model, its strength is speed, privacy and a result that keeps your own pose and background exactly; its limit is that the garment is painted rather than re-draped, so fine fabric physics differ from a full try-on model. The paid cloud lane exists to close that gap with OpenAI's gpt-image-1 image model, and this page will be updated the day it is switched on."
     }
   ],
   "schema": {
