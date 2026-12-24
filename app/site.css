@@ -229,7 +229,7 @@
     align-items: center;
   }
   .cs-outfit > .cs-field:first-child > .cs-field-label,
-  .cs-outfit > .cs-field:first-child > .cs-select {
+  .cs-outfit > .cs-field:first-child > .cs-segmented {
     grid-row: 1;
   }
   .cs-outfit > .cs-field:first-child > .cs-hint {
@@ -358,8 +358,8 @@
   opacity: 0;
 }
 .cs-drop-thumb {
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 88px;
   object-fit: cover;
   border-radius: 10px;
   border: 1.5px solid var(--line-strong);
@@ -371,7 +371,7 @@
    group's pill, and the description field under them. */
 .cs-presets {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 /* Each group is a transparent wrapper: label and row join the grid. */
@@ -383,9 +383,9 @@
    keeps to the first screen. */
 @container ss-tool (min-width: 640px) {
   .cs-presets {
-    grid-template-columns: max-content 1fr;
-    column-gap: 16px;
-    align-items: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 8px;
+    align-items: stretch;
   }
 }
 .cs-presets .cs-group-label {
@@ -421,19 +421,19 @@
   font-weight: 700;
 }
 .cs-preset-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  gap: 8px;
 }
 .cs-preset {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
+  gap: 4px 6px;
   min-height: 44px;
-  padding: 4px 14px;
-  border-radius: 999px;
+  padding: 8px 12px;
+  border-radius: 12px;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--text);
@@ -441,8 +441,25 @@
   font-size: var(--step--1);
   font-weight: 600;
   cursor: pointer;
-  text-align: center;
+  text-align: left;
   transition: background 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+.cs-preset-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cs-preset-swatch {
+  display: inline-flex;
+  gap: 4px;
+  flex-basis: 100%;
+  padding-left: 2px;
+}
+.cs-preset-swatch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: inline-block;
 }
 .cs-preset:hover {
   background: var(--surface-alt);
@@ -469,6 +486,89 @@
   background: var(--surface-alt);
   color: var(--accent);
   border-color: var(--accent);
+}
+/* The preset/source radios stay real radios for keyboards and assistive
+   tech; the card or segment carries the look, the radio covers it invisibly
+   and stays focusable. */
+.cs-preset-input,
+.cs-seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.cs-preset:has(.cs-preset-input:focus-visible),
+.cs-seg:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Outfit source as a segmented control of native radios. */
+.cs-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+.cs-seg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--text-quiet);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease-out, color 140ms ease-out;
+}
+.cs-seg:hover {
+  color: var(--text);
+}
+.cs-seg.cs-seg-on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* The tool pane reads as two numbered stages: photos, then outfit choice. */
+.cs-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs, 10px);
+}
+.cs-step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--step-0, 1rem);
+  font-weight: 700;
+  color: var(--text);
+}
+.cs-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+/* A field that is not relevant right now (the free-text description while
+   another source is active) leaves the flow without being unmounted, so a
+   half-typed description survives. */
+.cs-field[hidden] {
+  display: none;
 }
 /* Pressed feedback on the filled primary action: a short settle, not a hover
    dependency (works on touch). */
@@ -553,7 +653,7 @@ button.ss-choose:hover {
   }
   .cs-preset {
     min-height: 44px;
-    padding: 2px 12px;
+    padding: 8px 10px;
   }
   .cs-preset-garment {
     min-height: 44px;
@@ -821,7 +921,11 @@ button.ss-choose:hover {
 .cs-result-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2xs-xs);
+  gap: var(--space-3xs-2xs, 8px);
+}
+.cs-result-actions .ss-primary {
+  flex: 1 1 100%;
+  min-height: 48px;
 }
 .cs-result-actions .ss-secondary {
   min-height: 48px;
@@ -1211,6 +1315,7 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 
 /* The one primary action spans its column. */
 .cs-run { width: 100%; min-height: 48px; font-size: 1.06rem; }
+.cs-run:hover:not([aria-disabled="true"]) { filter: brightness(1.06); }
 .cs-filebtn { min-height: 44px; }
 
 /* Result: the wipe frame gets the mirror arch; the error box does not. */

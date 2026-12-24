@@ -32,6 +32,7 @@ export const en = {
     refDropText: "Drop a garment photo here, or",
     refSampleAction: "Use the sample garment",
     usageHint: "Upload a person photo and, if you have one, a garment photo — or pick a preset below — then press Swap outfit. It runs on your device.",
+    stepPhotos: "Photos",
     personExamplesLabel: "Or try an example photo",
     refExamplesLabel: "Or use an example garment",
     personExampleAlt: "Example photo — click to load it",

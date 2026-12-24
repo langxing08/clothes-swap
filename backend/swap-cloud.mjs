@@ -1,19 +1,19 @@
 // The paid cloud lane (backend contract):
 //   POST /api/swap/cloud    — signed-in buyers only; photos as data URIs to
-//                             Replicate; one credit per started prediction,
-//                             refunded when the prediction fails (失败不扣额度).
+//                             the provider (api.openai.com); one credit per
+//                             started swap, refunded when it fails (失败不扣额度).
 //   GET  /api/swap/jobs/:id — the caller's own job only; anyone else's 404.
 //   GET  /api/swap/presets  — public preset metadata (probe-safe).
 // The anonymous daily allowance is 0: a visitor without a session answers
 // 401 sign_in_required. A missing owner key answers 503
-// replicate_not_connected. Over allowance: 429 quota_exceeded. Rate limit:
+// api_key_missing. Over allowance: 429 quota_exceeded. Rate limit:
 // 10 per minute per visitor. Job rows (and the result pointer) expire after
 // 7 days; expired rows are purged as new jobs arrive.
 
 import { errorJson, json, nowIso, randomId, rateLimit } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
 import { resolveEntitlement, consumeSwap, refundSwap } from "./entitlement.mjs";
-import { createPrediction, getPrediction, firstOutputUrl, replicateConnected } from "./replicate.mjs";
+import { createPrediction, getPrediction, firstOutputUrl, openaiConnected } from "./openai.mjs";
 import { scanPrompt } from "./content-safety.mjs";
 
 const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // one data URI per photo (~3 MB image)
@@ -81,8 +81,8 @@ export async function handleSwapCloudPost(request, env) {
     }
   }
 
-  if (!replicateConnected(env)) {
-    return errorJson(503, { error: "replicate_not_connected", detail: "Cloud swaps are paused: the owner has not added REPLICATE_API_TOKEN yet." });
+  if (!openaiConnected(env)) {
+    return errorJson(503, { error: "api_key_missing", detail: "Cloud swaps are paused: the owner has not added LLM_API_KEY yet." });
   }
 
   if (!rateLimit(request, "swap-cloud", 10)) {
@@ -135,13 +135,15 @@ export async function handleSwapCloudPost(request, env) {
   } catch {
     return errorJson(502, { error: "provider_failed", detail: "The swap provider did not accept the job; nothing was charged." });
   }
+  const outcome = firstOutputUrl(prediction);
+  const done = prediction.status === "succeeded" && Boolean(outcome);
 
   const jobId = randomId("job");
   const expiresAt = new Date(Date.now() + JOB_TTL_MS).toISOString();
   try {
     await env.DB
-      .prepare("INSERT INTO swap_jobs (id, user_id, status, replicate_prediction_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
-      .bind(jobId, info.subject, "processing", String(prediction.id).slice(0, 120), nowIso(), expiresAt)
+      .prepare("INSERT INTO swap_jobs (id, user_id, status, provider_job_id, result_url, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")
+      .bind(jobId, info.subject, done ? "succeeded" : "processing", String(prediction.id).slice(0, 120), done ? outcome : null, nowIso(), expiresAt)
       .run();
     await consumeSwap(env, info.subject, ent.plan);
   } catch {
@@ -149,7 +151,7 @@ export async function handleSwapCloudPost(request, env) {
   }
   await purgeExpiredJobs(env);
 
-  return json({ job_id: jobId, status: "processing", credits_remaining: Math.max(0, ent.left - 1) });
+  return json({ job_id: jobId, status: done ? "succeeded" : "processing", credits_remaining: Math.max(0, ent.left - 1) });
 }
 
 export async function handleSwapJobGet(request, env, jobId) {
@@ -160,7 +162,7 @@ export async function handleSwapJobGet(request, env, jobId) {
   let row = null;
   try {
     row = await env.DB
-      .prepare("SELECT id, status, replicate_prediction_id, result_url, expires_at FROM swap_jobs WHERE id = ?1 AND user_id = ?2")
+      .prepare("SELECT id, status, provider_job_id, result_url, expires_at FROM swap_jobs WHERE id = ?1 AND user_id = ?2")
       .bind(String(jobId || "").slice(0, 80), info.subject)
       .first();
   } catch {
@@ -170,9 +172,9 @@ export async function handleSwapJobGet(request, env, jobId) {
 
   let status = String(row.status || "processing");
   let resultUrl = row.result_url || null;
-  if (status === "processing" && replicateConnected(env) && row.replicate_prediction_id) {
+  if (status === "processing" && openaiConnected(env) && row.provider_job_id) {
     try {
-      const prediction = await getPrediction(env, row.replicate_prediction_id);
+      const prediction = await getPrediction(env, row.provider_job_id);
       if (prediction.status === "succeeded") {
         const outcome = firstOutputUrl(prediction);
         if (outcome) {

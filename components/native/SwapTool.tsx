@@ -35,6 +35,10 @@ const STAGE_BASE = [4, 18, 45, 64, 92];
 const STAGE_SPAN = [12, 25, 17, 26, 7];
 const CLOUD_SECONDS = 60; // the contract's "about a minute" for a cloud swap
 
+const PRESET_KEYS = Object.keys(PRESET_OUTFITS);
+const rgbCss = (rgb: readonly [number, number, number]): string =>
+  `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+
 function fill(pattern: string, vars: Record<string, string>): string {
   return Object.keys(vars).reduce((acc, key) => acc.split(`{${key}}`).join(vars[key]), pattern);
 }
@@ -556,6 +560,11 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const inputPane = (
     <div className="cs-inputs">
+      <section className="cs-step">
+      <h3 className="cs-step-head">
+        <span aria-hidden="true" className="cs-step-num">1</span>
+        {s.tool.stepPhotos}
+      </h3>
       <div className="cs-upload-row">
       <div
         className="cs-field"
@@ -637,55 +646,71 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       </div>
       </div>
       <p className="cs-hint cs-usage-hint">{s.tool.usageHint}</p>
-      <div aria-label={s.tool.outfitGroupLabel} className="cs-outfit" role="group">
+      </section>
+      <section className="cs-step">
+      <h3 className="cs-step-head" id="cs-outfit-step">
+        <span aria-hidden="true" className="cs-step-num">2</span>
+        {s.tool.outfitGroupLabel}
+      </h3>
+      <div aria-labelledby="cs-outfit-step" className="cs-outfit" role="group">
         <div className="cs-field">
-          <label className="cs-field-label" htmlFor="cs-source">{s.tool.sourceLabel}</label>
-          <select
-            className="cs-select"
-            data-tool-input="outfitsource"
-            id="cs-source"
-            name="outfitsource"
-            value={source}
-            onChange={(e) => {
-              setSource(e.target.value as Source);
-              setSourceTouched(true);
-            }}
-          >
-            <option value="preset">{s.tool.sources.preset}</option>
-            <option value="reference">{s.tool.sources.reference}</option>
-            <option value="description">{s.tool.sources.description}</option>
-          </select>
+          <span className="cs-field-label" id="cs-source-label">{s.tool.sourceLabel}</span>
+          <div aria-labelledby="cs-source-label" className="cs-segmented" data-tool-input="outfitsource" role="radiogroup">
+            {(["preset", "reference", "description"] as const).map((key) => (
+              <label className={`cs-seg${source === key ? " cs-seg-on" : ""}`} data-tool-value={key} key={key}>
+                <input
+                  checked={source === key}
+                  name="outfitsource"
+                  type="radio"
+                  value={key}
+                  onChange={() => {
+                    setSource(key);
+                    setSourceTouched(true);
+                  }}
+                />
+                <span aria-hidden="true">{s.tool.sources[key]}</span>
+              </label>
+            ))}
+          </div>
           <span className="cs-hint">
             {source === "preset" ? s.tool.sourcePresetNote : source === "reference" ? s.tool.sourceReferenceNote : s.tool.sourceDescriptionNote}
           </span>
         </div>
         <div className="cs-field">
           <span className="cs-field-label" id="cs-preset-label">{s.tool.presetLabel}</span>
-          <div aria-labelledby="cs-preset-label" className="cs-presets cs-preset-row" data-tool-input="presetoutfit" role="group">
-            {(["leather", "dress", "suit"] as const).map((key) => {
+          <div aria-labelledby="cs-preset-label" className="cs-presets cs-preset-row" data-tool-input="presetoutfit" role="radiogroup">
+            {PRESET_KEYS.map((key) => {
               const on = preset === key;
+              const outfit = PRESET_OUTFITS[key];
+              const swatches = [outfit.spec.top, outfit.spec.bottom].flatMap((fabric) => (fabric ? [rgbCss(fabric.rgb)] : []));
               return (
-                <button
-                  aria-pressed={on}
-                  className={`cs-preset${on ? " cs-preset-on" : ""}`}
-                  data-tool-value={key}
-                  key={key}
-                  type="button"
-                  onClick={() => {
-                    setPreset(key);
-                    setSource("preset");
-                    setSourceTouched(true);
-                  }}
-                >
+                <label className={`cs-preset${on ? " cs-preset-on" : ""}`} data-tool-value={key} key={key}>
+                  <input
+                    checked={on}
+                    className="cs-preset-input"
+                    name="presetoutfit"
+                    type="radio"
+                    value={outfit.label}
+                    onChange={() => {
+                      setPreset(key);
+                      setSource("preset");
+                      setSourceTouched(true);
+                    }}
+                  />
                   <span aria-hidden="true" className="cs-preset-check">✓</span>
-                  {s.tool.presets[key]}
-                </button>
+                  <span className="cs-preset-name">{s.tool.presets[key as keyof typeof s.tool.presets]}</span>
+                  <span aria-hidden="true" className="cs-preset-swatch">
+                    {swatches.map((swatch, at) => (
+                      <i key={at} style={{ background: swatch }} />
+                    ))}
+                  </span>
+                </label>
               );
             })}
           </div>
           <span aria-live="polite" className="cs-hint">{s.tool.presetHints[preset as keyof typeof s.tool.presetHints]}</span>
         </div>
-        <div className="cs-field">
+        <div className="cs-field" hidden={active !== "description"}>
           <label className="cs-field-label" htmlFor="cs-description">{s.tool.descriptionLabel}</label>
           <textarea
             ref={descRef}
@@ -707,6 +732,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           <span className="cs-hint">{s.tool.descriptionHint}</span>
         </div>
       </div>
+      </section>
       <PrimaryAction
         aria-disabled={!ready}
         className="cs-run"
@@ -778,7 +804,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           ) : null}
           <div className="cs-result-actions">
             <a
-              className="ss-secondary"
+              className="ss-primary"
               data-shipsite-export="png"
               download="clothes-swap.png"
               href={resultUrl}
