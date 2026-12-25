@@ -50,7 +50,7 @@
     {
       "id": "moderation",
       "title": "Moderation and review",
-      "body": "Clothes Swap moderates in proportion to how it actually works. The free lane runs entirely on your device: the processing happens locally in your browser and nothing you upload leaves it, so the main safeguards are the tool's own guardrails plus the standards in this policy, which the terms of service make binding on every use. When paid cloud generation opens, every request will pass an automated prompt and content safety scan before any generation runs, and a request the scan refuses is not generated. Content that is flagged by a scan or reported by a visitor enters human review by the site's owner, and the generation pipeline itself is audited on a repeated sampling basis to confirm the safeguards hold."
+      "body": "Clothes Swap moderates in proportion to how it actually works. The free lane runs entirely on your device: the processing happens locally in your browser and nothing you upload leaves it, so the main safeguards are the tool's own guardrails plus the standards in this policy, which the [terms of service](/terms/) make binding on every use. When paid cloud generation opens, every request will pass an automated prompt and content safety scan before any generation runs, and a request the scan refuses is not generated. Content that is flagged by a scan or reported by a visitor enters human review by the site's owner, and the generation pipeline itself is audited on a repeated sampling basis to confirm the safeguards hold."
     },
     {
       "id": "violations",
