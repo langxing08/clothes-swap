@@ -215,11 +215,21 @@
 @container ss-tool (min-width: 640px) {
   .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap {
     flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: flex-start;
     text-align: left;
     gap: var(--space-2xs-xs, 14px);
     min-height: 0;
     padding-block: var(--space-3xs-2xs, 10px);
+  }
+  /* The words keep a readable column of their own: as a plain flex item their
+     only floor is one wrapped glyph (the kit's overflow-wrap: anywhere), so a
+     long sample caption was crushed to ~15px wide while the 11rem-wide button
+     held its line. With a 16rem basis the button wraps below instead. */
+  .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap > .cs-drop-text {
+    flex: 1 1 16rem;
+    min-width: 12ch;
   }
   .cs-outfit > .cs-field:first-child {
     display: grid;
@@ -358,6 +368,7 @@
   opacity: 0;
 }
 .cs-drop-thumb {
+  flex: none;
   width: 88px;
   height: 88px;
   object-fit: cover;
