@@ -175,3 +175,37 @@ export function DeviceCloudTable() {
     </table>
   );
 }
+
+/** The acceptable-use page's zero-tolerance facts, drawn as a table (QA: over
+    three screens of plain text below the first with nothing to land on). The
+    same four uses the section states, one row each — no new facts. */
+export function ZeroToleranceTable() {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Zero-tolerance use</th>
+          <th scope="col">What it gets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Child sexual abuse material (CSAM)</th>
+          <td>Immediate, permanent action</td>
+        </tr>
+        <tr>
+          <th scope="row">Terrorist content</th>
+          <td>Immediate, permanent action</td>
+        </tr>
+        <tr>
+          <th scope="row">Instructions for weapons of mass destruction</th>
+          <td>Immediate, permanent action</td>
+        </tr>
+        <tr>
+          <th scope="row">Deepfakes of real individuals (whether or not the person depicted consents)</th>
+          <td>Immediate, permanent action</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}

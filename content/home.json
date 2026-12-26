@@ -19,12 +19,12 @@
   ],
   "sections": [
     {
-      "body": "AI clothes swap replaces the outfit in a photo with another look — a preset, a garment photo or a written description — while the person, pose and background stay untouched. Clothes Swap runs that whole job inside your browser: upload a photo, press Swap outfit, download the result — no account, no upload of your picture.",
+      "body": "AI clothes swap replaces the outfit in a photo with another look — a preset, a garment photo or a written description — while the person, pose and background stay untouched. Clothes Swap runs that whole job inside your browser — no account, and your picture never uploads.",
       "id": "what-it-does",
       "title": "What AI clothes swap does"
     },
     {
-      "body": "A real run on this site, with the real numbers: the sample photo is already loaded and the preset \"Black leather jacket\" is on, so pressing Swap outfit starts straight away. The first swap fetches the on-device model — Google MediaPipe's selfie_multiclass_256x256.tflite, about 16 MB, once — and on a recent device the swap finishes in about half a minute. The download is a free watermarked 720px preview (sign in to download); full-size HD without the watermark belongs to the paid cloud tiers, which open soon.",
+      "body": "A real run on this site, with the real numbers: the sample photo is already loaded and the preset \"Black leather jacket\" is on, so pressing Swap outfit starts straight away. The first swap fetches the on-device model — Google MediaPipe's selfie_multiclass_256x256.tflite, about 16 MB, once — and on a recent device the swap finishes in about half a minute. The download is a free watermarked 720px preview (sign in to download).",
       "id": "measured-example",
       "title": "A measured example: the sample photo, the preset, the real wait, the real download"
     },
@@ -39,7 +39,7 @@
       "title": "Where it beats cloud tools"
     },
     {
-      "body": "That is the whole promise: upload a photo, choose the outfit, download the result. Scroll back to the [swap tool](#swap-tool) and try your first AI clothes swap now.",
+      "body": "The tool above is the whole product. Scroll back to the [swap tool](#swap-tool) and try your first AI clothes swap now.",
       "id": "back-to-tool",
       "title": "Ready when you are"
     },
@@ -68,8 +68,30 @@
       "title": "How AI clothes swap works on your device"
     },
     {
-      "body": "A full run, start to finish: open the page and the sample photo is already loaded, so no upload is needed. Pick the preset \"Black leather jacket\", press Swap outfit, and about half a minute later you get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare, and a free watermarked 720px preview download (sign in to download it). Swapping in a written look instead, like \"a light, airy summer dress\", changes only the outfit, never the face or the pose.",
+      "body": "A full run, start to finish:",
       "id": "worked-example",
+      "steps": [
+        {
+          "title": "Open the page",
+          "body": "The sample photo is already loaded, so no upload is needed."
+        },
+        {
+          "title": "Pick the preset",
+          "body": "Choose \"Black leather jacket\" and press Swap outfit."
+        },
+        {
+          "title": "Wait about half a minute",
+          "body": "You get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare."
+        },
+        {
+          "title": "Download the result",
+          "body": "A free watermarked 720px preview download (sign in to download it)."
+        },
+        {
+          "title": "Or swap a written look instead",
+          "body": "A description like \"a light, airy summer dress\" changes only the outfit, never the face or the pose."
+        }
+      ],
       "title": "A complete example: sample photo to leather-jacket result"
     },
     {

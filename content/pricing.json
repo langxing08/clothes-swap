@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan sells cloud uses; nothing else is sold. Cloud HD downloads open soon — checkout opens with them. Cancel anytime once buying starts.",
+      "body": "Every plan sells cloud uses; nothing else is sold. Cloud HD downloads open with checkout. Cancel anytime once buying starts.",
       "items": [
         {
           "title": "Free",
@@ -26,11 +26,11 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly. Cloud HD downloads open soon."
+          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly — the same 13 cloud uses every month, billed once for the year."
         },
         {
           "title": "Credit pack",
-          "body": "$2.99 once. 3 cloud uses that never expire. Pay once, nothing to renew. Cloud HD downloads open soon."
+          "body": "$2.99 once. 3 cloud uses that never expire. Pay once, nothing to renew — no subscription to cancel."
         }
       ]
     },
@@ -65,7 +65,7 @@
               "$5 / month",
               "13 / month",
               "Renews monthly",
-              "Regular use without the wait — cloud HD downloads open soon"
+              "Regular use — the swap runs on a server instead of waiting on your device"
             ],
             "status": "working",
             "recordKey": "tier-pro"
@@ -76,7 +76,7 @@
               "$50 / year ($4.17 / month)",
               "13 / month",
               "Renews yearly",
-              "Saving two months — cloud HD downloads open soon"
+              "Saving two months of monthly pricing"
             ],
             "status": "working",
             "recordKey": "tier-pro-annual"
@@ -87,7 +87,7 @@
               "$2.99 once",
               "3, never expire",
               "One-time",
-              "Occasional cloud results — cloud HD downloads open soon"
+              "Occasional cloud results — 3 uses that never expire"
             ],
             "status": "working",
             "recordKey": "tier-pack"

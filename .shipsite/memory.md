@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-26 · 在验证商业机会之前先不接入付费API；当务之急是把工具区做完善（7名用户因工具问题未能完成任务而流失） — owner's words: "咱之前聊过很多次了，在验证商业机会之前，先不接入付费API。你现在当务之急是把工具区做完善，我看了下线上用户数据，7个用户都是因为工具有问题导致没能完成任务才离开的" — why: 站长 2026-12-26 明确调转优先级：工具可用性优先于商业化接线 (from dijiang:turn_aa14d134c2494e6a890f)
 - 2026-12-22 · 长期规则：商业机会验证成功之前，站点不接入、不调用任何付费 API（含付费生成通道与收款开闸）；验证达标后先摆数据、由站长拍板再评估接入 — owner's words: "之前讨论过，在验证完商业机会之前，不要调用付费api。如果商业机会验证成功，再调用付费api" — why: 站长再次重申的节奏：先用免费档跑流量验证商业价值，达标后再评估接付费 API (from dijiang:turn_be4d45e1d7f94e6aa170)
 - 2026-12-21 · 商业节奏：前期不接任何付费生成 API（Replicate 不绑、云端档不上），先跑免费档验证商业价值，达标后再评估是否接付费 API；站点保持云端「即将开放」标法 — owner's words: "之前已经说过了，前期先不接付费api，待验证商业价值后再评估是否接付费api" — why: 站长重申商业化节奏，避免任何一侧提前把云端付费生成或收款对访客放开 (from dijiang:turn_000583f95a324435a054)
 - 2026-12-20 · Clothes Swap 转化漏斗规则（站长拍板）：免费=水印+非高清，付费=高清+无水印；首次下载即强制登录；真实性底线与成本护栏（免费层零成本、日上限、去重、失败不扣费）不动。 — owner's words: "改成第一次生成免费，但第一次下载就要强制登录（不再是第二次起）；免费和付费的感知差异改为：免费版带水印+非高清，付费版高清+无水印+优先队列。成本护栏和真实性底线仍守住。" — why: 站长两轮明确拍板的漏斗方向，后续方案与实施都以此为准。 (from dijiang:turn_4f1e2553c4fc44fc880b)

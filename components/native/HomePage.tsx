@@ -65,7 +65,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <ul className="cs-trust cs-trust-hero">
               <li>Free on your device — no account</li>
               <li>Your photo never leaves your browser</li>
-              <li>Free result: watermarked 720px preview — HD with the paid cloud tiers, which open soon</li>
+              <li>Free result: watermarked 720px preview</li>
             </ul>
             <p className="cs-hero-audience">{content.heroAudience}</p>
           </div>
