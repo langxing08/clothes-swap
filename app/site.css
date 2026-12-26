@@ -528,6 +528,41 @@ button.ss-choose {
 button.ss-choose:hover {
   border-color: var(--accent);
 }
+/* The two "Use the sample …" actions beside the inputs are quiet links, not a
+   second button beside the primary: underlined text on a 24px tap target, no
+   fill or border (post-launch item 1). "Start over" and the rest of the
+   in-tool buttons keep the text-button box above. */
+button.ss-choose.cs-quiet {
+  min-height: 24px;
+  padding-block: 0;
+  padding-inline: 0;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+button.ss-choose.cs-quiet:hover {
+  color: var(--accent);
+}
+/* Table row-header cells keep their label on one line: "The download" wrapped
+   in a 145px column (post-launch review). The column grows to fit its longest
+   label; body cells still wrap. */
+table th[scope="row"] {
+  white-space: nowrap;
+}
+/* Same-level sections take their room from one token (frame.css does this
+   with `section + section { padding-block-start: 0 }`), but the inter-section
+   link paragraph between the last content section and the FAQ breaks that
+   adjacency, so the FAQ stacked a full --ss-section start padding on top of
+   the paragraph and its own gap doubled (post-launch item 4: 167px vs the
+   72px median). The paragraph sits inside the pair's shared token: no margin
+   of its own, and the section after it keeps the previous section's bottom
+   padding as its room, exactly like two directly adjacent sections. */
+p.cs-checked.cs-related {
+  margin-block: 0;
+}
+.ss-section:not(.ss-band) + p.cs-checked.cs-related + .ss-section:not(.ss-band) {
+  padding-block-start: 0;
+}
 
 .cs-preset-input {
   position: absolute;

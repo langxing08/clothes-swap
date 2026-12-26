@@ -3,6 +3,7 @@
 // FAQ when the copy has one, and the one closing action back to the tool.
 import { Closing, Faq, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
+import { ZeroToleranceTable } from "./HomeFigures";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
@@ -25,6 +26,7 @@ export function LegalPage({ route, content, config }: NativeRouteProps) {
           return (
             <Section key={section.id} id={section.id} title={section.title}>
               {section.body}
+              {section.id === "zero-tolerance" ? <ZeroToleranceTable /> : null}
               {items.length ? <Points items={items} /> : null}
             </Section>
           );

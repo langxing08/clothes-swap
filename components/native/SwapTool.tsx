@@ -558,7 +558,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : s.tool.dropText}</span>
           </Dropzone>
         <span className="cs-hint">{personFile ? personFile.name : s.tool.photoHint}</span>
-        <button className="ss-choose" type="button" onClick={useSample}>
+        <button className="ss-choose cs-quiet" type="button" onClick={useSample}>
           {s.tool.sampleAction}
         </button>
       </div>
@@ -597,7 +597,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             <span className="cs-drop-text">{refFile ? refFile.name : s.tool.refDropText}</span>
           </Dropzone>
         <span className="cs-hint">{refFile ? refFile.name : s.tool.referenceHint}</span>
-        <button className="ss-choose" type="button" onClick={loadRefSample}>
+        <button className="ss-choose cs-quiet" type="button" onClick={loadRefSample}>
           {s.tool.refSampleAction}
         </button>
       </div>
