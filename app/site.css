@@ -577,10 +577,6 @@ button.ss-choose:hover {
   }
 }
 .cs-usage-hint { margin: 0; }
-.cs-hero-hint {
-  margin: 6px 0 14px;
-  text-wrap: pretty;
-}
 
 /* Sliders in the folded options: label, track, and the value as text.
    The value column hugs its short number instead of a fixed 64px, so the
