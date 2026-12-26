@@ -10,11 +10,10 @@
 // price.
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { Dropzone, PrimaryAction, ToolFrame, inline } from "../Layout";
 import { track, trackSeen } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
-import { OfferCard, WaitCompare, type PaywallOffer } from "../Paywall";
+import { WaitCompare, type PaywallOffer } from "../Paywall";
 import {
   PRESET_OUTFITS,
   extractReferenceFabric,
@@ -114,7 +113,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultDims, setResultDims] = useState<string | null>(null);
   const [caption, setCaption] = useState<string | null>(null);
-  const [split, setSplit] = useState(62);
   const [dragOver, setDragOver] = useState(false);
   const [refDragOver, setRefDragOver] = useState(false);
   const [cloud, setCloud] = useState<{ allowed: boolean; remaining: number | null }>({
@@ -220,34 +218,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const splitRafRef = useRef<number | null>(null);
-
   useEffect(() => () => {
     if (timerRef.current) window.clearInterval(timerRef.current);
-    if (splitRafRef.current) cancelAnimationFrame(splitRafRef.current);
   }, []);
-
-  // P32: when a result lands, the compare handle plays one short reveal
-  // (62% → 40% so the before and the swap sit side by side), exactly once,
-  // unless the visitor asked for reduced motion — then it sits still.
-  const revealCompare = () => {
-    if (splitRafRef.current) cancelAnimationFrame(splitRafRef.current);
-    const still =
-      typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (still) {
-      setSplit(40);
-      return;
-    }
-    const t0 = performance.now();
-    const dur = 900;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
-      const eased = 0.5 - Math.cos(Math.PI * p) / 2;
-      setSplit(Math.round(62 + (40 - 62) * eased));
-      splitRafRef.current = p < 1 ? requestAnimationFrame(step) : null;
-    };
-    splitRafRef.current = requestAnimationFrame(step);
-  };
 
   const activeSource: Source = description.trim() ? "description" : refFile ? "reference" : "preset";
   const active: Source = sourceTouched ? source : activeSource;
@@ -513,7 +486,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       setCaption(captionFor(activeNow, descNow, presetNow));
       setRemaining(left);
       if (left !== null) setCloud((c) => ({ ...c, remaining: left }));
-      revealCompare();
       setProgress(100);
       setPhase("done");
       track("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "success" });
@@ -547,12 +519,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       trackSeen("paywall_shown", { moment: "wait", where: "processing", sells: true });
     }
   }, [working, usedCloud, offer]);
-
-  useEffect(() => {
-    if (phase === "done" && !usedCloud && offer) {
-      trackSeen("paywall_shown", { moment: "result", where: "result", sells: true });
-    }
-  }, [phase, usedCloud, offer]);
 
   const inputPane = (
     <div className="cs-inputs">
@@ -752,25 +718,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       ) : null}
       {resultUrl ? (
         <>
-          <div className="cs-compare" style={{ "--split": `${split}%` } as CSSProperties}>
-            <img alt={s.tool.compareBefore} className="cs-compare-img" src={personUrl} />
-            <img alt={caption ?? s.tool.compareAfter} className="cs-compare-after" src={resultUrl} />
-            <div aria-hidden="true" className="cs-compare-line" />
-          </div>
-          <input
-            aria-label={s.tool.compareLabel}
-            aria-valuetext={fill(s.tool.compareReadout, { before: String(split), after: String(100 - split) })}
-            className="cs-compare-slider"
-            max={100}
-            min={0}
-            type="range"
-            value={split}
-            onChange={(e) => {
-              if (splitRafRef.current) cancelAnimationFrame(splitRafRef.current);
-              setSplit(Number(e.target.value));
-            }}
-          />
-          <p className="cs-readout">{fill(s.tool.compareReadout, { before: String(split), after: String(100 - split) })}</p>
+          <img alt={caption ?? s.tool.compareAfter} className="cs-result-img" src={resultUrl} />
           {caption ? <p className="cs-caption">{caption}</p> : null}
           {resultDims ? <p className="cs-dims">{resultDims}</p> : null}
           {usedCloud && remaining !== null ? (
@@ -778,7 +726,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
           ) : null}
           <div className="cs-result-actions">
             <a
-              className="ss-secondary"
+              className="ss-primary"
               data-shipsite-export="png"
               download="clothes-swap.png"
               href={resultUrl}
@@ -867,15 +815,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             />
           ) : null}
         </div>
-      ) : null}
-      {phase === "done" && !usedCloud && offer ? (
-        <OfferCard
-          bullets={s.tool.resultOfferBullets}
-          moment="result"
-          offer={offer}
-          title={s.tool.resultOfferTitle}
-          workaround={s.tool.resultWorkaround}
-        />
       ) : null}
     </div>
   );

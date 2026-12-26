@@ -215,11 +215,35 @@
 @container ss-tool (min-width: 640px) {
   .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: flex-start;
     text-align: left;
     gap: var(--space-2xs-xs, 14px);
     min-height: 0;
     padding-block: var(--space-3xs-2xs, 10px);
+  }
+  /* The hint line shares row 1 with the thumb and gets the leftover width;
+     the choose button wraps onto its own full-width row so a 285px column
+     can never squeeze the text to min-content (B1/B2/B3). */
+  .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap > .cs-drop-thumb {
+    align-self: flex-start;
+    margin-block-start: 2px;
+  }
+  .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap > .cs-drop-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: center;
+    font-size: var(--step--1);
+    line-height: 1.35;
+  }
+  .ss-hero-tool .cs-upload-row > .cs-field > .ss-drop.cs-drop-wrap > .ss-file {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+    /* Compact uploads: the frame's hero entry-control sizing (min 3.25rem,
+       step-1 type) is for the one big drop, not for two side-by-side small
+       ones — the button drops to the small-copy tier like its hint line. */
+    min-block-size: 2.5rem;
+    font-size: var(--step--1);
   }
   .cs-outfit > .cs-field:first-child {
     display: grid;
@@ -241,9 +265,6 @@
   flex-direction: column;
   flex: 1 1 auto;
   min-width: 0;
-}
-.cs-upload-row > .cs-field > .ss-drop {
-  flex: 1;
 }
 
 .cs-inputs {
@@ -350,6 +371,12 @@
 .cs-drop-text {
   font-weight: 600;
   color: var(--text);
+  /* break-word, not anywhere: the frame sets overflow-wrap:anywhere on
+     .ss-drop and it inherits, which lets a squeezed column collapse to
+     one character and stack the hint's letters (the 1256px bug). */
+  overflow-wrap: break-word;
+  min-inline-size: 0;
+  flex: 1 1 auto;
 }
 .ss-file input[type="file"] {
   position: absolute;
@@ -358,12 +385,13 @@
   opacity: 0;
 }
 .cs-drop-thumb {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   object-fit: cover;
   border-radius: 10px;
   border: 1.5px solid var(--line-strong);
   display: block;
+  flex: none;
 }
 
 /* The outfit picker: the comp's preset pills — real radio inputs styled
@@ -569,7 +597,7 @@ button.ss-choose:hover {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
-  align-items: stretch;
+  align-items: start;
 }
 @container ss-tool (min-width: 640px) {
   .cs-upload-row {
@@ -726,7 +754,7 @@ button.ss-choose:hover {
   overflow: hidden;
 }
 /* The comp's arch-top mirror frame wraps whatever the right column holds —
-   the empty state before a run, the comparison once the result is in. */
+   the empty state before a run, the result image once the run is in. */
 .cs-mirror > :first-child {
   border: 1.5px solid var(--accent);
   border-radius: var(--mirror-arch, 170px 170px 14px 14px);
@@ -736,67 +764,13 @@ button.ss-choose:hover {
   border: none;
   background: var(--surface-alt);
 }
-.cs-compare {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-.cs-compare-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* The result image: the run's after picture only — no comparison controls.
+   It fills the mirror frame at every width; object-fit keeps it clean. */
+.cs-result-img {
   display: block;
-}
-.cs-compare-after {
-  transition: clip-path 700ms ease;
-}
-.cs-compare-handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--accent);
-  transform: translateX(-50%);
-  transition: left 700ms ease;
-}
-.cs-compare-handle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-l);
-  background: var(--accent);
-  border: 3px solid var(--bg);
-}
-.cs-compare-tag {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  font-size: var(--step--1);
-  font-weight: 600;
-  background: rgb(24 33 29 / 0.88);
-  color: #f4f6ef;
-  padding: 3px 10px;
-  border-radius: var(--radius-l);
-}
-.cs-compare-tag-after {
-  left: auto;
-  right: 10px;
-}
-.cs-compare-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-2xs-xs);
-  align-items: center;
-}
-.cs-compare-row input[type="range"] {
   width: 100%;
-  accent-color: var(--accent);
+  object-fit: cover;
+  background: var(--surface-alt);
 }
 .cs-result-meta {
   display: flex;
@@ -818,6 +792,10 @@ button.ss-choose:hover {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2xs-xs);
+}
+.cs-result-actions .ss-primary {
+  min-height: 52px;
+  font-weight: 700;
 }
 .cs-result-actions .ss-secondary {
   min-height: 48px;
@@ -1172,8 +1150,13 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 
 /* The upload panel reads as a tone-step fill inside the tool card; drag-over
    answers in accent via .ss-drop.cs-drop-wrap[data-over] above (post-launch
-   item 2: the drag handlers sit on the photo field itself, no wrapper). */
-.cs-drop-wrap { height: 100%; }
+   item 2: the drag handlers sit on the photo field itself, no wrapper).
+   The wrap takes its content height — no full-lane stretch (B1). */
+.cs-drop-wrap { height: auto; }
+/* Compact uploads: the hero lane's full-height drop sizing stays out of the
+   way of the result (brief item 4). */
+.ss-hero-tool .ss-tool-part > .ss-drop.cs-drop-wrap { flex-grow: 0; }
+.ss-hero-tool .ss-drop.cs-drop-wrap { min-block-size: 0; }
 
 /* The outfit-source group and the folded options. */
 .cs-outfit,
@@ -1209,19 +1192,19 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 .cs-run { width: 100%; min-height: 48px; font-size: 1.06rem; }
 .cs-filebtn { min-height: 44px; }
 
-/* Result: the wipe frame gets the mirror arch; the error box does not. */
-.cs-mirror > .cs-compare,
+/* Result: the image gets the mirror arch; the error box does not. */
+.cs-mirror > .cs-result-img,
 .cs-mirror > .cs-mirror-empty { height: auto; }
-.cs-mirror > .cs-compare { aspect-ratio: 3 / 4; }
+.cs-mirror > .cs-result-img { aspect-ratio: 3 / 4; }
 /* Wide containers (post-launch review, the loop on one 900px screen):
    the result mirror takes a bounded height instead of the full 3:4 of its
-   column, so the result, its compare slider and its download actions stay
-   inside the first screen after a run. Narrow screens keep the full 3:4. */
+   column, so the result and its download actions stay inside the first
+   screen after a run. Narrow screens keep the full 3:4. */
 @container ss-tool (min-width: 880px) {
   .cs-mirror {
     gap: 10px;
   }
-  .cs-mirror > .cs-compare {
+  .cs-mirror > .cs-result-img {
     aspect-ratio: auto;
     height: min(56svh, 500px);
   }
@@ -1230,20 +1213,6 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
   border: 1px solid var(--line-soft, #e3e4de);
   border-radius: var(--radius-m, 12px);
 }
-.cs-compare-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  inset-inline-start: var(--split, 40%);
-  width: 2px;
-  transform: translateX(-1px);
-  background: var(--paper, #fff);
-  pointer-events: none;
-}
-.cs-compare-after { clip-path: inset(0 0 0 var(--split, 40%)); }
-.cs-compare-slider { width: 100%; min-height: 44px; accent-color: var(--accent, #5c6b4a); cursor: ew-resize; }
-.cs-readout { margin: 0; font-size: var(--step--1, 0.9rem); }
-
 /* Working state: the filling bar answers the wait. */
 .cs-working {
   display: flex;
@@ -1313,7 +1282,6 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-bar-run,
-  .cs-compare-after { transition: none; }
+  .cs-bar-run { transition: none; }
   .cs-spin { animation: none; }
 }
