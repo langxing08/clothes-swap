@@ -523,6 +523,82 @@ export function payOrEventsGet(request) {
   return wantsHtml(request) ? redirectToHome(request) : errorJson(405, { error: "method_not_allowed" });
 }
 
+// GET /api/pay/diag — layered self-check of the selling path, the go-live
+// acceptance the owner reads: 503 when the keys are missing, 403 when the key
+// pair is refused, product_not_found when a tier's product does not resolve.
+// Answers no secret value, only ids and names.
+async function resolveTierProduct(client, id) {
+  for (const q of ["onetimeProduct", "subscriptionProduct"]) {
+    try {
+      const res = await client.graphql.query({
+        query: `query($id: String!) { ${q}(id: $id) { id name } }`,
+        variables: { id },
+      });
+      const p = res && res.data && res.data[q];
+      if (p && p.id) return { found: true, name: String(p.name || "") || null };
+    } catch (err) {
+      if (/40[13]|unauthor|forbidden|permission/i.test(String((err && err.message) || err || ""))) throw err;
+    }
+  }
+  return { found: false, name: null };
+}
+
+export async function handleDiag(env) {
+  const { keysBound, mode, client } = waffoClient(env);
+  if (!keysBound) {
+    return errorJson(503, { ok: false, layer: "keys", error: "keys_missing", mode });
+  }
+  const storeId = String(env.WAFFO_STORE_ID || "");
+  if (!storeId) {
+    return errorJson(503, { ok: false, layer: "store", error: "store_not_configured", mode });
+  }
+  let store = null;
+  try {
+    const res = await client.graphql.query({
+      query: `query($s: String!) { store(id: $s) { id name status } }`,
+      variables: { s: storeId },
+    });
+    store = (res && res.data && res.data.store) || null;
+  } catch (err) {
+    const message = String((err && err.message) || err || "");
+    if (/40[13]|unauthor|forbidden|permission|auth/i.test(message)) {
+      return errorJson(403, { ok: false, layer: "store", error: "store_auth_failed", mode });
+    }
+    return errorJson(502, { ok: false, layer: "store", error: "store_unreachable", mode });
+  }
+  if (!store || !store.id) {
+    return errorJson(502, { ok: false, layer: "store", error: "store_not_found", mode });
+  }
+  const tiers = Object.keys(PLAN_PRICING).filter((t) => t !== "free");
+  const products = {};
+  const missing = [];
+  try {
+    for (const tier of tiers) {
+      const id = productForTier(env, tier);
+      if (!id) {
+        products[tier] = { id: null, found: false, error: "unmapped" };
+        missing.push(tier);
+        continue;
+      }
+      const p = await resolveTierProduct(client, id);
+      products[tier] = p.found ? { id, found: true, name: p.name } : { id, found: false, error: "product_not_found" };
+      if (!p.found) missing.push(tier);
+    }
+  } catch (err) {
+    return errorJson(403, { ok: false, layer: "products", error: "product_auth_failed", mode });
+  }
+  if (missing.length) {
+    return errorJson(502, { ok: false, layer: "products", error: "product_not_found", mode, missing, products });
+  }
+  return json({
+    ok: true,
+    mode,
+    project: env.SHIPSITE_PROJECT_ID || null,
+    store: { id: store.id, name: store.name || null, status: store.status || null },
+    products,
+  });
+}
+
 // The /api/pay/* dispatcher api.mjs calls.
 export async function handlePay(request, env, url, path) {
   const method = request.method;
