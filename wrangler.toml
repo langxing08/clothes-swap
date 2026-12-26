@@ -23,9 +23,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.d
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
-# The paid cloud lane runs on Replicate (backend contract). REPLICATE_API_TOKEN
-# is a secret on the Worker; REPLICATE_MODEL pins the try-on model.
-REPLICATE_MODEL = "cuuupid/cat-vton"
+# The paid cloud lane runs on api.openai.com (backend contract). OPENAI_API_KEY
+# is a secret on the Worker; OPENAI_IMAGE_MODEL pins the image model. The owner
+# has not connected a paid API yet, so the route answers 503 api_key_missing.
+OPENAI_IMAGE_MODEL = "gpt-image-1"
 # The one Waffo store for this site (ZCode built it; the owner named it as the
 # baseline, orq_riwelcwg83): found, never made, by the owner-accounts store command.
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
@@ -51,7 +52,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-606d18f7-847-clothes-swap.shipsite-preview.d
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
-REPLICATE_MODEL = "cuuupid/cat-vton"
+OPENAI_IMAGE_MODEL = "gpt-image-1"
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
 PAYMENT_PRODUCT_IDS = "{\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\"}"
 
@@ -62,7 +63,7 @@ database_name = "clothes-swap-db-preview"
 database_id = "e3a1ab0c-177e-476b-8a23-3ce66eaed3b6"
 
 # No R2 bucket on the preview: the paid cloud lane keeps photos as data URIs
-# in the request and the result at the provider's URL (swap_jobs, 7-day TTL).
+# in the request and the finished image as a data URI in the job row (7-day TTL).
 
 [env.production]
 name = "ai-clothes-swap-cloth-swap-ai-what-to-wea"
@@ -85,7 +86,7 @@ NEXT_PUBLIC_SITE_URL = "https://swaptryon.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_606d18f7-847"
 PUBLIC_SALES_ALLOWED = "true"
-REPLICATE_MODEL = "cuuupid/cat-vton"
+OPENAI_IMAGE_MODEL = "gpt-image-1"
 WAFFO_STORE_ID = "STO_4guBuG5yqQUKdqZUBEHF0t"
 PAYMENT_PRODUCT_IDS = "{\"pack\":\"PROD_5kyjqUr2Pxp0jIElrVgsiq\",\"pro\":\"PROD_1CQCeC1TPAkdL6FSwRcqsu\",\"pro-annual\":\"PROD_2yHoeTiC5LfMDMOttjulWV\"}"
 
@@ -95,4 +96,4 @@ database_name = "clothes-swap-db-production"
 database_id = "d0481324-807c-4b89-8b8a-495d9fa63a0c"
 
 # No R2 bucket in production either: the paid cloud lane keeps photos as data
-# URIs in the request and the result at the provider's URL (swap_jobs, 7-day TTL).
+# URIs in the request and the finished image as a data URI in the job row.

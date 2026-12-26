@@ -265,13 +265,13 @@
       ],
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-20"
+      "lastModified": "2026-12-23"
     },
     {
       "path": "/ai-models/",
       "contentKey": "ai-models",
       "title": "AI Models and How Results Are Made — Clothes Swap",
-      "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and the CAT-VTON model through Replicate for the paid cloud lane, which is not yet enabled.",
+      "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and OpenAI's gpt-image-1 image model for the paid cloud lane, which is not yet enabled.",
       "index": true,
       "canonical": "/ai-models/",
       "navLabel": "AI Models",
