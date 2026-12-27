@@ -1,35 +1,25 @@
 {
-  "title": "Cookie Policy | Clothes Swap",
-  "description": "How Clothes Swap uses cookies and browser storage: your free swap needs no cookies for your photos, which never leave your device.",
+  "title": "Cookie Policy — Clothes Swap",
+  "description": "Cookie Policy for Clothes Swap: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Read the full privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for Clothes Swap. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-use",
-      "title": "What this site stores in your browser",
-      "body": "Your free swap runs without an account, so no cookie is needed to identify you while you use the tool. The site may keep small items in your browser storage, such as a preference you set, so the tool remembers it on your next visit."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-parties",
-      "title": "Third-party cookies",
-      "body": "The checkout for paid cloud swaps runs with the payment provider, which may set its own cookies during a purchase to process the payment securely. The site carries no advertising cookies."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy | Clothes Swap",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Clothes Swap",
-      "url": "https://swaptryon.com/"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-27"
   }
 }

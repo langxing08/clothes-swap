@@ -1,181 +1,162 @@
-// The pricing page: the plans with the monthly / yearly switch, the
-// comparison table with the recommended column tinted, and the billing
-// questions. This launch sells nothing yet (publicSalesAllowed is false in
-// the site's config), so no plan carries a checkout button — the Free card
-// links to the tool and the paused note says why the paid cards have none.
-// Every word on the page is the approved copy in content/pricing.json; the
-// card builder only splits each plan's own title and body across its name,
-// price, terms and features without changing a word.
+// The pricing page: the first screen is the h1, its approved lead and the four
+// canon plans as cards side by side — the entry pack highlighted, the cheapest
+// way in (the owner's offer decisions) — then the facts line, the comparison
+// table and the billing FAQ, in content/pricing.json's own order. Every price
+// on the page is the price checkout charges: each paid card's action is that
+// tier's own /api/pay/checkout link, so a named plan's button never detours to
+// another page and never shows a different number.
+import { Faq, Plans, PlanCard, Section } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { pageUpdatedAt } from "../../lib/content";
+import type { NativeRouteProps } from "./registry";
 import type { ReactNode } from "react";
 
-import { Faq, PlanCard, Plans, Section, inline } from "../Layout";
-import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import type { NativeRouteProps } from "./registry";
-import { ResultsCounter } from "./ResultsCounter";
-import { pageUpdatedAt } from "../../lib/content";
+type PlanItem = { title?: string; body?: string };
+type PricingSection = {
+  id?: string;
+  title?: string;
+  body?: string;
+  items?: PlanItem[];
+  table?: { columns?: string[]; rows?: { cells?: string[] }[] };
+};
+type Cta = { label?: string; href?: string; primary?: boolean };
 
-type PlanItem = { title: string; body: string };
-type ComparisonTable = {
-  columns?: readonly string[];
-  rows?: readonly { label?: string; cells?: readonly string[]; observedAt?: string }[];
+// The canon tier ids checkout charges (backend/pricing.mjs), in the approved
+// copy's order. Free has no checkout link; the others buy exactly their card.
+const TIERS = ["free", "pack", "pro", "pro-annual"] as const;
+type PaidTier = Exclude<(typeof TIERS)[number], "free">;
+
+const BUY_LABEL: Record<PaidTier, string> = {
+  pack: "Buy the pack",
+  pro: "Get Pro",
+  "pro-annual": "Get Pro yearly",
 };
 
-/** Each plan card's structure: which of the item's own words go beside the price. */
-const PLAN_SPECS: Record<
-  string,
-  { billing?: "month" | "year"; featured?: boolean; struck?: string; termsFromBody?: boolean }
-> = {
-  Free: {},
-  Pro: { billing: "month", featured: true },
-  "Pro yearly": { billing: "year", termsFromBody: true },
-  Studio: { billing: "month" },
-  "Studio yearly": { billing: "year", termsFromBody: true },
-  "40 Swap Pack": {},
-};
+/** "$2.99 once" → price "$2.99", period "once"; "$5 / month" → "$5", "/ month". */
+function splitPrice(text: string): { price: string; period?: string } {
+  const match = /^(\$\d+(?:\.\d{2})?)\s*(once|\/\s*month|\/\s*year)?$/.exec(text.trim());
+  if (!match) return { price: text.trim() };
+  return { price: match[1], period: match[2]?.replace(/\s+/g, " ") };
+}
 
-/** The body's sentences, kept whole, become the card's feature lines. */
-const sentences = (text: string): string[] =>
-  text.split(/(?<=[.!?])\s+(?=[A-Z“"])/).filter(Boolean);
+/** A card's bullet list is its approved copy, split at the sentence ends. */
+function sentences(body: string): string[] {
+  return body
+    .split(/(?<=[.!?])\s+(?=[A-Z$(])/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+/** The one action a paid card carries: this tier's own checkout, with the funnel tags. */
+function checkoutLink(tier: PaidTier, price: string, period?: string): ReactNode {
+  const priceText = period && period !== "once" ? `${price} ${period}` : price;
+  return (
+    <a
+      className="ss-primary"
+      href={`/api/pay/checkout?plan=${tier}`}
+      data-shipsite-checkout
+      data-product={tier}
+      data-shipsite-cta
+      data-shipsite-moment="page"
+      data-shipsite-offer={tier}
+    >
+      {`${BUY_LABEL[tier]} – ${priceText}`}
+    </a>
+  );
+}
 
 export function PricingPage({ route, content, config }: NativeRouteProps) {
-  const s = uiStringsFor();
-  const sections = content.sections ?? [];
-  const plans = sections.find((section) => section.id === "plans");
-  const comparison = sections.find((section) => section.id === "comparison");
-  const faqSection = sections.find((section) => section.id === "faq");
-  const table = (comparison as unknown as { table?: ComparisonTable } | undefined)?.table;
-  const observedAt = table?.rows?.find((row) => row.observedAt)?.observedAt;
-  const observedLabel = observedAt
-    ? new Date(`${observedAt}T00:00:00Z`).toLocaleDateString("en-US", {
-        timeZone: "UTC",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
-  const startCta = (content.ctas ?? []).find((cta) => cta.href === "/");
-  const items = (plans?.items ?? []) as PlanItem[];
+  const sections = (content.sections ?? []) as PricingSection[];
+  // The plans sit on the first screen, so they render above, not in this map.
+  const plansSection = sections.find((section) => Array.isArray(section.items) && section.items.length > 1);
+  const planItems = plansSection?.items ?? [];
+  const ctas = (content.ctas ?? []) as Cta[];
+  const tryCta = ctas.find((cta) => cta.href === "/" || cta.href?.startsWith("/#"));
+  const faqItems = (content.faq ?? []).map((item) => ({
+    key: item.question,
+    question: item.question,
+    answer: item.answer,
+  }));
 
   return (
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <Section id="plans" level={1} title={content.h1} lead={content.heroText} className="cs-hero">
-          {config.publicSalesAllowed === false ? (
-            <p className="cs-paused-note">{s.pricing.pausedNote}</p>
+        <Section id="plans" level={1} title={content.h1} lead={content.heroText} className="cs-pricing">
+          {tryCta ? (
+            <p className="cs-pricing-try">
+              <a className="ss-secondary" href={tryCta.href}>{tryCta.label}</a>
+            </p>
           ) : null}
-          <Plans
-            periods={{ month: s.pricing.billingMonthly, year: s.pricing.billingYearly }}
-            defaultPeriod="month"
-          >
-            {items.map((item) => {
-              const dash = item.title.indexOf(" – ");
-              const name = dash === -1 ? item.title : item.title.slice(0, dash);
-              const pricePart = dash === -1 ? "" : item.title.slice(dash + 3);
-              const amountMatch = pricePart.match(/^\$[\d.]+/);
-              const amount = amountMatch ? amountMatch[0] : pricePart;
-              const rest = amountMatch ? pricePart.slice(amount.length).trim() : "";
-              const spec = PLAN_SPECS[name] ?? {};
-              let terms: string | undefined =
-                rest && rest !== "/mo" && rest !== "once" ? rest : undefined;
-              let features = sentences(item.body);
-              if (spec.termsFromBody) {
-                const saveAt = item.body.indexOf(", save ");
-                if (saveAt !== -1) {
-                  features = [`${item.body.slice(0, saveAt)}.`];
-                  terms = item.body.slice(saveAt + 2);
-                }
-              }
+          <Plans>
+            {planItems.map((item, index) => {
+              const tier = TIERS[index] ?? "free";
+              const [name = "", priceText = ""] = (item.title ?? "").split(" – ");
+              const { price, period } = splitPrice(priceText);
               return (
                 <PlanCard
-                  key={item.title}
+                  key={tier}
                   name={name}
-                  price={amount}
-                  period={
-                    spec.struck ? <s>{spec.struck}</s> : rest === "/mo" ? "/mo" : rest === "once" ? "once" : undefined
-                  }
-                  terms={terms}
-                  features={features}
-                  featured={spec.featured}
-                  billing={spec.billing}
+                  price={price}
+                  period={period}
+                  features={sentences(item.body ?? "")}
+                  featured={tier === "pack"}
                   action={
-                    name === "Free" && startCta ? (
-                      <a className="ss-secondary" href={startCta.href}>
-                        {startCta.label}
-                      </a>
-                    ) : undefined
+                    tier === "free" ? (
+                      <a className="ss-secondary" href="/#swap-tool">Try it free</a>
+                    ) : (
+                      checkoutLink(tier as PaidTier, price, period)
+                    )
                   }
                 />
               );
             })}
           </Plans>
-          {content.refundCancel ? (
-            <p className="cs-paused-note">{inline(content.refundCancel)}</p>
-          ) : null}
-          {content.resultsCount ? (
-            <ResultsCounter one={content.resultsCount.one} other={content.resultsCount.other} />
-          ) : null}
         </Section>
-        {comparison ? (
-          <Section id="comparison" title={comparison.title} lead={comparison.body}>
-            {table ? (
-              <>
-                <div className="ss-scroll">
+        {sections.map((section, index) => {
+          if (section === plansSection) return null; // already the first screen
+          if (section.table?.rows?.length) {
+            const columns = section.table.columns ?? [];
+            return (
+              <Section key={section.id ?? index} title={section.title} lead={section.body}>
                 <table>
                   <thead>
                     <tr>
-                      {(table.columns ?? []).map((column, index) => (
-                        <th
-                          key={column || `col-${index}`}
-                          scope="col"
-                          className={index === 2 ? "cs-col-featured" : undefined}
-                        >
-                          {column}
-                        </th>
+                      {columns.map((column) => (
+                        <th key={column} scope="col">{column}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {(table.rows ?? []).map((row, rowIndex) => {
-                      // The approved copy keeps the row label in cells[0]; render it as the row heading
-                      // so the header's columns (label column first) and each row's cells line up.
-                      const cells = row.cells ?? [];
-                      return (
-                        <tr key={row.label ?? cells[0] ?? rowIndex}>
-                          <th scope="row">{row.label ?? cells[0]}</th>
-                          {cells.slice(1).map((cell, index) => (
-                            <td key={index} className={index === 1 ? "cs-col-featured" : undefined}>
-                              {inline(cell)}
-                            </td>
-                          ))}
-                        </tr>
-                      );
-                    })}
+                    {section.table.rows.map((row, rowIndex) => (
+                      <tr key={rowIndex}>
+                        {(row.cells ?? []).map((cell, cellIndex) =>
+                          cellIndex === 0 ? (
+                            <th key={cellIndex} scope="row">{cell}</th>
+                          ) : (
+                            <td key={cellIndex}>{cell}</td>
+                          )
+                        )}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
-                </div>
-                {observedAt ? (
-                  <p className="cs-checked">
-                    {s.pricing.factsChecked}{" "}
-                    <time dateTime={observedAt}>{observedLabel}</time>
-                  </p>
-                ) : null}
-              </>
-            ) : null}
-          </Section>
-        ) : null}
-        <Section id="faq" title={faqSection?.title ?? s.faqTitle} lead={faqSection?.body}>
-          <Faq
-            items={(content.faq ?? []).map((entry) => ({
-              key: entry.question,
-              question: entry.question,
-              answer: entry.answer,
-            }))}
-          />
-        </Section>
+              </Section>
+            );
+          }
+          if (section.id === "faq") {
+            return (
+              <Section key={section.id ?? index} title={section.title} lead={section.body}>
+                <Faq items={faqItems} />
+              </Section>
+            );
+          }
+          return <Section key={section.id ?? index} title={section.title} lead={section.body} />;
+        })}
       </main>
       <SiteFooter config={config} updated={pageUpdatedAt(content, config.lastUpdated)} />
     </>
   );
 }
+
+export default PricingPage;

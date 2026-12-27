@@ -1,8 +1,8 @@
 // The contact page: the working form in its panel on the left (it posts to
-// this site's own Worker, which stores the message in D1), the guidance for
-// what to write beside it on the right, and the way back to the tool. The
-// form's words come from lib/ui-strings; every other word is the approved
-// copy in content/contact.json, mapped in its array order.
+// this site's own Worker, which stores the message in D1), and beside it the
+// guidance sections in content/contact.json's own order — what to write, then
+// the limits — and the way back to the tool. The form's words come from
+// lib/ui-strings; every other word is the approved copy.
 import { Section, inline } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -10,77 +10,51 @@ import { ContactForm } from "./ContactForm";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
 
+type ContactItem = { title?: string; body?: string };
+type ContactSection = { id?: string; title?: string; body?: string; items?: ContactItem[] };
+type Cta = { label?: string; href?: string };
+
 export function ContactPage({ route, content, config }: NativeRouteProps) {
-  const s = uiStringsFor();
-  const sections = content.sections ?? [];
-  const byId = (id: string) => sections.find((section) => section.id === id);
-  const whatToWrite = byId("what-to-write");
-  const whatToInclude = byId("what-to-include");
-  const limits = byId("limits");
-  const cannotHelp = byId("what-we-cannot-help");
-  const cta = content.ctas?.[0];
+  const s = uiStringsFor().contact;
+  const sections = (content.sections ?? []) as ContactSection[];
+  const cta = (content.ctas ?? []) as Cta[];
 
   return (
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <Section id="contact" level={1} title={content.h1} lead={content.heroText}>
+        <Section id="contact" level={1} title={content.h1} lead={content.heroText || undefined}>
           <div className="cs-contact-row">
             <div className="cs-contact-form">
-              <h2>{s.contact.formTitle}</h2>
-              <p className="cs-hint">{s.contact.formLead}</p>
-              <ContactForm strings={s.contact} />
+              <h2>{s.formTitle}</h2>
+              <p className="cs-hint">{s.formLead}</p>
+              <ContactForm strings={s} />
             </div>
             <div className="cs-contact-aside">
-              {whatToWrite ? (
-                <div id="what-to-write">
-                  <h2>{whatToWrite.title}</h2>
-                  <p>{inline(whatToWrite.body)}</p>
-                  <ul className="cs-write-list">
-                    {(whatToWrite.items ?? []).map((item, index) => (
-                      <li key={`what-to-write-${index}`}>
-                        <strong>{item.title}</strong>
-                        <span>{inline(item.body)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {whatToInclude ? (
-                <div id="what-to-include">
-                  <h2>{whatToInclude.title}</h2>
-                  <p>{inline(whatToInclude.body)}</p>
-                </div>
-              ) : null}
-              {limits ? (
-                <div id="limits" className="cs-contact-limits">
-                  <h2>{limits.title}</h2>
-                  <p>{inline(limits.body)}</p>
-                </div>
-              ) : null}
-              {cannotHelp ? (
-                <div id="what-we-cannot-help">
-                  <h2>{cannotHelp.title}</h2>
-                  <p>{inline(cannotHelp.body)}</p>
-                  {cannotHelp.items?.length ? (
-                    <ul className="cs-write-list">
-                      {cannotHelp.items.map((item, index) => (
-                        <li key={`cannot-help-${index}`}>
-                          <strong>{item.title}</strong>
-                          <span>{inline(item.body)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ) : null}
+              {sections.map((section, index) => {
+                const items = section.items ?? [];
+                return (
+                  <div key={section.id ?? index} id={section.id ?? undefined} className={items.length ? undefined : "cs-contact-limits"}>
+                    <h2>{section.title}</h2>
+                    {section.body ? <p>{inline(section.body)}</p> : null}
+                    {items.length ? (
+                      <ul className="cs-write-list">
+                        {items.map((item, itemIndex) => (
+                          <li key={`${section.id ?? index}-${itemIndex}`}>
+                            <strong>{item.title}</strong>
+                            <span>{inline(item.body)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
-          {cta ? (
+          {cta[0] ? (
             <p className="cs-contact-back">
-              <a className="ss-primary" href={cta.href}>
-                {cta.label}
-              </a>
+              <a className="ss-primary" href={cta[0].href}>{cta[0].label}</a>
             </p>
           ) : null}
         </Section>
@@ -89,3 +63,5 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
     </>
   );
 }
+
+export default ContactPage;

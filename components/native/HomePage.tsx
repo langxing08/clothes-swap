@@ -1,108 +1,103 @@
-// The home page: the tool first, exactly the comp's first screen (one compact
-// line as the tool's title, the working tool, one line under it), then the
-// approved sections in content/home.json's order, the closing back to the
-// tool, and the FAQ. Every word below the tool is the approved copy.
-import { Closing, Faq, inline, Points, Section } from "../Layout";
+// The home page, from the approved drawing: the tool first (the h1 line above,
+// the swap tool on the feature line, the short answer under it — HeroTool),
+// then the approved sections in content/home.json's own order — how and
+// privacy side by side in the 7/5 row, the questions, and the closing band
+// back to the tool. Every word is the content file's; nothing here hardcodes
+// copy, and no pricing or offer data reaches this page.
+import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
-import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { PLAN_PRICING } from "../../backend/pricing.mjs";
-import type { PaywallOffer } from "../Paywall";
 import { SwapTool } from "./SwapTool";
-import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { pageUpdatedAt } from "../../lib/content";
-import { DeviceCloudTable, SwapGlance } from "./HomeFigures";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import type { ReactNode } from "react";
 
-// The entry offer — the pack, the lowest-friction paid way in the pricing
-// contract gives. Built once here from the contract's own numbers; the tool's
-// Paywall cards render it, never a price of their own.
-const packOffer: PaywallOffer = {
-  id: "pack-entry",
-  tierId: "pack",
-  button: `Get ${PLAN_PRICING.pack.generations} cloud swaps — $${PLAN_PRICING.pack.once.toFixed(2)}`,
-  terms: null,
-  href: "/api/pay/checkout?plan=pack",
-};
+type HomeItem = { title?: string; body?: string };
+type HomeSection = { id?: string; title?: string; body?: string; steps?: HomeItem[]; items?: HomeItem[] };
+type Cta = { label?: string; href?: string; primary?: boolean };
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
-  const s = uiStringsFor();
-  const sections = content.sections ?? [];
-  const closing = sections.find((section) => section.id === "swap-now") ?? sections[sections.length - 1];
-  const flow = sections.filter((section) => section !== closing);
-  const cta = content.ctas?.[0];
+  const s = uiStringsFor(config.language);
+  const sections = (content.sections ?? []) as HomeSection[];
+  const faqSection = sections.find((section) => section.id === "faq");
+  // The closing is the page's last section: one action, the tool's own verb,
+  // linking back to #swap-tool.
+  const closing = sections.length ? sections[sections.length - 1] : undefined;
+  const body = closing ? sections.slice(0, -1) : sections;
+  const ctas = (content.ctas ?? []) as Cta[];
+
+  const toPoint = (item: HomeItem, index: number): Point => ({
+    key: item.title ?? `p-${index}`,
+    title: item.title,
+    text: item.body,
+  });
+
+  const renderSection = (section: HomeSection, index: number): ReactNode => {
+    // The how | privacy row: a steps section pairs with the items section
+    // that follows it, on the kit's own 7/5 grid.
+    const next = body[index + 1];
+    if (section.steps?.length && next?.items?.length && !next.steps) {
+      return (
+        <div className="cs-home-row" key={section.id ?? `row-${index}`}>
+          <Section id={section.id} title={section.title} lead={section.body}>
+            <Points items={section.steps.map(toPoint)} ordered />
+          </Section>
+          <Section id={next.id} title={next.title} lead={next.body}>
+            <Points items={next.items.map(toPoint)} />
+          </Section>
+        </div>
+      );
+    }
+    if (section.steps?.length || section.items?.length) {
+      return (
+        <Section key={section.id ?? index} id={section.id} title={section.title} lead={section.body}>
+          <Points
+            items={(section.steps ?? section.items ?? []).map(toPoint)}
+            ordered={Boolean(section.steps)}
+          />
+        </Section>
+      );
+    }
+    if (section === faqSection) {
+      return (
+        <Section key={section.id ?? index} id={section.id} title={section.title} lead={section.body}>
+          <Faq
+            items={(content.faq ?? []).map((item) => ({
+              key: item.question,
+              question: item.question,
+              answer: item.answer,
+            }))}
+          />
+        </Section>
+      );
+    }
+    return <Section key={section.id ?? index} id={section.id} title={section.title} lead={section.body} />;
+  };
+
   return (
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        {/* The hero, reworked to the competitor benchmark (owner brief
-            orq_r19d1fcb18): H1, then the upload tool straight away
-            (aiclothswap.com puts the tool on the first screen with nothing
-            long before it). The subtitle lede sits under the tool with the
-            intro (post-launch item 1: the first screen carries at most one
-            hint line of explanation above the tool's bottom), together with
-            the trust points and the audience line — the competitor places its
-            trust line there too. */}
-        <section id="swap-tool" aria-labelledby="swap-tool-title" className="ss-hero ss-lines cs-hero">
-          <div className="ss-hero-head">
-            <h1 id="swap-tool-title">{content.h1}</h1>
-          </div>
-          <div className="ss-hero-tool">
-            {/* No checkout control while the site launches free first: with
-                publicSalesAllowed false the paywall cards stay off entirely
-                (nothing to buy today); flipping the config flag brings the
-                cards and their checkout back with no other change. */}
-            <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
-          </div>
-          <div className="ss-hero-intro">
-            {/* The lede, moved under the tool (post-launch item 1: at most
-                one hint line of explanation above the tool's bottom; the
-                competitor keeps its first screen to H1 + tool). Sentence kept
-                word for word from the approved copy. */}
-            <p className="cs-hero-sub">{content.heroSubtitle}</p>
-            <p>{inline(content.heroText)}</p>
-            {/* The trust points and the audience line, moved under the tool
-                (post-launch item 1: nothing long above the tool's bottom). */}
-            <ul className="cs-trust cs-trust-hero">
-              <li>Free on your device — no account</li>
-              <li>Your photo never leaves your browser</li>
-              <li>Free result: watermarked 720px preview</li>
-            </ul>
-            <p className="cs-hero-audience">{content.heroAudience}</p>
-          </div>
-        </section>
-        {flow.map((section) => {
-          const items: Point[] = (section.steps ?? section.items ?? []).map((item, index) => ({
-            key: `${section.id}-${index}`,
-            title: item.title,
-            text: item.body,
-          }));
-          return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
-              {/* A visual per screen so no stretch of prose runs without
-                  something to land on (post-launch review): the how-it-works
-                  steps get the swap-at-a-glance table, the free-and-cloud
-                  section the device-versus-cloud table — the section's own
-                  facts, drawn as tables (P38: no stock photography). */}
-              {section.id === "how-it-works" ? <SwapGlance /> : null}
-              {section.id === "free-and-cloud" ? <DeviceCloudTable /> : null}
-            </Section>
-          );
-        })}
-        <p className="cs-checked cs-related">
-          Already have a photo? Copy one of the <a href="/prompts/">AI clothes swap prompts</a> and paste it into the tool above.
-        </p>
-        {content.faq?.length ? (
-          <Section id="faq" title={s.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />
-          </Section>
-        ) : null}
+        <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
+          <SwapTool strings={s} />
+        </HeroTool>
+        {body.map(renderSection)}
         {closing ? (
           <Closing
             id={closing.id}
             title={closing.title}
             line={closing.body}
-            action={<a className="ss-primary" href="#swap-tool">{cta?.label ?? s.tool.primaryReady}</a>}
+            action={
+              <>
+                <a className="ss-primary" href="#swap-tool">
+                  {ctas[0]?.label ?? s.tool.primaryReady}
+                </a>
+                {ctas[1] ? (
+                  <a className="ss-choose" href={ctas[1].href}>{ctas[1].label}</a>
+                ) : null}
+              </>
+            }
           />
         ) : null}
       </main>
@@ -110,3 +105,5 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     </>
   );
 }
+
+export default HomePage;

@@ -2,16 +2,32 @@
 // (backend/pay.mjs) writes one entitlements row per purchase; this module is
 // the only reader, so /api/pay/plan and the metered route in
 // backend/swap-cloud.mjs can never disagree about what a buyer owns.
-// The free tier has no cloud allowance at all (0 cloud uses, the backend
-// contract): its swap runs on the visitor's device, so a subject without a
-// purchase row has nothing here. Consumption lives in the contract-shaped
-// usage_counts(user_id, period, used, pack_remaining) table; a failed
-// prediction refunds the credit (the owner's rule: 失败不扣额度).
-export const SWAPS_PER_PACK = 3;
-export const SWAPS_PER_MONTH = 13;
+// The free tier has no cloud allowance at all (the backend contract): its
+// swap runs on the visitor's device (one a day, counted on the device), so a
+// subject without a purchase row has nothing here. Consumption lives in the
+// contract-shaped usage_counts(user_id, period, used, pack_remaining) table;
+// a failed swap refunds the credit (the owner's rule: 失败不扣额度).
+import { PLAN_PRICING } from "./pricing.mjs";
+
+export const SWAPS_PER_MONTH_PRO = PLAN_PRICING.pro.generations; // 40
+export const SWAPS_PER_MONTH_STUDIO = PLAN_PRICING.studio.generations; // 120
+export const SWAPS_PER_PACK_20 = PLAN_PRICING["pack-20"].generations; // 20, never expire
+export const SWAPS_PER_PACK_LEGACY = 3; // buyers of the retired 3 Swap Pack keep their 3
+// Names the older modules imported; kept so backend/pay.mjs and anything else
+// that predates the Studio tiers keeps compiling against one meaning.
+export const SWAPS_PER_MONTH = SWAPS_PER_MONTH_PRO;
+export const SWAPS_PER_PACK = SWAPS_PER_PACK_LEGACY;
+
+const MONTHLY_TIERS = {
+  pro: SWAPS_PER_MONTH_PRO,
+  "pro-annual": SWAPS_PER_MONTH_PRO,
+  studio: SWAPS_PER_MONTH_STUDIO,
+  "studio-annual": SWAPS_PER_MONTH_STUDIO,
+};
+const isPackTier = (tier) => tier === "pack" || tier === "pack-20";
 
 // The shape resolveEntitlement returns (a comment, not a type — this is .mjs):
-// { plan: "pro" | "pro-annual" | "pack" | null,
+// { plan: "pro" | "pro-annual" | "studio" | "studio-annual" | "pack" | "pack-20" | null,
 //   left: number,                   // cloud swaps still allowed
 //   resets: "month" | "never" | null,
 //   charge: { kind: "monthly" | "pack", period: string } | null }
@@ -40,6 +56,10 @@ async function tiersOf(env, subject) {
   }
 }
 
+function packTotal(tiers) {
+  return tiers.reduce((sum, t) => sum + (t === "pack-20" ? SWAPS_PER_PACK_20 : t === "pack" ? SWAPS_PER_PACK_LEGACY : 0), 0);
+}
+
 export async function resolveEntitlement(env, subject) {
   if (!subject) return { plan: null, left: 0, resets: null, charge: null };
   const tiers = await tiersOf(env, subject);
@@ -47,15 +67,17 @@ export async function resolveEntitlement(env, subject) {
   const pack = (await usageRow(env.DB, subject, "pack")) || { used: 0, pack_remaining: 0 };
   const monthlyUsed = Number(monthly.used || 0);
   const packUsed = Number(pack.used || 0);
-  const packs = tiers.filter((t) => t === "pack").length;
-  if (tiers.includes("pro")) {
-    return { plan: "pro", left: Math.max(0, SWAPS_PER_MONTH - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
+  const studio = tiers.find((t) => t === "studio" || t === "studio-annual");
+  if (studio) {
+    return { plan: studio, left: Math.max(0, SWAPS_PER_MONTH_STUDIO - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
   }
-  if (tiers.includes("pro-annual")) {
-    return { plan: "pro-annual", left: Math.max(0, SWAPS_PER_MONTH - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
+  const pro = tiers.find((t) => t === "pro" || t === "pro-annual");
+  if (pro) {
+    return { plan: pro, left: Math.max(0, SWAPS_PER_MONTH_PRO - monthlyUsed), resets: "month", charge: { kind: "monthly", period: monthKey() } };
   }
-  if (packs > 0) {
-    return { plan: "pack", left: Math.max(0, packs * SWAPS_PER_PACK - packUsed), resets: "never", charge: { kind: "pack", period: "pack" } };
+  const total = packTotal(tiers);
+  if (total > 0) {
+    return { plan: tiers.includes("pack-20") ? "pack-20" : "pack", left: Math.max(0, total - packUsed), resets: "never", charge: { kind: "pack", period: "pack" } };
   }
   return { plan: null, left: 0, resets: null, charge: null };
 }
@@ -76,14 +98,14 @@ export async function usageSummary(env, subject) {
 // authoritative counter; pack_remaining mirrors what is left (the contract's
 // column), so a reader never has to recompute it from entitlements.
 export async function consumeSwap(env, subject, plan) {
-  const isPack = plan === "pack";
+  const isPack = isPackTier(plan);
   const period = isPack ? "pack" : monthKey();
   const current = (await usageRow(env.DB, subject, period)) || { used: 0, pack_remaining: 0 };
   const used = Number(current.used || 0) + 1;
   let packRemaining = 0;
   if (isPack) {
-    const packs = (await tiersOf(env, subject)).filter((t) => t === "pack").length;
-    packRemaining = Math.max(0, packs * SWAPS_PER_PACK - used);
+    const tiers = await tiersOf(env, subject);
+    packRemaining = Math.max(0, packTotal(tiers) - used);
   }
   await env.DB
     .prepare(
@@ -102,17 +124,17 @@ export async function getUsageUsed(db, subject, period) {
   return Number(row?.used || 0);
 }
 
-// A failed prediction must not charge the buyer: put the credit back.
+// A failed swap must not charge the buyer: put the credit back.
 export async function refundSwap(env, subject, plan) {
-  const isPack = plan === "pack";
+  const isPack = isPackTier(plan);
   const period = isPack ? "pack" : monthKey();
   const current = await usageRow(env.DB, subject, period);
   if (!current) return;
   const used = Math.max(0, Number(current.used || 0) - 1);
   let packRemaining = 0;
   if (isPack) {
-    const packs = (await tiersOf(env, subject)).filter((t) => t === "pack").length;
-    packRemaining = Math.max(0, packs * SWAPS_PER_PACK - used);
+    const tiers = await tiersOf(env, subject);
+    packRemaining = Math.max(0, packTotal(tiers) - used);
   }
   await env.DB
     .prepare("UPDATE usage_counts SET used = ?3, pack_remaining = ?4 WHERE user_id = ?1 AND period = ?2")

@@ -13,7 +13,6 @@ import { useEffect, useRef, useState } from "react";
 import { Dropzone, PrimaryAction, ToolFrame, inline } from "../Layout";
 import { track, trackSeen } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
-import { WaitCompare, type PaywallOffer } from "../Paywall";
 import {
   PRESET_OUTFITS,
   extractReferenceFabric,
@@ -91,7 +90,7 @@ async function pollCloudJob(
 // paid cloud swap that actually completes.
 let firstPaidLogged = false;
 
-export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: PaywallOffer | null }) {
+export function SwapTool({ strings: s }: { strings: UiStrings }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
   const [personUrl, setPersonUrl] = useState<string>(SAMPLE_PHOTO);
   const [usingSample, setUsingSample] = useState(true);
@@ -514,11 +513,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     clearResult();
   };
 
-  useEffect(() => {
-    if (working && !usedCloud && offer && deviceMsRef.current !== null) {
-      trackSeen("paywall_shown", { moment: "wait", where: "processing", sells: true });
-    }
-  }, [working, usedCloud, offer]);
 
   const inputPane = (
     <div className="cs-inputs">
@@ -802,18 +796,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             {stageWord} · {Math.round(progress)}%{elapsed >= 3 ? ` · ${elapsed}s` : ""}
           </p>
           {stage === 1 ? <p className="cs-hint">{s.tool.modelStageNote}</p> : null}
-          <p className="cs-hint">{usedCloud ? s.tool.workingMetaCloud : s.tool.workingMetaFree}</p>
-          {working && !usedCloud && offer && deviceMsRef.current !== null ? (
-            <WaitCompare
-              dismissLabel={s.tool.waitDismiss}
-              freeLabel={s.tool.waitFreeLabel}
-              freeSeconds={elapsed}
-              offer={offer}
-              paidLabel={s.tool.waitPaidLabel}
-              paidSeconds={CLOUD_SECONDS}
-              title={s.tool.waitTitle}
-            />
-          ) : null}
+          <p className="cs-hint">{s.tool.workingMetaFree}</p>
         </div>
       ) : null}
     </div>

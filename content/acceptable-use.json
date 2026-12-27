@@ -1,40 +1,25 @@
 {
-  "title": "Acceptable Use Policy | Clothes Swap",
-  "description": "Rules for using Clothes Swap: use photos you have the right to, never swap clothes on a person without consent, and never use results to mislead.",
+  "title": "Acceptable Use Policy — Clothes Swap",
+  "description": "Acceptable Use Policy for Clothes Swap: data practices, commitments, and how to reach the operator.",
   "h1": "Acceptable Use Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Read the terms of service",
-      "href": "/terms/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the acceptable use policy for Clothes Swap. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "consent",
-      "title": "Photos of real people need consent",
-      "body": "Use the tool on photos of yourself or of people who agreed to it. Swapping clothes on a photo of a person who did not agree, or on a photo you were not given the right to use, is not allowed."
+      "id": "acceptable-use",
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
-      "id": "prohibited",
-      "title": "What you may not make",
-      "body": "Do not use Clothes Swap to create sexual content, content involving minors, or images that put a real, identifiable person in an outfit to degrade or harass them. Do not present a swapped result as an authentic photo of an event, in an identity context, or in any way designed to deceive."
-    },
-    {
-      "id": "consequences",
-      "title": "If the rules are broken",
-      "body": "Accounts used against this policy can lose access to cloud swaps, and a purchase is not refunded when it was made to produce content this policy rules out."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Acceptable Use Policy | Clothes Swap",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Clothes Swap",
-      "url": "https://swaptryon.com/"
-    }
+    "@type": "WebPage",
+    "name": "Acceptable Use Policy",
+    "dateModified": "2026-12-27"
   }
 }

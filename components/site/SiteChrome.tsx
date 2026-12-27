@@ -1,14 +1,18 @@
 "use client";
 // The site's shared chrome: the skip link, the header row (the brand from the
 // config, painted as its logo image when the config sets one, the config's nav
-// with aria-current from the real pathname) and the footer (the config's link
-// groups and its smallprint). The kit's Header and Footer (components/Layout.tsx)
-// draw the structure and mount SiteEvents; this file only chooses what goes into
-// them. Free-first launch (owner-accounts.md): no sign-in control anywhere, not
-// even a disabled one, so the header's right end carries the Contact link.
+// with aria-current from the real pathname, the Contact link and the account
+// area at the row's right end) and the footer (the config's link groups and
+// its smallprint). The kit's Header and Footer (components/Layout.tsx) draw
+// the structure and mount SiteEvents; this file only chooses what goes into
+// them. Google sign-in is on (owner, 2026-12-21, and the Studio's client):
+// AccountArea shows Sign in when signed out and the account menu when signed
+// in, at every width — the kit's header keeps the actions on the row even
+// when the nav links fold into the drawer.
 import { usePathname } from "next/navigation";
 
 import { Header, Footer, Brand } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -55,7 +59,15 @@ export function SiteHeader({ config, path, currentPath }: SiteHeaderProps) {
             {item.label}
           </a>
         ))}
-        actions={<a className="ss-choose ss-header-contact" href="/contact/">{s.chrome.contact}</a>}
+        actions={
+          <>
+            <a className="ss-choose ss-header-contact" href="/contact/">{s.chrome.contact}</a>
+            <AccountArea
+              labels={s.chrome.account}
+              planName={(planId) => s.chrome.planNames[planId] ?? planId}
+            />
+          </>
+        }
         menuLabel={s.chrome.menuLabel}
       />
     </>

@@ -694,39 +694,14 @@ async function composite(
   onProgress(STAGE_TAILOR, 1);
 }
 
-/* ---------- free-tier output guard ---------- */
+/* ---------- output ---------- */
 
-// The owner's funnel decision (2026-12-20): the free lane's result is capped
-// to a 720px longest side and carries a canvas watermark. This engine is the
-// free lane only — the paid cloud lane never runs it — so paid HD stays
-// full-size and clean.
-const FREE_MAX = 720;
-const WATERMARK_TEXT = "swaptryon.com · free preview";
-
-function drawWatermark(canvas: HTMLCanvasElement): void {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const w = canvas.width;
-  const h = canvas.height;
-  const size = Math.max(11, Math.round(Math.min(w, h) * 0.032));
-  const tile = size * 14;
-  const half = Math.ceil(Math.hypot(w, h) / 2);
-  ctx.save();
-  ctx.font = `600 ${size}px system-ui, sans-serif`;
-  ctx.textAlign = "center";
-  ctx.globalAlpha = 0.15;
-  ctx.translate(w / 2, h / 2);
-  ctx.rotate((-30 * Math.PI) / 180);
-  for (let y = -half; y <= half; y += tile) {
-    for (let x = -half; x <= half; x += tile * 3) {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
-      ctx.fillText(WATERMARK_TEXT, x + 1, y + 1);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(WATERMARK_TEXT, x, y);
-    }
-  }
-  ctx.restore();
-}
+// The free swap downloads a clean, watermark-free PNG: no watermark, and no
+// resolution cap beyond a 4096px long-side bound (so a huge photo cannot
+// exhaust a phone's canvas memory). The output keeps the photo's own
+// dimensions — the paid plans are about the cloud model's fidelity and speed,
+// not about degrading the free path (pricing contract monetization/1.3).
+const OUTPUT_MAX = 4096;
 
 /* ---------- entry point ---------- */
 
@@ -778,19 +753,17 @@ export async function runDeviceSwap(options: {
   await composite(work, mask, outfit, onProgress);
 
   onProgress(STAGE_FINISH, 0.2);
-  // Free-tier output: cap to a 720px longest side, then watermark (see the
-  // guard note above). The work canvas keeps its resolution for the mask
-  // maths; only what the visitor gets is capped.
-  const outScale = Math.min(1, FREE_MAX / Math.max(W, H));
-  const outW = Math.max(2, Math.round(W * outScale));
-  const outH = Math.max(2, Math.round(H * outScale));
+  // Output at the photo's own dimensions: the work canvas keeps its smaller
+  // resolution for the mask maths; only the final draw is scaled back up.
+  const outScale = Math.min(1, OUTPUT_MAX / Math.max(bitmap.width, bitmap.height));
+  const outW = Math.max(2, Math.round(bitmap.width * outScale));
+  const outH = Math.max(2, Math.round(bitmap.height * outScale));
   const out = document.createElement("canvas");
   out.width = outW;
   out.height = outH;
   const outCtx = out.getContext("2d");
   if (!outCtx) throw new SwapError("canvas unavailable");
   outCtx.drawImage(work, 0, 0, outW, outH);
-  drawWatermark(out);
   const blob = await toBlob(out);
   onProgress(STAGE_FINISH, 1);
   return { url: URL.createObjectURL(blob), width: outW, height: outH, mode };

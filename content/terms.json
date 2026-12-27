@@ -1,11 +1,11 @@
 {
   "title": "Terms of Service | Clothes Swap",
-  "description": "The terms for using Clothes Swap: use the free device tool as you like, buy cloud swaps for the stronger cloud model, and respect the acceptable use rules.",
+  "description": "The terms for using Clothes Swap: a free swap that runs on your own device, paid plans that add the faster cloud model, and the rules both must follow.",
   "h1": "Terms of Service",
   "heroText": "",
   "ctas": [
     {
-      "label": "Read the acceptable use rules",
+      "label": "Read the acceptable use policy",
       "href": "/acceptable-use/",
       "primary": true
     }
@@ -14,38 +14,75 @@
     {
       "id": "service",
       "title": "The service",
-      "body": "Clothes Swap is an AI clothes swapper with two ways to work: a free swap that runs on your own device, and paid cloud swaps that use a stronger cloud model. The free tool is offered as it is; results depend on your photo and your device, so check a result before you rely on it."
+      "body": "Clothes Swap is an AI clothes swapper at swaptryon.com: the free swap runs on your own device, and the paid plans on the pricing page add the paid cloud lane — the same swap finished on a stronger cloud model in about a minute, with full-resolution, watermark-free downloads. The tool is offered as it is: results depend on your photo and your device, so check a result before you rely on it."
     },
     {
       "id": "your-content",
-      "title": "Your photos and your rights",
-      "body": "You keep all rights to the photos you open and the results you download. You confirm you have the right to use every photo you give the tool. You may not use the service in the ways the acceptable use policy rules out."
+      "title": "Your content",
+      "body": "Your photos stay on your device during the free swap and are never uploaded. You keep the rights to your photos and to the results you make with them. You may only use photos you have the right to edit — the rules are spelled out in the acceptable use policy, and accounts that break them can lose access."
     },
     {
       "id": "paid-plans",
-      "title": "Paid plans and cancellation",
-      "body": "Cloud swaps are sold on the plans shown on the pricing page. Subscriptions renew until you cancel, and you can cancel anytime; cancelling stops the next charge at the end of the current period. Details on refunds sit on the refund policy page."
+      "title": "Paid plans and billing",
+      "body": "Paid plans are sold on the pricing page at the prices shown there: Pro ($5.99 a month, with the first month at $2.19 for new customers) and Pro yearly ($59 a year), each with 40 cloud swaps a month; Studio ($19.99 a month, or $199 a year) with 120 cloud swaps a month and priority handling; and a 20 Cloud Swaps pack ($7 once) whose swaps never expire. Subscriptions renew until you cancel; you can cancel anytime, and the plan stays active to the end of the period you paid for. If a charge was made in error or a paid swap repeatedly failed to deliver, the refund policy explains how we make it right."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "The tool enforces the rules below on every swap, and the [acceptable use policy](/acceptable-use/) states them in full. Six categories are ruled out outright:",
+      "items": [
+        {
+          "title": "Pornography and NSFW content",
+          "body": "Never generate or upload sexual or adult content, and never use the tool to undress or sexually expose anyone."
+        },
+        {
+          "title": "Violence and gore",
+          "body": "Never generate or upload gory, violent or mutilating imagery."
+        },
+        {
+          "title": "Hate speech",
+          "body": "Never generate or upload content that attacks people for who they are — race, religion, gender, sexuality, disability or any other protected trait."
+        },
+        {
+          "title": "Child-unsafe content (CSAM)",
+          "body": "Never generate or upload anything that sexualizes a minor, clothed or not; we report it to the authorities and act with zero tolerance."
+        },
+        {
+          "title": "Deepfakes and impersonation",
+          "body": "Never swap clothes onto a real person's photo without their consent, and never use a result to impersonate or deceive."
+        },
+        {
+          "title": "Deceptive or misleading use",
+          "body": "Never present a swapped result as an authentic photo of an event, in an identity context, or in any way designed to mislead."
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting a violation",
+      "body": "Report a result to hello@swaptryon.com or through the [contact form](/contact/). Include the photo or result, what happened, and when it happened — anything that lets us find the case again. Reports about misuse are answered first."
+    },
+    {
+      "id": "enforcement",
+      "title": "Review and enforcement",
+      "body": "A person verifies every report before action is taken. A confirmed violation gets the result refused or deleted, the account suspended or disabled, and any remaining swap credits cleared; the zero-tolerance cases above end in permanent action. Where the law requires it, serious cases are referred to the relevant authorities."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The service is provided without warranties to the extent the law allows. Clothes Swap is not liable for losses arising from results you rely on commercially without checking them first."
+      "body": "The service is provided as it is, without warranties. To the fullest extent the law allows, Clothes Swap is not liable for indirect or consequential loss from using the tool or from results it produces. Nothing here limits liability that cannot be limited by law."
     }
   ],
   "faq": [
     {
-      "question": "Can I use the swapped photos commercially?",
-      "answer": "Yes, for photos you have the right to use. The result is yours to download and use, but you are responsible for having permission for the person photo and any garment reference you gave the tool."
+      "question": "Can I use a swapped photo commercially?",
+      "answer": "Yes, for photos you have the rights to and results that follow the acceptable use policy. You are responsible for how a result is used — deceptive or defamatory use is never allowed."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service | Clothes Swap",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Clothes Swap",
-      "url": "https://swaptryon.com/"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-27"
   }
 }
