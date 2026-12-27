@@ -1,105 +1,108 @@
 {
-  "title": "AI Clothes Swap Prompts: Free Copy-Paste Templates",
-  "description": "Free prompt templates for AI clothes swap results: copy a written outfit, paste it into the tool, and get the look you meant. Plus how to write your own.",
-  "h1": "AI clothes swap prompts to copy and paste",
-  "dateModified": "2026-12-21",
-  "faqTitle": "Prompt questions",
-  "heroText": "The outfit description is the part you control most in an AI clothes changer. These outfit swap prompt templates cover the looks people ask for most; copy one, paste it into the tool on the [home page](/), and adjust the details to your own taste.",
+  "title": "AI Clothes Swap Prompts – Outfit Idea Library",
+  "description": "A free library of outfit swap prompts: suits, dresses, streetwear and more. Copy a line, paste it into the clothes swap tool, and change clothes in your photo.",
+  "h1": "AI clothes swap prompts",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Try a prompt now",
+      "label": "Open the swap tool",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "how-to-write",
-      "title": "Write your own",
-      "body": "A good outfit description names the garment, then narrows it. Four moves cover almost every case.",
+      "id": "library",
+      "title": "Outfit swap prompts",
+      "body": "Each line below is a ready prompt for the swap tool. It describes the outfit only — your face and pose stay untouched. Copy one, or edit the fabric and colour words to taste.",
+      "items": [
+        {
+          "title": "Business suit",
+          "body": "navy two-piece suit, crisp white shirt, silk tie, tailored fit, soft studio lighting"
+        },
+        {
+          "title": "Black-tie tuxedo",
+          "body": "black tuxedo with satin lapels, white dress shirt, black bow tie, warm evening light"
+        },
+        {
+          "title": "Blazer and jeans",
+          "body": "light-grey blazer over a plain tee, dark slim jeans, casual daylight"
+        },
+        {
+          "title": "Summer dress",
+          "body": "flowing linen sundress in soft yellow, thin straps, gentle outdoor sunlight"
+        },
+        {
+          "title": "Vintage 1950s dress",
+          "body": "polka-dot swing dress, fitted waist, red lipstick era styling, soft window light"
+        },
+        {
+          "title": "Knit sweater",
+          "body": "oversized oatmeal knit sweater, relaxed sleeves, cosy indoor light"
+        },
+        {
+          "title": "Leather jacket",
+          "body": "black biker leather jacket, white tee underneath, city street backdrop"
+        },
+        {
+          "title": "Streetwear hoodie",
+          "body": "oversized grey hoodie, cargo pants, layered silver chain, urban evening light"
+        },
+        {
+          "title": "Athletic wear",
+          "body": "fitted black training top and shorts, moisture-wicking fabric, gym lighting"
+        },
+        {
+          "title": "Wedding guest",
+          "body": "sage-green midi dress, subtle floral print, elegant fabric drape, garden daylight"
+        },
+        {
+          "title": "Winter overcoat",
+          "body": "charcoal wool overcoat over a turtleneck, scarf, crisp cold-air light"
+        },
+        {
+          "title": "Denim jacket",
+          "body": "classic blue denim jacket, white cotton shirt, faded wash, natural daylight"
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use a prompt",
+      "body": "A prompt is one line of text describing the outfit you want instead of the one in your photo.",
       "steps": [
         {
-          "title": "Name the garment",
-          "body": "Say the exact piece: a turtleneck sweater, wide-leg trousers, a midi dress. One garment per swap gives the cleanest result."
+          "title": "Pick a photo",
+          "body": "Upload photo — a clear, front-facing shot of yourself works best, with the current outfit easy to see."
         },
         {
-          "title": "Add fabric and colour",
-          "body": "Linen, wool, satin; forest green, oatmeal, black. Fabric words change how the result drapes more than any other detail; colour reads differently under each light too — [colour temperature](https://www.cambridgeincolour.com/tutorials/white-balance.htm) shifts greens and whites between daylight and lamplight."
+          "title": "Paste the prompt",
+          "body": "Choose the text-prompt option in the tool and paste the line, changing colour or fabric words if you have something specific in mind."
         },
         {
-          "title": "Set the occasion",
-          "body": "Office, summer wedding, gym, street. An occasion anchors the whole look so the pieces match each other — [dress codes](https://en.wikipedia.org/wiki/Dress_code) differ between them, so name the one you mean."
-        },
-        {
-          "title": "Check and adjust",
-          "body": "If the result drifts from your words, cut detail before adding more. Shorter descriptions drift less."
+          "title": "Run and compare",
+          "body": "Wait for the swap to finish, then use the before-and-after view to check the fit before you download the watermark-free result."
         }
       ]
     },
     {
-      "id": "templates",
-      "title": "Copy-paste templates",
-      "body": "Each of these AI outfit swap prompts is written to drop straight into the description box.",
-      "items": [
-        {
-          "title": "Smart casual office",
-          "body": "A charcoal wool blazer over a white crew-neck shirt, straight black trousers, brown leather loafers. Clean office look, tailored fit."
-        },
-        {
-          "title": "Summer weekend",
-          "body": "An oatmeal linen short-sleeve shirt, beige chino shorts, white canvas sneakers. Relaxed summer look, light and breathable."
-        },
-        {
-          "title": "Evening out",
-          "body": "A black satin midi slip dress, thin straps, paired with black heeled sandals. Simple evening look, elegant drape."
-        },
-        {
-          "title": "Athleisure",
-          "body": "A fitted slate-grey zip-up training jacket, black tapered joggers, white running shoes. Sporty everyday look, comfortable fit."
-        },
-        {
-          "title": "Cold weather layers",
-          "body": "A camel wool overcoat over a cream cable-knit sweater, dark denim jeans, tan leather boots. Warm winter layers, classic cut."
-        }
-      ]
-    },
-    {
-      "id": "photo-tips",
-      "title": "Photo tips",
-      "body": "The description is half the job; the photo is the other half.",
-      "items": [
-        {
-          "title": "Even light",
-          "body": "[Front-facing daylight without hard shadows](https://en.wikipedia.org/wiki/Photographic_lighting) gives the swap the cleanest body outline to work from."
-        },
-        {
-          "title": "Plain background",
-          "body": "A simple wall or room keeps the outfit, not the setting, as the thing that changes."
-        },
-        {
-          "title": "Fitted base layer",
-          "body": "Wear clothes that follow your shape. Baggy originals blur where your body ends and the new outfit begins."
-        }
-      ]
+      "id": "faq",
+      "title": "Prompt questions",
+      "body": "What the library is for and where its limits are."
     }
   ],
-  "closingNote": "Pick a template above, open the [tool on the home page](/), and paste the clothes swap prompt into the description box. The swap runs entirely in your browser on your own device — nothing you upload ever leaves it — and the result downloads as a free 720px watermarked preview you can keep.",
   "faq": [
     {
-      "answer": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for.",
-      "question": "How specific should a prompt be?"
+      "question": "What makes a good prompt for changing clothes in a photo?",
+      "answer": "Name the garment first, then its colour, fabric and fit, and finish with the lighting you want. Short and concrete beats long and vague: 'navy two-piece suit, white shirt, soft studio lighting' gives the model far less to guess than a paragraph of mood words. If a detail matters to you, write it in explicitly."
     },
     {
-      "answer": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name.",
-      "question": "Can I name a brand in the description?"
+      "question": "Do these prompts change my face or just the outfit?",
+      "answer": "Just the outfit. A prompt describes the clothes, fabric and lighting; your face, pose and body come from the photo you uploaded and are kept as they are. If a result changes more than the clothing, that is a glitch worth reporting — the contact form is the fastest way."
     },
     {
-      "answer": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the [contact page](/contact/).",
-      "question": "The result ignored part of my description. Why?"
-    },
-    {
-      "answer": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the [cloud uses on the pricing page](/pricing/) will move the work to a server — cloud HD swaps open soon.",
-      "question": "Do prompts change how long a swap takes?"
+      "question": "Can I use any photo with these prompts?",
+      "answer": "Only photos you have the right to edit: your own pictures, or ones the person in them agreed to. Swapping outfits onto strangers' photos without consent, or any adult or deceptive use, breaks the acceptable use policy and is blocked."
     }
   ],
   "schema": {
@@ -107,7 +110,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "AI clothes swap prompts to copy and paste",
+        "headline": "AI clothes swap prompts – outfit idea library",
         "url": "https://swaptryon.com/prompts/",
         "author": {
           "@type": "Organization",
@@ -116,42 +119,42 @@
         "publisher": {
           "@type": "Organization",
           "name": "Clothes Swap"
-        },
-        "about": "Prompt templates for AI clothes swap results"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://swaptryon.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Prompts",
+            "item": "https://swaptryon.com/prompts/"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How specific should a prompt be?",
+            "name": "What makes a good prompt for changing clothes in a photo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Name the garment, fabric and colour at least. Occasion helps the pieces match. Beyond that, more words raise the chance the model drifts, so add detail only when a result missed something you asked for."
+              "text": "Name the garment first, then its colour, fabric and fit, and finish with the lighting you want. Short and concrete beats long and vague."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I name a brand in the description?",
+            "name": "Do these prompts change my face or just the outfit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can write it, but generic descriptions work better: the tool understands fabric, cut and colour more reliably than a label, and the result is not connected to any brand. This site is independent and not affiliated with any brand it may name."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "The result ignored part of my description. Why?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Generated results are not guaranteed to match every word. Cut the description back to the garment, fabric and colour, run it again, and if it keeps dropping a detail, report it through the contact page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do prompts change how long a swap takes?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Only slightly. Your device does the work when you use the tool free, so the photo and your hardware set the pace more than the wording. If waiting is the problem, the cloud uses on the pricing page will move the work to a server — cloud HD swaps open soon."
+              "text": "Just the outfit. A prompt describes the clothes, fabric and lighting; your face, pose and body come from the photo you uploaded and are kept as they are."
             }
           }
         ]

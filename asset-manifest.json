@@ -2,10 +2,18 @@
   "available": [
     "/images/outfit-rack.png",
     "/images/vision-manifest.json",
-    "/images/entities/tier-free.svg",
-    "/images/entities/tier-pro.svg",
-    "/images/entities/tier-pro-annual.svg",
-    "/images/entities/tier-pack.svg"
+    "/images/entities/pro-monthly.svg",
+    "/images/entities/pro-yearly.svg",
+    "/images/entities/studio-monthly.svg",
+    "/images/entities/studio-yearly.svg",
+    "/images/entities/20-cloud-swaps.svg",
+    "/images/entities/where-the-swap-runs.svg",
+    "/images/entities/cloud-swaps.svg",
+    "/images/entities/typical-time.svg",
+    "/images/entities/download.svg",
+    "/images/entities/own-garment-reference-upload.svg",
+    "/images/entities/priority-queue.svg",
+    "/images/entities/batch-outfits-on-one-photo.svg"
   ],
   "missing": []
 }

@@ -1,140 +1,90 @@
 {
-  "title": "AI Clothes Swap: Change Outfits on Your Photo, Free",
-  "description": "Swap clothes on your photo in your browser. Upload your photo, pick a preset, a garment or a written look, and download your result. Free, no sign up.",
-  "h1": "AI clothes swap on your photo",
-  "heroSubtitle": "Upload your photo, pick the clothes, see the outfit on you in under a minute",
-  "heroAudience": "Built for shoppers, stylists and social creators",
-  "heroText": "Upload a photo, choose an outfit, and download a realistic result — one free swap a day, no sign-up",
+  "title": "AI Clothes Swap – Free, No Sign Up, No Watermark",
+  "description": "Change any photo's outfit with a free AI clothes swap. Runs in your browser, no sign-up, no watermark. Upload a photo, pick an outfit, download in 1–2 minutes.",
+  "h1": "AI Clothes Swap",
+  "heroText": "Upload a photo, pick an outfit, and this AI clothes swap tool returns a realistic picture of you wearing it — one free swap, no sign-up, no watermark. It works as a browser-based photo edit on your own device, so the picture you upload never leaves it, and a swap usually takes one to two minutes.",
   "ctas": [
     {
-      "label": "Swap my outfit",
+      "label": "Swap my outfit now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Browse prompt templates",
+      "label": "Browse outfit prompts",
       "href": "/prompts/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "body": "AI clothes swap replaces the outfit in a photo with another look — a preset, a garment photo or a written description — while the person, pose and background stay untouched. Clothes Swap runs that whole job inside your browser — no account, and your picture never uploads.",
-      "id": "what-it-does",
-      "title": "What AI clothes swap does"
-    },
-    {
-      "body": "A real run on this site, with the real numbers: the sample photo is already loaded and the preset \"Black leather jacket\" is on, so pressing Swap outfit starts straight away. The first swap fetches the on-device model — Google MediaPipe's selfie_multiclass_256x256.tflite, about 16 MB, once — and on a recent device the swap finishes in about half a minute. The download is a free watermarked 720px preview (sign in to download).",
-      "id": "measured-example",
-      "title": "A measured example: the sample photo, the preset, the real wait, the real download"
-    },
-    {
-      "body": "On the free lane your photo never leaves your device. The person in the picture is found by Google MediaPipe's Selfie Multiclass segmentation (selfie_multiclass_256x256.tflite, via MediaPipe Vision Tasks) running in your browser tab, and the new outfit is composited in-browser on top of your own picture. Nothing uploads, no account is created, and the about-16-MB model is the only thing this site ever sends you.",
-      "id": "never-leaves-device",
-      "title": "What never leaves your device"
-    },
-    {
-      "body": "The free lane here beats the usual cloud swap tools on three points. No sign-up: the page is the tool — open it and swap. Your photo stays local: nothing about you or your picture is stored or sent anywhere. And when you want a print-ready result, the paid cloud tiers keep full HD without the watermark — open soon, with the free lane staying exactly as it is.",
-      "id": "beats-cloud-tools",
-      "title": "Where it beats cloud tools"
-    },
-    {
-      "body": "The tool above is the whole product. Scroll back to the [swap tool](#swap-tool) and try your first AI clothes swap now.",
-      "id": "back-to-tool",
-      "title": "Ready when you are"
-    },
-    {
-      "body": "Three steps, and the whole job stays on your device.",
-      "id": "how-it-works",
+      "id": "how",
+      "title": "How it works",
+      "body": "Four steps, no account anywhere in the flow.",
       "steps": [
         {
-          "body": "JPG, PNG or WebP up to 15 MB. It stays on your device while the swap runs.",
-          "title": "Upload your photo"
+          "title": "Upload photo",
+          "body": "Pick a clear, front-facing picture where the clothes you want to replace are easy to see. Good light and a plain background give the cleanest result."
         },
         {
-          "body": "Pick a preset, upload a garment you want to try, or write the look yourself. You get an outfit preview of that outfit on your own picture.",
-          "title": "Choose the outfit"
+          "title": "Choose the outfit",
+          "body": "Start from a preset, borrow a line from the [outfit swap prompts](/prompts/) library, or type your own description of the garment, its colour and its fabric."
         },
         {
-          "body": "Save the finished photo to your device and swap clothes online again with a different look whenever you want.",
-          "title": "Download your result"
-        }
-      ],
-      "title": "How it works"
-    },
-    {
-      "body": "The tool finds the person in your photo, understands the shape and pose of the clothes they are wearing, replaces that garment area with the outfit you chose, and blends the new fabric with the lighting, shadows and edges of the original picture — all as one AI model running inside your browser tab. That is why nothing uploads on the free plan, and why a recent device finishes faster: the work is your hardware's, on the spot.",
-      "id": "how-it-works-on-device",
-      "title": "How AI clothes swap works on your device"
-    },
-    {
-      "body": "A full run, start to finish:",
-      "id": "worked-example",
-      "steps": [
-        {
-          "title": "Open the page",
-          "body": "The sample photo is already loaded, so no upload is needed."
-        },
-        {
-          "title": "Pick the preset",
-          "body": "Choose \"Black leather jacket\" and press Swap outfit."
-        },
-        {
-          "title": "Wait about half a minute",
-          "body": "You get a realistic result — same person, same pose and background, now in the leather jacket — with a before/after slider to compare."
+          "title": "Wait one to two minutes",
+          "body": "The swap runs on your device, not a server queue, so the wait is honest and steady. The paid [cloud plan](/pricing/) finishes the same job in about a minute."
         },
         {
           "title": "Download the result",
-          "body": "A free watermarked 720px preview download (sign in to download it)."
+          "body": "You get a watermark-free PNG at the size you started with, plus a before-and-after view so you can check the seams before saving."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your photo stays yours",
+      "body": "The free swap is a browser-based photo edit: the picture is split and re-dressed inside your own browser, and the file is never uploaded anywhere.",
+      "items": [
+        {
+          "title": "Nothing uploaded on the free path",
+          "body": "No account, no cloud storage, no copy kept after the tab closes. The finished image is created and saved on your device."
         },
         {
-          "title": "Or swap a written look instead",
-          "body": "A description like \"a light, airy summer dress\" changes only the outfit, never the face or the pose."
+          "title": "The paid plan is the only exception",
+          "body": "If you buy a plan, each paid swap sends"
+        },
+        {
+          "title": "No tracking on your images",
+          "body": "The site runs no advertising cookies and does not build profiles from your pictures. Questions go through the [contact form](/contact/) or the [privacy policy](/privacy/)."
         }
-      ],
-      "title": "A complete example: sample photo to leather-jacket result"
+      ]
     },
     {
-      "body": "The free swap runs on your device, so your photo never leaves your browser and you never create an account. Paid cloud uses are different by design: the picture is sent to the site's server, processed there on a stronger model, and handled for that request alone. Free device use and paid cloud use are clearly separated, and the [pricing page](/pricing/) lists exactly what the paid plans include. Cloud HD swaps open soon — nothing is sold yet.",
-      "id": "upload-boundary",
-      "title": "Does the photo get uploaded? Free on-device vs paid cloud, clearly drawn"
+      "id": "faq",
+      "title": "Questions people ask first",
+      "body": "Short answers to what visitors most often want to know before trying a swap."
     },
     {
-      "body": "The whole tool works free in your browser, with no sign up and nothing to install. If you would rather get the result from a stronger cloud model instead of your device, the paid plans on the [pricing page](/pricing/) will sell cloud uses once they open.",
-      "id": "free-and-cloud",
-      "items": [],
-      "title": "Free on your device"
-    },
-    {
-      "body": "Scroll back up, paste a line from the [outfit swap prompts](/prompts/), upload your photo, and see the outfit on you.",
-      "id": "swap-now",
-      "title": "Pick an outfit, try it in the tool now"
+      "id": "start",
+      "title": "Ready to see it",
+      "body": "Pick an outfit and watch your photo change — [swap an outfit now](/)."
     }
   ],
   "faq": [
     {
-      "answer": "No. Only a paid cloud use sends your picture to the site's server, and it is handled for that request alone.",
-      "question": "Does my photo get uploaded?"
+      "question": "What kind of photo works best for an AI clothes swap?",
+      "answer": "A well-lit, front-facing photo where your full torso is visible and the current outfit is clearly separate from the background. Portraits where arms cross tightly over the chest, or heavy motion blur, make the clothing outline harder to read and the result less tidy. Photos you took yourself are the safest choice — see the acceptable use policy for what the tool may and may not be used on."
     },
     {
-      "answer": "Three things: a preset outfit from the site's collection, a photo of a real garment, or a written description. A description gives you the most control over fabric, colour and cut.",
-      "question": "What can I use as the outfit?"
+      "question": "Is it really free, or is there a catch?",
+      "answer": "The swap itself is free: one free swap, no sign-up, no watermark, and the download is a clean PNG. The only thing that costs money is the optional paid plan — a stronger model that finishes faster and handles tricky fabrics better. Pricing is on the pricing page, and nothing about the free result is limited or marked up."
     },
     {
-      "answer": "It depends on your device. A recent desktop browser finishes sooner than an older phone, because the work happens on your hardware. On the paid plans the processing happens on the site's server instead.",
-      "question": "How long does a free swap take?"
+      "question": "How long does a swap take, and what counts as one swap?",
+      "answer": "A device swap usually takes one to two minutes from upload to finished download. One swap means one finished picture from one photo and one outfit; changing the outfit and running it again counts as another swap."
     },
     {
-      "answer": "Only cloud uses, which process your photo on a server instead of your device. They will be sold as a monthly or yearly plan or a one-off credit pack — the [pricing page](/pricing/) has the full prices. Cloud HD swaps open soon. The tool itself costs nothing to use on your device.",
-      "question": "What is actually paid here?"
-    },
-    {
-      "answer": "Adjust the outfit wording or try a clearer photo, then run it again. If it keeps failing, tell us through the [contact page](/contact/) with the input you used and what you expected. Results are generated, not guaranteed.",
-      "question": "A result looked wrong. What now?"
-    },
-    {
-      "answer": "One free swap a day on your own device, and the download is the same one a paid cloud use gives you. If the free swap fails, nothing was spent and nothing was uploaded — just run it again.",
-      "question": "How many free swaps do I get, and what do downloads include?"
+      "question": "Whose photos am I allowed to swap?",
+      "answer": "Use photos of yourself, or photos you have permission to edit. Swapping clothes onto someone else's picture without their consent, and any adult or deceptive use, is not allowed — the acceptable use policy spells out the rules, and the tool enforces them."
     }
   ],
   "schema": {
@@ -143,75 +93,49 @@
       {
         "@type": "SoftwareApplication",
         "name": "Clothes Swap",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "dateModified": "2026-12-17",
         "url": "https://swaptryon.com/",
-        "description": "Free AI clothes swap: change outfits on your own photo in the browser, no sign up.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "5.00",
-            "priceCurrency": "USD",
-            "description": "13 cloud uses a month"
-          },
-          {
-            "@type": "Offer",
-            "name": "Credit pack",
-            "price": "2.99",
-            "priceCurrency": "USD",
-            "description": "3 cloud uses, once, never expire"
-          }
-        ]
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "Free browser-based AI clothes swap: upload a photo, choose an outfit, download a watermark-free result. No sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does my photo get uploaded?",
+            "name": "What kind of photo works best for an AI clothes swap?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free swap runs entirely in your browser and your photo never leaves your device. Only a paid cloud use sends your picture to the site's server, and it is handled for that request alone."
+              "text": "A well-lit, front-facing photo where your full torso is visible and the current outfit is clearly separate from the background. Portraits where arms cross tightly over the chest, or heavy motion blur, make the clothing outline harder to read and the result less tidy."
             }
           },
           {
             "@type": "Question",
-            "name": "What can I use as the outfit?",
+            "name": "Is it really free, or is there a catch?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Three things: a preset outfit from the site's collection, a photo of a real garment, or a written description. A description gives you the most control over fabric, colour and cut."
+              "text": "The swap itself is free: no sign-up, no watermark, and the download is a clean PNG. The only thing that costs money is the optional paid plan, which finishes faster and handles tricky fabrics better."
             }
           },
           {
             "@type": "Question",
-            "name": "How long does a free swap take?",
+            "name": "How long does a swap take, and what counts as one swap?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on your device. A recent desktop browser finishes sooner than an older phone, because the work happens on your hardware. On the paid plans the processing happens on the site's server instead."
+              "text": "A device swap usually takes one to two minutes from upload to finished download. One swap means one finished picture from one photo and one outfit."
             }
           },
           {
             "@type": "Question",
-            "name": "What is actually paid here?",
+            "name": "Whose photos am I allowed to swap?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only cloud uses, which process your photo on a server instead of your device. They will be sold as a monthly or yearly plan or a one-off credit pack — the pricing page has the full prices. Cloud HD swaps open soon. The tool itself costs nothing to use on your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "A result looked wrong. What now?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Adjust the outfit wording or try a clearer photo, then run it again. If it keeps failing, tell us through the contact page with the input you used and what you expected. Results are generated, not guaranteed."
+              "text": "Use photos of yourself, or photos you have permission to edit. Swapping clothes onto someone else's picture without consent and any adult or deceptive use is not allowed."
             }
           }
         ]

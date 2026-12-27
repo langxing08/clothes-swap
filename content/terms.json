@@ -1,76 +1,51 @@
 {
-  "title": "Terms of Service — Clothes Swap",
-  "description": "The terms of using Clothes Swap: acceptable use, what the tool promises and does not, liability, termination, and the site's independence.",
-  "h1": "Terms of service",
-  "heroText": "By using Clothes Swap you agree to these terms. The short version: use your own photos, results are generated without guarantee, and the site is independent.",
-  "ctas": [],
+  "title": "Terms of Service | Clothes Swap",
+  "description": "The terms for using Clothes Swap: use the free device tool as you like, buy cloud swaps for the stronger cloud model, and respect the acceptable use rules.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the acceptable use rules",
+      "href": "/acceptable-use/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool only with photos you have the right to use, and only to dress the person in them, and do not resell the service itself. The six categories below are prohibited to generate or upload on Clothes Swap, named exactly as the [Acceptable Use Policy](/acceptable-use/) defines them. Misleading or harmful images of real people are covered by the deepfake rule.",
-      "items": [
-        {
-          "title": "Pornography and NSFW content",
-          "body": "You are prohibited to generate or upload sexually explicit imagery, nudity, or sexualised depictions of any person, including attempts to undress or reveal a body the source photo does not show."
-        },
-        {
-          "title": "Violence and gore",
-          "body": "You are prohibited to generate or upload graphic violence, gore, bodily harm, or imagery that glorifies or depicts suffering."
-        },
-        {
-          "title": "Hate speech",
-          "body": "You are prohibited to generate or upload content that attacks, demeans or dehumanises people based on race, ethnicity, national origin, religion, gender, sexual orientation, disability or any other protected characteristic."
-        },
-        {
-          "title": "Child-unsafe content (CSAM)",
-          "body": "You are prohibited to generate or upload any sexualised depiction of a minor, clothed or not. This category is illegal everywhere and is reported to the authorities without exception."
-        },
-        {
-          "title": "Deepfakes and impersonation of real people",
-          "body": "You are prohibited to generate or upload images that place a real, identifiable person in clothing or situations they never agreed to, presented as authentic or used to deceive."
-        },
-        {
-          "title": "Copyright and trademark infringement",
-          "body": "You are prohibited to generate or upload content that reproduces protected designs, brand marks or other intellectual property you do not own or have no licence to use."
-        }
-      ]
+      "id": "service",
+      "title": "The service",
+      "body": "Clothes Swap is an AI clothes swapper with two ways to work: a free swap that runs on your own device, and paid cloud swaps that use a stronger cloud model. The free tool is offered as it is; results depend on your photo and your device, so check a result before you rely on it."
     },
     {
-      "id": "reporting-violations",
-      "title": "Reporting violations",
-      "body": "If you find content or use that breaks these terms, report it by email to [hello@swaptryon.com](mailto:hello@swaptryon.com) or through the site's [contact page](/contact/). Include the image, the prompt or description that was used, and which rule above was broken, so the report can be checked and answered. Reports are handled impartially, and the identity of the reporter is never shared with the reported account."
+      "id": "your-content",
+      "title": "Your photos and your rights",
+      "body": "You keep all rights to the photos you open and the results you download. You confirm you have the right to use every photo you give the tool. You may not use the service in the ways the acceptable use policy rules out."
     },
     {
-      "id": "moderation-enforcement",
-      "title": "Moderation and enforcement",
-      "body": "Reported content is reviewed and verified against these terms and the [Acceptable Use Policy](/acceptable-use/) before any action is taken. Where a violation is confirmed, the site may refuse the generation, delete the violating output, suspend or terminate the account, and forfeit the allowance tied to the violation — unused paid cloud uses for the current period are not renewed, as set out under [Termination](#termination). The full graduated scale of enforcement, from a warning to a permanent ban, is described in the [Acceptable Use Policy](/acceptable-use/)."
-    },
-    {
-      "id": "warranty",
-      "title": "What the tool promises",
-      "body": "The tool generates images, and generated results are not guaranteed: a swap may not match your description, and no result is warranted accurate or fit for a particular purpose. Free use is provided as is; paid cloud uses are sold as attempts, not as outcomes."
+      "id": "paid-plans",
+      "title": "Paid plans and cancellation",
+      "body": "Cloud swaps are sold on the plans shown on the pricing page. Subscriptions renew until you cancel, and you can cancel anytime; cancelling stops the next charge at the end of the current period. Details on refunds sit on the refund policy page."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent local law allows, the site is not liable for indirect or consequential loss arising from use of the tool or from any result made with it. Nothing here limits liability that cannot be limited by law."
-    },
+      "body": "The service is provided without warranties to the extent the law allows. Clothes Swap is not liable for losses arising from results you rely on commercially without checking them first."
+    }
+  ],
+  "faq": [
     {
-      "id": "termination",
-      "title": "Termination",
-      "body": "Your account can be suspended for breaking these terms. If that happens, unused paid cloud uses for the current period are not renewed but the period already paid is not refunded beyond the refund policy."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "Clothes Swap is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any brand, garment maker or tool named anywhere on the site."
+      "question": "Can I use the swapped photos commercially?",
+      "answer": "Yes, for photos you have the right to use. The result is yours to download and use, but you are responsible for having permission for the person photo and any garment reference you gave the tool."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service — Clothes Swap",
-    "url": "https://swaptryon.com/terms/"
+    "@type": "Article",
+    "headline": "Terms of Service | Clothes Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }

@@ -1,96 +1,216 @@
 {
-  "title": "Pricing — Clothes Swap Is Free",
-  "description": "Clothes Swap is free to use on your own device. Paid plans sell cloud uses only: Pro at $5 a month or $50 a year, or a $2.99 credit pack of 3 uses that never expire. The paid tiers open soon — cloud HD downloads are not open yet.",
-  "h1": "Pricing for Clothes Swap",
-  "heroText": "The tool is free to use on your own device. These plans are for one thing only: getting your result from the cloud instead of waiting for your hardware. You can go back and [use the tool free](/) at any time. The paid tiers open soon — nothing is sold here yet.",
+  "title": "Pricing – Clothes Swap Is Free Today",
+  "description": "Free browser swaps with no sign-up; paid plans add a faster cloud model. Pro from $2.19 for your first month, Studio for heavy users, or a $7 pack of 20 swaps.",
+  "h1": "Clothes Swap pricing",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Use the tool free",
+      "label": "Try it free",
       "href": "/",
       "primary": false
+    },
+    {
+      "label": "Get Pro — first month $2.19",
+      "href": "/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Get Pro yearly — $59",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Get Studio yearly — $199",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual"
+    },
+    {
+      "label": "Buy 20 Cloud Swaps — $7",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-20"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan sells cloud uses; nothing else is sold. Cloud HD downloads open with checkout. Cancel anytime once buying starts.",
+      "body": "Clothes Swap's plans are for people who want the free swap more often, faster, or on harder photos. The free swap always stays as it is.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Use the whole tool on your own device, no sign-in. Free use runs on your device and spends no credits."
+          "body": "One free swap, right in your browser — no sign-up, no watermark, and your photo never leaves your device. Preset outfits and the [prompt library](/prompts/), usually done in 1–2 minutes."
         },
         {
           "title": "Pro",
-          "body": "$5 a month. 13 cloud uses a month, results from the cloud instead of waiting on your device. Cloud HD downloads open soon. Recommended."
+          "body": "Your swap back in about a minute, with the outfit draped like a real photo: 40 cloud swaps a month on a stronger cloud model, full-resolution watermark-free downloads, and your own uploaded garment references. Annual view: $4.92/mo, billed $59 yearly — save 18%."
         },
         {
-          "title": "Pro yearly",
-          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly — the same 13 cloud uses every month, billed once for the year."
+          "title": "Studio",
+          "body": "Run a whole outfit shoot: 120 cloud swaps a month, priority queue so your jobs run first, and batch mode to try several outfits on one photo. Annual view: $16.58/mo, billed $199 yearly — save 17%."
         },
         {
-          "title": "Credit pack",
-          "body": "$2.99 once. 3 cloud uses that never expire. Pay once, nothing to renew — no subscription to cancel."
+          "title": "20 Cloud Swaps",
+          "body": "Pay once, keep 20 higher-fidelity cloud swaps that never expire. No subscription, no renewal — made for a graduation photo, a one-off event picture, an occasional user."
         }
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One row per difference.",
+      ],
       "table": {
-        "caption": "Clothes Swap plans compared",
+        "caption": "What today's charge is",
         "columns": [
           "Plan",
-          "You pay",
-          "Cloud uses",
-          "Term",
-          "Suits"
+          "You pay today",
+          "Then"
         ],
         "rows": [
           {
             "cells": [
-              "Free",
-              "$0",
-              "None",
-              "Forever",
-              "Trying the tool"
+              "Pro monthly",
+              "$2.19 first month ($5.99 struck)",
+              "then $5.99/mo, cancel anytime"
             ],
             "status": "working",
-            "recordKey": "tier-free"
-          },
-          {
-            "cells": [
-              "Pro",
-              "$5 / month",
-              "13 / month",
-              "Renews monthly",
-              "Regular use — the swap runs on a server instead of waiting on your device"
-            ],
-            "status": "working",
-            "recordKey": "tier-pro"
+            "sourceUrl": "https://swaptryon.com/pricing/"
           },
           {
             "cells": [
               "Pro yearly",
-              "$50 / year ($4.17 / month)",
-              "13 / month",
-              "Renews yearly",
-              "Saving two months of monthly pricing"
+              "$59 today ($71.88 struck)",
+              "renews $59/yr"
             ],
             "status": "working",
-            "recordKey": "tier-pro-annual"
+            "sourceUrl": "https://swaptryon.com/pricing/"
           },
           {
             "cells": [
-              "Credit pack",
-              "$2.99 once",
-              "3, never expire",
-              "One-time",
-              "Occasional cloud results — 3 uses that never expire"
+              "Studio monthly",
+              "$19.99",
+              "renews $19.99/mo"
             ],
             "status": "working",
-            "recordKey": "tier-pack"
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$199 today ($239.88 struck)",
+              "renews $199/yr"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "20 Cloud Swaps",
+              "$7 once",
+              "never renews"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Card, Google Pay, Apple Pay and Link at checkout."
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "Every row is a real difference between the tiers; anything not listed is the same everywhere.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "20 Cloud Swaps"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where the swap runs",
+              "your device",
+              "cloud model",
+              "cloud model"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Cloud swaps",
+              "—",
+              "40 a month",
+              "120 a month"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Typical time",
+              "1–2 minutes",
+              "under a minute",
+              "under a minute"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Download",
+              "watermark-free PNG",
+              "full-resolution PNG",
+              "full-resolution PNG"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Own garment reference upload",
+              "no",
+              "yes",
+              "yes"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Priority queue",
+              "no",
+              "no",
+              "yes"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
+          },
+          {
+            "cells": [
+              "Batch outfits on one photo",
+              "no",
+              "no",
+              "yes"
+            ],
+            "status": "working",
+            "sourceUrl": "https://swaptryon.com/pricing/"
           }
         ]
       }
@@ -98,60 +218,113 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How payment, cancelling and refunds work."
+      "body": "How paying, cancelling and refunds work."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime. Cancelling stops the next renewal, and you keep the cloud uses of the period you already paid for until it ends."
+      "question": "What will I actually be charged?",
+      "answer": "Exactly the figure on the card you buy. The Pro card shows the first-month price large with the regular monthly price struck through beside it, because the lower figure applies to your first month only and only for new customers. Yearly cards show the per-month equivalent; the pack is a single one-time charge with nothing recurring."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Refunds follow the site's refund policy. Read the terms and the process on [the refunds page](/refund/) before or after buying."
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime, without giving a reason. Cancelling stops the next renewal; your plan and its swaps stay active to the end of the period you already paid for, and afterwards you fall back to the free browser swap with nothing you made deleted."
     },
     {
-      "question": "Do the prices include tax?",
-      "answer": "The hosted checkout states any tax that applies before you confirm payment, so the total you see at checkout is what you pay."
+      "question": "Do pack swaps expire?",
+      "answer": "No. The 20 Cloud Swaps pack never expires and never renews — when the twenty are used, it is simply finished. Subscription swaps are different: their monthly allowance resets at the start of each billing cycle."
     },
     {
-      "question": "How do I pay?",
-      "answer": "By card, through a hosted checkout. Your payment details are held by the payment provider and never by this site."
+      "question": "What is your refund policy?",
+      "answer": "Refunds follow the refund policy page, which states when a charge can be returned and how to ask. Billing questions that the policy does not settle go through the contact form."
+    },
+    {
+      "question": "What counts as one cloud swap?",
+      "answer": "One cloud swap is one finished picture: one input photo and one outfit, processed on the stronger cloud model. Retrying the same photo with a different outfit is a separate swap, on every paid plan."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Clothes Swap cloud plans",
-        "url": "https://swaptryon.com/pricing/",
-        "description": "Cloud uses of the Clothes Swap tool, sold as a monthly or yearly plan or a one-off credit pack. Free use on your own device costs nothing. The paid tiers open soon.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Clothes Swap"
-        },
+        "@type": "SoftwareApplication",
+        "name": "Clothes Swap",
+        "url": "https://swaptryon.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
         "offers": [
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "5.00",
+            "price": "5.99",
             "priceCurrency": "USD",
-            "availability": "https://schema.org/PreOrder"
+            "description": "40 cloud swaps a month"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
-            "price": "50.00",
+            "price": "59",
             "priceCurrency": "USD",
-            "availability": "https://schema.org/PreOrder"
+            "description": "40 cloud swaps a month, billed yearly"
           },
           {
             "@type": "Offer",
-            "name": "Credit pack",
-            "price": "2.99",
+            "name": "Studio",
+            "price": "19.99",
             "priceCurrency": "USD",
-            "availability": "https://schema.org/PreOrder"
+            "description": "120 cloud swaps a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "199",
+            "priceCurrency": "USD",
+            "description": "120 cloud swaps a month, billed yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "20 Cloud Swaps",
+            "price": "7",
+            "priceCurrency": "USD",
+            "description": "20 one-time cloud swaps that never expire"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://swaptryon.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://swaptryon.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime, without giving a reason. Cancelling stops the next renewal; your plan stays active to the end of the period you already paid for, and afterwards you fall back to the free browser swap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do pack swaps expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 20 Cloud Swaps pack never expires and never renews. Subscription swaps are different: their monthly allowance resets at the start of each billing cycle."
+            }
           }
         ]
       }

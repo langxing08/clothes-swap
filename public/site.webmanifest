@@ -1,11 +1,11 @@
 {
   "name": "Clothes Swap",
   "short_name": "Clothes Swap",
-  "description": "Swap clothes on your own photo in your browser. Pick a preset outfit or upload a garment and get a realistic try-on result — free, no sign up.",
+  "description": "Swap clothes in any photo with AI, right in your browser. Try the sample photo first: no sign up, photos never leave your device, watermark-free PNG download.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#eef0e9",
-  "theme_color": "#eef0e9",
+  "background_color": "#0e3b3a",
+  "theme_color": "#0e3b3a",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,36 +1,31 @@
 {
-  "title": "Cookie Policy — Clothes Swap",
-  "description": "How Clothes Swap uses cookies and local storage on your device, and how to control or clear them in your own browser.",
-  "h1": "Cookie policy",
+  "title": "Cookie Policy | Clothes Swap",
+  "description": "How Clothes Swap uses cookies and browser storage: your free swap needs no cookies for your photos, which never leave your device.",
+  "h1": "Cookie Policy",
   "heroText": "",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Read the full privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What we store",
-      "body": "Clothes Swap keeps a very small footprint. The free outfit swap runs in your browser: you upload a photo, choose an outfit, and get the result without the page sending either to a server. Your photo, the reference garment and the finished picture stay on your own device, and the tool needs no account or tracking cookie to work."
+      "id": "what-we-use",
+      "title": "What this site stores in your browser",
+      "body": "Your free swap runs without an account, so no cookie is needed to identify you while you use the tool. The site may keep small items in your browser storage, such as a preference you set, so the tool remembers it on your next visit."
     },
     {
-      "id": "how-it-works-on-your-device",
-      "title": "Local storage for the tool",
-      "body": "To make the tool work, the page stores a few entries in your browser's local storage: your preferences between visits, and, briefly, the working files for the swap you are running. That covers photo privacy in practice: your picture and the garment you choose never leave your device during a free swap. Clear them any time from your browser settings, and the tool will still work the next time you visit."
-    },
-    {
-      "id": "cloud-requests",
-      "title": "When a request leaves your device",
-      "body": "A paid cloud request sends your input to our server to process it, the same as any online shopping or virtual try on service. That transfer is handled by the server and standard security headers, not by cookies, and no photo is kept for advertising. For how uploads are handled, read our [privacy policy](/privacy/)."
-    },
-    {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "Every major browser lets you block or delete cookies and site data. Blocking strictly necessary storage may prevent the tool from remembering your settings, but the free swap itself does not depend on any tracking cookie."
+      "id": "third-parties",
+      "title": "Third-party cookies",
+      "body": "The checkout for paid cloud swaps runs with the payment provider, which may set its own cookies during a purchase to process the payment securely. The site carries no advertising cookies."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "url": "https://swaptryon.com/cookies/",
+    "@type": "Article",
+    "headline": "Cookie Policy | Clothes Swap",
     "publisher": {
       "@type": "Organization",
       "name": "Clothes Swap",

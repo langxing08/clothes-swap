@@ -1,31 +1,88 @@
 {
-  "title": "AI Models and How Results Are Made — Clothes Swap",
-  "description": "Which AI models Clothes Swap uses and where they run: Google MediaPipe Selfie Multiclass segmentation on your device for the free swap, and OpenAI's gpt-image-1 image model for the paid cloud lane, which is not yet enabled.",
-  "dateModified": "2026-12-23",
-  "h1": "AI Models and How Results Are Made",
-  "heroText": "This page names the actual models behind Clothes Swap and states plainly where each one runs, what it does to your photo, and which parts are live today versus announced but not yet enabled.",
-  "ctas": [],
+  "title": "The AI Model Behind Clothes Swap – On-Device Swap",
+  "description": "How the AI clothes swapper works: an on-device model that swaps clothes on your photo in the browser, what it does well, its limits, and when the cloud model is worth it.",
+  "h1": "The AI Model Behind Clothes Swap",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Try a free swap now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See outfit prompt ideas",
+      "href": "/prompts/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "on-device-lane",
-      "title": "The free lane: on-device segmentation and in-browser compositing",
-      "body": "The free swap runs on your device. It uses Google MediaPipe Selfie Multiclass segmentation (the selfie_multiclass_256x256.tflite model from MediaPipe Vision Tasks) to find the person and the garment region in your photo, all locally in your browser. The outfit you choose is then painted onto that region by an image compositing pipeline in the page. No model server, no upload and no cloud call is involved at any step: the photo you give the tool stays in your browser the whole time."
+      "id": "on-device",
+      "title": "What runs on your device",
+      "body": "Clothes Swap runs an image-to-image neural network inside your browser. You give it a person photo and an outfit, and the model redraws the clothing region around the person's actual pose, lighting and body shape, then hands you the finished image to download. The photo never leaves your device, and the result carries no watermark.",
+      "items": [
+        {
+          "title": "How the swap works",
+          "body": "The model separates the person from the clothing, reads the pose and body contours, and paints the new garment into that region so folds and shadows follow the original photo. A suit photo keeps its lapels, buttons and shoulder line because those come from the reference garment."
+        },
+        {
+          "title": "What it needs from your device",
+          "body": "The model needs a recent desktop browser such as Chrome or Edge. A newer laptop or desktop handles it comfortably; older machines or phones may be slow or refuse to run it at all."
+        }
+      ]
     },
     {
-      "id": "cloud-lane",
-      "title": "The paid cloud lane: an OpenAI image model",
-      "body": "The paid plans are planned to use OpenAI's gpt-image-1 image model, served through OpenAI's API. That lane is coming soon and is not yet enabled: cloud generation is not currently available on this site, no checkout is offered, and nothing is charged. When the cloud lane opens it will send your photo and outfit to that model to produce a higher-fidelity result than on-device compositing can, and the content safety scan described in the acceptable use policy will run on every request before the model is called."
+      "id": "limits",
+      "title": "Where the on-device result falls short",
+      "body": "Honest limits, because you will meet them. The model is fastest and cleanest on clear, front-facing photos with plain backgrounds, and weaker on the harder cases below.",
+      "items": [
+        {
+          "title": "Complex poses and occlusions",
+          "body": "Arms crossed over the garment, hands in pockets, or a jacket held closed confuse the clothing region, and parts of the original outfit can survive the swap."
+        },
+        {
+          "title": "Fine patterns and logo fabric",
+          "body": "Small stripes, checks or printed logos on the reference garment can come through blurred or shifted, since the model redraws fabric rather than pasting it."
+        },
+        {
+          "title": "Output resolution",
+          "body": "The result matches the model's working resolution, not always your original file. A large studio photo can come back softer than it went in."
+        }
+      ]
     },
     {
-      "id": "what-this-means",
-      "title": "What this means for your result",
-      "body": "Because the free lane is segmentation plus compositing rather than a generative model, its strength is speed, privacy and a result that keeps your own pose and background exactly; its limit is that the garment is painted rather than re-draped, so fine fabric physics differ from a full try-on model. The paid cloud lane exists to close that gap with OpenAI's gpt-image-1 image model, and this page will be updated the day it is switched on."
+      "id": "cloud",
+      "title": "When the stronger cloud model is worth it",
+      "body": "For the cases above, Clothes Swap offers paid cloud swaps on the [pricing page](/pricing/): a stronger cloud model that reconstructs the whole image at higher fidelity, so fine fabric patterns and difficult poses hold up. A paid cloud swap sends your input to our server. The free swap stays on your device and nothing is uploaded."
+    },
+    {
+      "id": "compare",
+      "title": "Judging a swap yourself",
+      "body": "Check the same four things on every result, whether from this tool or another AI clothes changer: garment edges against the body, whether the pose survived, fabric detail, and lighting direction. A before after slider of your own photo and the result makes the differences obvious in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the on-device model as good as a cloud one?",
+      "answer": "For clear front-facing photos, yes: the swap is realistic and there is no watermark on the download. For complex poses, fine fabric patterns or maximum resolution, the paid cloud model gives a cleaner result."
+    },
+    {
+      "question": "Why does the swap sometimes keep part of the old outfit?",
+      "answer": "The model reads the clothing region from the pose. When arms or hands cover the garment, the region is harder to separate, and some of the original clothing can remain. A clearer photo usually fixes it."
+    },
+    {
+      "question": "Does the model train on my photo?",
+      "answer": "No. The free swap runs on your device and nothing is uploaded, so there is nothing to train on. A paid cloud swap processes your input to return your result; we do not use it to train models."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "AI Models and How Results Are Made — Clothes Swap",
-    "url": "https://swaptryon.com/ai-models/"
+    "@type": "Article",
+    "headline": "The AI Model Behind Clothes Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }

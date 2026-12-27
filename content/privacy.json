@@ -1,54 +1,60 @@
 {
-  "title": "Privacy Policy — Clothes Swap",
-  "description": "What Clothes Swap handles: your tool inputs, your account email and checkout records. What is kept, what is never kept, and how to reach us about it.",
-  "h1": "Privacy policy",
-  "heroText": "This site handles only what you give it: what you put into the tool, your account email if you buy, and the records the hosted checkout keeps.",
-  "ctas": [],
+  "title": "Privacy Policy – Your Photos Never Leave Your Device",
+  "description": "How Clothes Swap handles your photos: the free clothes swap runs on your device and never uploads your photo; a paid cloud swap sends your input to our server.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read how the tool runs",
+      "href": "/ai-models/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "data-we-handle",
-      "title": "What we handle",
-      "body": "Three categories, nothing else.",
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Clothes Swap needs no sign up and no account. When you use the free tool, your person photo and your chosen outfit are processed on your own device, and the finished file is never uploaded to us.",
       "items": [
         {
-          "title": "What you give the tool",
-          "body": "Your photo, a garment photo or outfit description, and your settings. They are used to do the job you asked for, and on the free path they never leave your browser."
+          "title": "Free swaps stay on your device",
+          "body": "The photo you open and the result you download never leave your browser. We do not receive a copy, and there is no server-side folder of customer photos."
         },
         {
-          "title": "Account email",
-          "body": "Collected at sign-in for purchases, receipts and notices. Kept while the account is open, deleted on request."
-        },
-        {
-          "title": "Payment details",
-          "body": "Entered at checkout and held by the payment provider, never by this site."
+          "title": "Paid cloud swaps do send data",
+          "body": "A paid cloud swap needs a stronger cloud model, so that one request sends your input photo and outfit reference to our server, which returns the finished image. We keep your email from checkout and standard payment records handled by the payment provider."
         }
       ]
     },
     {
-      "id": "processors",
-      "title": "Who processes it",
-      "body": "The free swap runs in your own browser, so no processor touches it. A paid cloud use sends your input to the site's server, which runs it for that request alone. The account email sits with the site's sign-in provider, and payments with the hosted checkout provider."
+      "id": "data-retention",
+      "title": "What we keep and for how long",
+      "body": "For a cloud swap we keep the request only as long as needed to produce and hand back your result, plus the billing records the payment provider requires. Free-swap photos are never stored, because they never reach us."
     },
     {
-      "id": "retention",
-      "title": "How long anything is kept",
-      "body": "Tool inputs are kept only for the request and not afterwards, unless you save the result yourself. Emails and purchase records live as long as the account does."
+      "id": "requests",
+      "title": "Your questions and requests",
+      "body": "Write to us through the form on the contact page. Ask what data a swap involved, or ask for deletion of anything tied to your account, and include the email you paid with so we can find the records."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the free tool store my photo?",
+      "answer": "No. The free swap runs entirely on your device: your photo is read by your browser, the swapped result is made there, and neither file is uploaded to us."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off by default, so a free swap runs on your device and uploads nothing. With it on, your photo and outfit input are stored only to run your swap, are never used to train a model, and are deleted automatically within 7 days."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "You can ask what is held about you, ask for it deleted, or withdraw consent to non-essential contact at any time. Write through the form on the [contact page](/contact/); include the email tied to the account so the request can be matched."
+      "question": "What about a paid cloud swap?",
+      "answer": "A cloud swap sends your input photo and outfit reference to our server so a stronger cloud model can process it, and the finished image comes back to you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy — Clothes Swap",
-    "url": "https://swaptryon.com/privacy/"
+    "@type": "Article",
+    "headline": "Privacy Policy – Your Photos Never Leave Your Device",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Clothes Swap",
+      "url": "https://swaptryon.com/"
+    }
   }
 }

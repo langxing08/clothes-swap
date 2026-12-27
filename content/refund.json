@@ -1,36 +1,42 @@
 {
-  "title": "Refunds and Cancellations — Clothes Swap",
-  "description": "How to cancel a Clothes Swap plan, when unused cloud credits carry over, and when to ask for a refund.",
-  "h1": "Refunds and cancellations",
+  "title": "Refund Policy | Clothes Swap",
+  "description": "Refunds and cancellations at Clothes Swap: cancel a subscription anytime, and cloud swap packs are one-time purchases whose credits never expire.",
+  "h1": "Refund Policy",
   "heroText": "",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Contact us about a payment",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "You can cancel the Pro subscription at any time through the payment provider's own account page, or by writing to us through the [contact form](/contact/). Cancelling stops the next charge. The plan and its 13 monthly cloud outfits stay active until the end of the period you already paid for."
+      "id": "cancellation",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel anytime. Cancelling stops future charges, and your plan and its monthly cloud swaps stay active to the end of the period you already paid for."
     },
     {
-      "id": "credits",
-      "title": "Unused credits",
-      "body": "The monthly cloud allowance resets with each billing cycle, so unused outfits do not roll over past the month you paid for. Credits from a one-time pack are different: they never expire, and they stay on your account even after you cancel a subscription."
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "Tell us through the form on the contact page within 14 days of a charge if a purchase was made in error or a cloud swap repeatedly failed to deliver a result, and include the email you paid with. We refund charges made in error and charges for cloud swaps that never delivered. Unused credits on an active subscription are not refundable, and a 20 Cloud Swaps pack is refundable only if it is unused."
     },
     {
-      "id": "when-to-ask-for-a-refund",
-      "title": "When to ask for a refund",
-      "body": "If a paid feature does not work for you, or you were charged after cancelling, tell us what happened and we will make it right — a fix, credits, or a refund of the affected charge. Send one message through the [contact form](/contact/) with the email you paid under, the date of the charge and a short description of the problem (which paid dress try-on request failed, or what the result looked like), and we will reply there."
-    },
+      "id": "packs",
+      "title": "One-time packs",
+      "body": "The 20 Cloud Swaps pack is a one-time purchase, not a subscription: nothing renews, and the credits never expire, so there is no recurring charge to cancel."
+    }
+  ],
+  "faq": [
     {
-      "id": "charges",
-      "title": "What each plan charges",
-      "body": "The current prices and allowances are on the [pricing page](/pricing/): a monthly and a yearly Pro plan, and a one-time credit pack. What a paid cloud dress try-on does, and how it works, are explained on the tool's own page; this one covers what happens after a charge."
+      "question": "How do I cancel?",
+      "answer": "Cancel from the checkout account you paid with, or write to us through the form on the contact page with the email you paid with. Your plan stays active to the end of the paid period."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refunds and Cancellations",
-    "url": "https://swaptryon.com/refund/",
+    "@type": "Article",
+    "headline": "Refund Policy | Clothes Swap",
     "publisher": {
       "@type": "Organization",
       "name": "Clothes Swap",
