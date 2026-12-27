@@ -95,8 +95,10 @@
 /* Narrow containers: the frame's overflow-wrap:anywhere squeezes the
    actions to min-content and breaks "Contact" and "Sign-in coming soon"
    mid-word. Below ~23rem the actions wrap onto their own rows and every
-   control keeps its words on one line. */
-@container ss-header (max-width: 23rem) {
+   control keeps its words on one line. 23rem left the 390px phone header
+   (24.375rem of container) outside the rule, so the breakpoint sits just
+   above it. */
+@container ss-header (max-width: 24.6rem) {
   .ss-header-actions {
     flex-wrap: wrap;
     margin-left: 0;
@@ -1126,6 +1128,13 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 }
 .ss-plan[data-featured] :where(.ss-plan-price s, .ss-plan-note, .ss-plan-features li small) {
   color: #5d544e;
+}
+/* The tool-kit heading rule (.cs-plan h3, 0,1,1) re-colours the plan name
+   with the dark page's cream ink on top of the card's own daylight ink;
+   the featured card states its heading ink itself so nothing inside it
+   keeps the band ink. */
+.ss-plan[data-featured] h3 {
+  color: #24211f;
 }
 
 /* The photo drop and the mirror's empty state read as tone-step fills inside
