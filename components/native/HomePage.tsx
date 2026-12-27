@@ -80,7 +80,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <HeroTool id="swap-tool" title={content.h1} intro={content.heroText}>
-          <SwapTool strings={s} />
+          <SwapTool strings={{ tool: s.tool }} />
         </HeroTool>
         {body.map(renderSection)}
         {closing ? (

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T16:08:04.144Z",
+  "checkedAt": "2026-12-27T04:43:27.633Z",
   "page": "/pricing/",
   "sourceOfTruth": "backend/pricing.mjs",
   "renderedPageChecked": true,
@@ -7,31 +7,39 @@
     {
       "tier": "free",
       "page": "$0 (unlimited device swaps)",
-      "expected": "$0",
-      "rendered": "$0",
+      "expected": "",
       "verdict": "matched"
     },
     {
       "tier": "pack",
-      "page": "$2.99 once (3 uses)",
-      "expected": "$2.99",
-      "rendered": "$2.99",
+      "page": "$7 once (20 uses)",
+      "expected": "$7",
       "verdict": "matched"
     },
     {
       "tier": "pro",
-      "page": "$5/mo (13 uses/mo)",
-      "expected": "$5",
-      "rendered": "$5",
+      "page": "$5.99/mo (40 uses/mo)",
+      "expected": "$5.99, $2.19",
       "verdict": "matched"
     },
     {
       "tier": "pro-annual",
-      "page": "$50/yr ($4.17/mo, 13 uses/mo)",
-      "expected": "$4.17, $50",
-      "rendered": "$4.17, $50",
+      "page": "$59/yr ($4.92/mo, 40 uses/mo)",
+      "expected": "$59, $4.92",
+      "verdict": "matched"
+    },
+    {
+      "tier": "studio",
+      "page": "$19.99/mo (120 uses/mo)",
+      "expected": "$19.99",
+      "verdict": "matched"
+    },
+    {
+      "tier": "studio-annual",
+      "page": "$199/yr ($16.58/mo, 120 uses/mo)",
+      "expected": "$199, $16.58",
       "verdict": "matched"
     }
   ],
-  "summary": "Step-4 price verification closed: 4/4 tiers matched against backend/pricing.mjs — Free $0 (unlimited device swaps); Credit pack $2.99 once (3 uses); Pro $5/mo (13 uses/mo); Pro yearly $50/yr ($4.17/mo, 13 uses/mo); rendered /pricing/ carries no off-canon price."
+  "summary": "Step-4 price verification closed: 6/6 tiers matched against backend/pricing.mjs — Free $0 (unlimited device swaps); Credit pack $7 once (20 uses); Pro $5.99/mo (40 uses/mo); Pro yearly $59/yr ($4.92/mo, 40 uses/mo); rendered /pricing/ carries no off-canon price."
 }

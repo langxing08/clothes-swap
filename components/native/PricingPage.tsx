@@ -8,6 +8,7 @@
 import { Faq, Plans, PlanCard, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { pageUpdatedAt } from "../../lib/content";
+import { PLAN_PRICING } from "../../backend/pricing.mjs";
 import type { NativeRouteProps } from "./registry";
 import type { ReactNode } from "react";
 
@@ -21,15 +22,26 @@ type PricingSection = {
 };
 type Cta = { label?: string; href?: string; primary?: boolean };
 
-// The canon tier ids checkout charges (backend/pricing.mjs), in the approved
-// copy's order. Free has no checkout link; the others buy exactly their card.
-const TIERS = ["free", "pack", "pro", "pro-annual"] as const;
-type PaidTier = Exclude<(typeof TIERS)[number], "free">;
+// Card → tier, keyed by the approved copy's own card titles (never by index —
+// content order is copy, not contract). Free has no checkout link; pack, pro
+// and pro-annual buy exactly their card and are live products. Studio has no
+// live product yet (backend/pricing.mjs ∩ PAYMENT_PRODUCT_IDS), so its card
+// must not link to checkout — it answers honestly instead.
+const TIERS: Record<string, "free" | "pack" | "pro" | "pro-annual" | "studio"> = {
+  Free: "free",
+  Pro: "pro",
+  Studio: "studio",
+  "20 Cloud Swaps": "pack",
+};
+type PaidTier = "pack" | "pro" | "pro-annual";
+type AnyTier = "free" | PaidTier | "studio";
 
-const BUY_LABEL: Record<PaidTier, string> = {
+const BUY_LABEL: Record<AnyTier, string> = {
+  free: "Try it free",
   pack: "Buy the pack",
   pro: "Get Pro",
   "pro-annual": "Get Pro yearly",
+  studio: "Ask about Studio",
 };
 
 /** "$2.99 once" → price "$2.99", period "once"; "$5 / month" → "$5", "/ month". */
@@ -47,9 +59,25 @@ function sentences(body: string): string[] {
     .filter(Boolean);
 }
 
-/** The one action a paid card carries: this tier's own checkout, with the funnel tags. */
-function checkoutLink(tier: PaidTier, price: string, period?: string): ReactNode {
-  const priceText = period && period !== "once" ? `${price} ${period}` : price;
+/** The price a button states is the price checkout charges: the title's own price text when it has one, otherwise the pricing contract. */
+function canonPrice(tier: PaidTier): string {
+  switch (tier) {
+    case "pack": return `$${PLAN_PRICING["pack-20"].once} once`;
+    case "pro": return `$${PLAN_PRICING.pro.monthly} / month`;
+    case "pro-annual": return `$${PLAN_PRICING["pro-annual"].yearly} / year`;
+  }
+}
+
+/** The one action a card carries: this tier's own checkout (funnel tags on), never another tier's. Studio has no live product yet, so it asks instead of buying. */
+function cardAction(tier: AnyTier, price: string, period?: string): ReactNode {
+  if (tier === "free") {
+    return <a className="ss-secondary" href="/#swap-tool">Try it free</a>;
+  }
+  if (tier === "studio") {
+    return <a className="ss-secondary" href="/contact/">Ask about Studio</a>;
+  }
+  const priceText = price || canonPrice(tier);
+  const withPeriod = period && period !== "once" ? `${priceText} ${period}` : priceText;
   return (
     <a
       className="ss-primary"
@@ -60,8 +88,33 @@ function checkoutLink(tier: PaidTier, price: string, period?: string): ReactNode
       data-shipsite-moment="page"
       data-shipsite-offer={tier}
     >
-      {`${BUY_LABEL[tier]} – ${priceText}`}
+      {`${BUY_LABEL[tier]} – ${withPeriod}`}
     </a>
+  );
+}
+
+function PlanTable({ section }: { section: PricingSection & { table: NonNullable<PricingSection["table"]> } }) {
+  return (
+    <div className="ss-scroll">
+      <table>
+        <thead>
+          <tr>
+            {(section.table.columns ?? []).map((col, i) => (
+              <th key={i} scope="col">{col}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {(section.table.rows ?? []).map((row, ri) => (
+            <tr key={ri}>
+              {(row.cells ?? []).map((cell, ci) =>
+                ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}>{cell}</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -90,28 +143,25 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
           ) : null}
           <Plans>
             {planItems.map((item, index) => {
-              const tier = TIERS[index] ?? "free";
+              const tier = TIERS[item.title ?? ""] ?? "free";
               const [name = "", priceText = ""] = (item.title ?? "").split(" – ");
               const { price, period } = splitPrice(priceText);
               return (
                 <PlanCard
-                  key={tier}
+                  key={`${tier}-${index}`}
                   name={name}
                   price={price}
                   period={period}
                   features={sentences(item.body ?? "")}
                   featured={tier === "pack"}
-                  action={
-                    tier === "free" ? (
-                      <a className="ss-secondary" href="/#swap-tool">Try it free</a>
-                    ) : (
-                      checkoutLink(tier as PaidTier, price, period)
-                    )
-                  }
+                  action={cardAction(tier, price, period)}
                 />
               );
             })}
           </Plans>
+          {plansSection?.table?.rows?.length ? (
+          <PlanTable section={plansSection as PricingSection & { table: NonNullable<PricingSection["table"]> }} />
+        ) : null}
         </Section>
         {sections.map((section, index) => {
           if (section === plansSection) return null; // already the first screen

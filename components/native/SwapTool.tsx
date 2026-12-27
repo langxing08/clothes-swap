@@ -90,7 +90,7 @@ async function pollCloudJob(
 // paid cloud swap that actually completes.
 let firstPaidLogged = false;
 
-export function SwapTool({ strings: s }: { strings: UiStrings }) {
+export function SwapTool({ strings: s }: { strings: { tool: UiStrings["tool"] } }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
   const [personUrl, setPersonUrl] = useState<string>(SAMPLE_PHOTO);
   const [usingSample, setUsingSample] = useState(true);
