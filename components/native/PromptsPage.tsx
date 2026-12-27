@@ -57,8 +57,12 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
             title: item.title,
             text: item.body,
           }));
+          // The questions section's heading and lead open the page's own FAQ
+          // block below; the list keeps the shared #faq anchor, so this brief
+          // carries a distinct id instead of a second one under #faq.
+          const headId = section.id === "faq" ? "faq-brief" : section.id;
           return (
-            <Section key={section.id} id={section.id} title={section.title}>
+            <Section key={section.id} id={headId} title={section.title}>
               {section.body}
               {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
               {section.id === "photo-tips" ? <OutfitRackFigure /> : null}

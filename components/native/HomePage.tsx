@@ -33,11 +33,16 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     text: item.body,
   });
 
+  const consumed = new Set<number>();
   const renderSection = (section: HomeSection, index: number): ReactNode => {
     // The how | privacy row: a steps section pairs with the items section
-    // that follows it, on the kit's own 7/5 grid.
+    // that follows it, on the kit's own 7/5 grid. The paired section is
+    // rendered here and marked consumed so the loop does not paint it twice
+    // (the duplicate gave the page two sections under one id).
     const next = body[index + 1];
+    if (consumed.has(index)) return null;
     if (section.steps?.length && next?.items?.length && !next.steps) {
+      consumed.add(index + 1);
       return (
         <div className="cs-home-row" key={section.id ?? `row-${index}`}>
           <Section id={section.id} title={section.title} lead={section.body}>

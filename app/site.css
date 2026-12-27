@@ -92,6 +92,21 @@
   font-size: var(--step--1);
 }
 
+/* Narrow containers: the frame's overflow-wrap:anywhere squeezes the
+   actions to min-content and breaks "Contact" and "Sign-in coming soon"
+   mid-word. Below ~23rem the actions wrap onto their own rows and every
+   control keeps its words on one line. */
+@container ss-header (max-width: 23rem) {
+  .ss-header-actions {
+    flex-wrap: wrap;
+    margin-left: 0;
+    width: 100%;
+  }
+  .ss-header-actions > * {
+    white-space: nowrap;
+  }
+}
+
 /* Hero — one compact line, set left, as the design's own rule has it. */
 .ss-hero-head h1 {
   text-align: left;
@@ -1100,8 +1115,18 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 .ss-head > :where(p) { max-inline-size: 46ch; }
 
 /* The featured plan separates by fill (one tone step), not an at-rest ring:
-   shadows and outlines are for things that really float (design tells). */
-.ss-plan[data-featured] { box-shadow: none; background: var(--accent-soft); }
+   shadows and outlines are for things that really float (design tells). Its
+   pale rose fill needs the daylight ink the fill was drawn for — the page's
+   cream ink (#f2ece0) is written for the dark ground and sits at 1.01:1
+   here. */
+.ss-plan[data-featured] {
+  box-shadow: none;
+  background: var(--accent-soft);
+  color: #24211f;
+}
+.ss-plan[data-featured] :where(.ss-plan-price s, .ss-plan-note, .ss-plan-features li small) {
+  color: #5d544e;
+}
 
 /* The photo drop and the mirror's empty state read as tone-step fills inside
    the tool card, not as nested boxes; drag-over still answers in accent. */
