@@ -165,7 +165,9 @@
   --accent-ink: var(--accent-deep);
   --accent-soft: #f7e7e9;
   --accent-line: #e6c9cd;
-  --secondary-ink: #1f3a33;
+  /* Light sage ink: the recipe's ground is dark (#0E3B3A), so this token
+     must be light to clear 4.5:1 — the daylight #1f3a33 measured 1.0:1. */
+  --secondary-ink: #cfe3da;
   --secondary-soft: #e4ece7;
   --secondary-line: #c7d3cb;
   --radius-control: 10px;
