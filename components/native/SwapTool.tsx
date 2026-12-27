@@ -115,6 +115,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [caption, setCaption] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [refDragOver, setRefDragOver] = useState(false);
+  // Which picker button could not reach its file input (pre-hydration or
+  // unmounted): the field shows a friendly inline note instead of silence.
+  const [pickerNote, setPickerNote] = useState<"person" | "reference" | null>(null);
   const [cloud, setCloud] = useState<{ allowed: boolean; remaining: number | null }>({
     allowed: false,
     remaining: null,
@@ -325,6 +328,30 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   };
 
   const onRefPicked = (files: FileList | null) => pickRef(files?.[0]);
+
+  // The visible picker buttons open the real file input through its ref —
+  // never a nested label-only trigger, which dies if the input has not
+  // attached. A null ref (pre-hydration or unmounted) shows a friendly
+  // inline note instead of a silent dead click; drag-and-drop keeps working.
+  const openPersonPicker = () => {
+    const input = personInputRef.current;
+    if (input && typeof input.click === "function") {
+      input.click();
+      setPickerNote(null);
+      return;
+    }
+    setPickerNote("person");
+  };
+
+  const openRefPicker = () => {
+    const input = refInputRef.current;
+    if (input && typeof input.click === "function") {
+      input.click();
+      setPickerNote(null);
+      return;
+    }
+    setPickerNote("reference");
+  };
 
   // One tap loads the site's sample garment into the reference field and
   // switches the outfit source to it — the garment twin of "Use the sample
@@ -537,25 +564,31 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         }}
       >
         <label className="cs-field-label" htmlFor="cs-person">{s.tool.photoLabel}</label>
-        <Dropzone
-            choose={personFile ? s.tool.changePhoto : s.tool.choosePhoto}
-            className="cs-drop-wrap"
-            file={
-              <input
-                ref={personInputRef}
-                accept="image/jpeg,image/png,image/webp"
-                className="ss-file-input"
-                data-tool-input="personphoto"
-                id="cs-person"
-                name="personfile"
-                type="file"
-                onChange={(e) => onPersonPicked(e.target.files)}
-              />
-            }
-            over={dragOver}
-          >
+        <Dropzone className="cs-drop-wrap" over={dragOver}>
             <img alt={usingSample ? s.tool.sampleAlt : s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
             <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : s.tool.dropText}</span>
+            <button
+              className="ss-file ss-secondary"
+              data-tool-input="personphoto-choose"
+              type="button"
+              onClick={openPersonPicker}
+            >
+              {personFile ? s.tool.changePhoto : s.tool.choosePhoto}
+            </button>
+            {pickerNote === "person" ? (
+              <span className="cs-hint" role="status">{s.tool.pickerUnavailable}</span>
+            ) : null}
+            <input
+              ref={personInputRef}
+              accept="image/jpeg,image/png,image/webp"
+              className="ss-file-input"
+              data-tool-input="personphoto"
+              id="cs-person"
+              name="personfile"
+              tabIndex={-1}
+              type="file"
+              onChange={(e) => onPersonPicked(e.target.files)}
+            />
           </Dropzone>
         <span className="cs-hint">{personFile ? personFile.name : s.tool.photoHint}</span>
         <button className="ss-choose cs-quiet" type="button" onClick={useSample}>
@@ -576,25 +609,31 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         }}
       >
         <label className="cs-field-label" htmlFor="cs-ref">{s.tool.referenceLabel}</label>
-        <Dropzone
-            choose={refFile ? s.tool.changeReference : s.tool.chooseReference}
-            className="cs-drop-wrap"
-            file={
-              <input
-                ref={refInputRef}
-                accept="image/jpeg,image/png,image/webp"
-                className="ss-file-input"
-                data-tool-input="referencegarment"
-                id="cs-ref"
-                name="referencegarment"
-                type="file"
-                onChange={(e) => onRefPicked(e.target.files)}
-              />
-            }
-            over={refDragOver}
-          >
+        <Dropzone className="cs-drop-wrap" over={refDragOver}>
             {refUrl ? <img alt={s.tool.referenceAlt} className="cs-drop-thumb" src={refUrl} /> : null}
             <span className="cs-drop-text">{refFile ? refFile.name : s.tool.refDropText}</span>
+            <button
+              className="ss-file ss-secondary"
+              data-tool-input="referencegarment-choose"
+              type="button"
+              onClick={openRefPicker}
+            >
+              {refFile ? s.tool.changeReference : s.tool.chooseReference}
+            </button>
+            {pickerNote === "reference" ? (
+              <span className="cs-hint" role="status">{s.tool.pickerUnavailable}</span>
+            ) : null}
+            <input
+              ref={refInputRef}
+              accept="image/jpeg,image/png,image/webp"
+              className="ss-file-input"
+              data-tool-input="referencegarment"
+              id="cs-ref"
+              name="referencegarment"
+              tabIndex={-1}
+              type="file"
+              onChange={(e) => onRefPicked(e.target.files)}
+            />
           </Dropzone>
         <span className="cs-hint">{refFile ? refFile.name : s.tool.referenceHint}</span>
         <button className="ss-choose cs-quiet" type="button" onClick={loadRefSample}>
@@ -674,7 +713,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         </div>
       </div>
       <PrimaryAction
-        aria-disabled={!ready}
         className="cs-run"
         data-jtbd-action="generate-swap"
         hint={
@@ -714,6 +752,9 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>
           <p className="cs-hint">{inline(errorDetail ?? s.tool.errorGeneric)}</p>
+          <button className="ss-secondary" type="button" onClick={run}>
+            {s.tool.primaryAgain}
+          </button>
         </div>
       ) : null}
       {resultUrl ? (

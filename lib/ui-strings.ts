@@ -143,6 +143,7 @@ export const en = {
     errorGeneric: "Something went wrong on your device. Nothing was uploaded — try again.",
     errorFileType: "That file type is not supported. Use a JPG, PNG or WebP photo.",
     errorTooLarge: "That photo is over 10 MB. Use a smaller one.",
+    pickerUnavailable: "The photo picker did not open — try the button again, or drag the photo onto the field.",
     errorDecode: "That image could not be read. Try a different photo.",
     errorModel: "The on-device model could not load — check your connection and try again. Nothing was uploaded.",
     errorCloudCredits: "Your cloud swaps are used up — get more on the [pricing page](/pricing/), or run the free on-device swap.",
