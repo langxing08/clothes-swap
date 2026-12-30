@@ -253,7 +253,7 @@
     align-items: center;
   }
   .cs-outfit > .cs-field:first-child > .cs-field-label,
-  .cs-outfit > .cs-field:first-child > .cs-select {
+  .cs-outfit > .cs-field:first-child > .cs-source {
     grid-row: 1;
   }
   .cs-outfit > .cs-field:first-child > .cs-hint {
@@ -641,120 +641,20 @@ p.cs-checked.cs-related {
 }
 .cs-usage-hint { margin: 0; }
 
-/* Sliders in the folded options: label, track, and the value as text.
-   The value column hugs its short number instead of a fixed 64px, so the
-   label keeps room for its words on a narrow phone (post-launch review). */
-.cs-sliders {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
-}
-.cs-sliders label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-3xs-2xs);
-  align-items: center;
-}
-.cs-sliders label.cs-switch {
-  display: inline-flex;
-}
-.cs-sliders input[type="range"] {
-  grid-column: 1 / -1;
-  width: 100%;
-  accent-color: var(--accent);
-}
-.cs-slider-out {
-  font-variant-numeric: tabular-nums;
-  font-size: var(--step--1);
-  color: var(--text-quiet);
-  text-align: right;
-}
-
-/* The staged working state: stage line, one bar, step dots, ETA. */
-.cs-progress {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs-2xs);
-}
-.cs-progress-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-2xs-xs);
-}
-.cs-stage {
-  font-weight: 700;
-  color: var(--text);
-}
-.cs-progress-pct {
-  font-variant-numeric: tabular-nums;
-  font-size: var(--step--1);
-  color: var(--text-quiet);
-}
-.cs-bar {
-  height: 8px;
-  border-radius: var(--radius-l);
-  background: var(--line-soft);
-  overflow: hidden;
-}
-.cs-bar-fill {
-  height: 100%;
-  background: var(--accent);
-  transition: width 500ms ease;
-}
-.cs-chips {
+/* The outfit-source segmented picker: three mutually exclusive pills on the
+   shared chip styling, exactly one of them always pressed. */
+.cs-source {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  min-width: 0;
 }
-.cs-chip {
-  font-size: var(--step--1);
-  color: var(--text-quiet);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-l);
-  padding: 3px 10px;
+@container ss-tool (min-width: 640px) {
+  .cs-source > .cs-preset {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
 }
-.cs-chip[aria-current="step"] {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-/* The soft wait note: one quiet line under the progress, dismissible,
-   tracked as the wait-list moment (nothing sells in this launch). */
-.ss-wait-note {
-  margin-top: var(--space-3xs-2xs);
-  border: 1px solid var(--line-soft);
-  background: var(--surface-alt);
-  border-radius: var(--radius);
-  padding: var(--space-3xs-2xs) var(--space-2xs-xs);
-  font-size: var(--step--1);
-  color: var(--text-quiet);
-  display: flex;
-  gap: var(--space-3xs-2xs);
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-.ss-wait-note strong {
-  color: var(--text);
-  font-weight: 700;
-}
-.cs-wait-dismiss {
-  background: none;
-  border: none;
-  color: var(--text-quiet);
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-  padding: 4px 6px;
-  min-height: 24px;
-}
-.cs-wait-dismiss:hover {
-  color: var(--text);
-}
-
 /* Errors render next to the control that caused them. */
 .cs-error {
   border-left: 3px solid var(--accent);
@@ -1140,7 +1040,7 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 .cs-rack-figure img { inline-size: 100%; height: auto; border-radius: var(--radius); }
 .cs-rack-figure figcaption { font-size: var(--step--1); color: var(--text-quiet); margin-block-start: var(--space-2xs); }
 
-/* ---- Cloud-credit tool states (SwapTool v2): selects, compare, working bar ---- */
+/* ---- SwapTool states: outfit source, presets, working status, result ---- */
 
 /* Native form controls, one family with the kit's inputs: a visible 3:1 edge. */
 .cs-select,
@@ -1248,21 +1148,14 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
   border: 1px solid var(--line-soft, #e3e4de);
   border-radius: var(--radius-m, 12px);
 }
-/* Working state: the filling bar answers the wait. */
+/* Working state: staged sentences answer the wait. */
 .cs-working {
   display: flex;
   flex-direction: column;
   gap: var(--space-3xs-2xs, 10px);
   margin-top: var(--space-3xs-2xs, 10px);
 }
-.cs-bar-run {
-  height: 100%;
-  width: 0%;
-  background: var(--accent, #5c6b4a);
-  border-radius: inherit;
-  transition: width 0.4s linear;
-}
-/* The staged status line under the bar: a spinning ring beside the
+/* The staged status line: a spinning ring beside the
    sentence, so a phone user sees the page is alive during the minute-long
    wait (Clarity finding 2026-12-18). */
 .cs-status {
@@ -1317,6 +1210,5 @@ main :where(p, li, dd) { max-inline-size: 46ch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-bar-run { transition: none; }
   .cs-spin { animation: none; }
 }

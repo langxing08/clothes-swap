@@ -39,6 +39,7 @@ import "../app/frame.css";
 import { Children, Fragment, isValidElement } from "react";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
+import { ShipsiteHeaderMenu } from "./ShipsiteHeaderMenu";
 import { ShipsitePlanAction } from "./ShipsitePlanAction";
 import { SiteEvents } from "./SiteEvents";
 
@@ -113,6 +114,10 @@ export function inline(node: ReactNode): ReactNode {
 const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node === "number"
   ? <>{String(node).split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
   : node);
+
+// A component or fragment may return its own paragraphs. A surrounding
+// <p> would close early on HTML parse and force React to rebuild the page.
+const plainSlot = (value: ReactNode) => value == null || typeof value !== "object";
 
 // A nested heading closes its parent in the HTML parser, leaving an empty
 // labelled heading and breaking hydration. Keep the kit's level and anchor.
@@ -234,10 +239,11 @@ export function Dropzone({ children, className, over, file, choose }: { children
 /** The tool's one filled primary button. Not ready: the same colour, faded, with the hint saying what it waits for. */
 export function PrimaryAction({ hint, className, children, type = "button", ...button }: ButtonHTMLAttributes<HTMLButtonElement> & { hint?: ReactNode }) {
   const notReady = Boolean(button.disabled || button["aria-disabled"] === true || button["aria-disabled"] === "true");
+  const Hint = plainSlot(hint) ? "p" : "div";
   return (
     <div className="ss-action">
       <button type={type} {...button} className={join("ss-primary", className)}>{children}</button>
-      {notReady && hint ? <p className="ss-hint">{hint}</p> : null}
+      {notReady && hint ? <Hint className="ss-hint">{hint}</Hint> : null}
     </div>
   );
 }
@@ -274,6 +280,7 @@ function framed(child: ReactNode, index: number): ReactNode {
 
 /** One section of the page: the heading on top, the parts below it, the system's spacing between and around them. */
 export function Section({ id, title, lead, aside, band, level = 2, className, children }: SectionProps) {
+  const Lead = plainSlot(lead) ? "p" : "div";
   const Heading = `h${level}` as "h1" | "h2" | "h3";
   const titleId = id && title ? `${id}-title` : undefined;
   const body = Children.toArray(children);
@@ -290,7 +297,7 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{headingContent(title, id)}</Heading> : null}
-            {lead ? <p className="ss-lead lead">{inline(lead)}</p> : null}
+            {lead ? <Lead className="ss-lead lead">{inline(lead)}</Lead> : null}
           </div>
         ) : null}
         {body.length || aside ? (
@@ -305,7 +312,22 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
   );
 }
 
-export type Point = { title?: ReactNode; text?: ReactNode; key?: string };
+export type Point = { title?: ReactNode; text?: ReactNode; body?: unknown; key?: string };
+
+// Older native pages pass a section step through as { title, body }.
+// Explicit text (including empty or null) wins. Some records also carry
+// unrelated data in body, so only accept prose or a rendered element.
+function pointCopy({ text, body }: Point): ReactNode {
+  if (text !== undefined) return text;
+  return typeof body === "string" || isValidElement(body) ? body : null;
+}
+
+function pointDescription(item: Point) {
+  const copy = pointCopy(item);
+  if (!copy) return null;
+  if (item.text !== undefined) return <span>{inline(copy)}</span>;
+  return <div className="ss-flow">{paragraph(copy)}</div>;
+}
 
 /** Columns `count` points take at full width: two or four in two, three or more in three. */
 export function pointColumns(count: number): number {
@@ -318,9 +340,9 @@ export function pointColumns(count: number): number {
 // Count the visible label of an inline link, never its URL.
 function pointTrio(items: readonly Point[]) {
   if (items.length !== 3) return undefined;
-  const lengths = items.map(({ title, text }) => {
-    if (!textOf(title).trim()) return 0;
-    return textOf(inline(text)).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
+  const lengths = items.map((item) => {
+    if (!textOf(item.title).trim()) return 0;
+    return textOf(inline(pointCopy(item))).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
   });
   const shortest = Math.min(...lengths);
   const longest = Math.max(...lengths);
@@ -339,7 +361,7 @@ export function Points({ items, ordered, className }: { items: readonly Point[];
           <li key={item.key ?? index}>
             <div className="ss-point">
               {item.title ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
-              {item.text ? <span>{inline(item.text)}</span> : null}
+              {pointDescription(item)}
             </div>
           </li>
         ))}
@@ -424,11 +446,15 @@ export function PlanCard({ name, price, period, terms, features, action, feature
   name: ReactNode; price: ReactNode; period?: ReactNode; terms?: ReactNode; features?: readonly ReactNode[];
   action?: ReactNode; featured?: boolean; billing?: "month" | "year"; children?: ReactNode; className?: string;
 }) {
+  const Amount = plainSlot(price) ? "span" : "div";
+  const Period = plainSlot(period) ? "span" : "div";
+  const Price = Amount === "span" && Period === "span" ? "p" : "div";
+  const Terms = plainSlot(terms) ? "p" : "div";
   return (
     <article className={join("ss-plan", className)} data-featured={featured ? "" : undefined} data-billing={billing}>
       <h3 className="ss-plan-name">{headingContent(name)}</h3>
-      <p className="ss-plan-price"><span className="ss-plan-amount">{price}</span>{period ? <span className="ss-plan-period">{period}</span> : null}</p>
-      {terms ? <p className="ss-plan-terms">{inline(terms)}</p> : null}
+      <Price className="ss-plan-price"><Amount className="ss-plan-amount">{price}</Amount>{period ? <Period className="ss-plan-period">{period}</Period> : null}</Price>
+      {terms ? <Terms className="ss-plan-terms">{inline(terms)}</Terms> : null}
       {features?.length ? <ul className="ss-plan-features">{features.map((feature, index) => <li key={index}>{inline(feature)}</li>)}</ul> : null}
       {children}
       {action ? <ShipsitePlanAction>{action}</ShipsitePlanAction> : null}
@@ -502,22 +528,22 @@ export function Header({ brand, links, group, actions, menuLabel = "Menu", class
           <nav className="ss-header-nav">
             {row}
             {group && more.length ? (
-              <details className="ss-header-group">
+              <ShipsiteHeaderMenu className="ss-header-group">
                 <summary>{group.label}</summary>
                 <div className="ss-header-drop">{more}</div>
-              </details>
+              </ShipsiteHeaderMenu>
             ) : null}
           </nav>
         ) : null}
         <div className="ss-header-actions">
           {actions}
           {all.length || more.length ? (
-            <details className="ss-header-menu">
+            <ShipsiteHeaderMenu className="ss-header-menu">
               <summary aria-label={menuLabel}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
               </summary>
               <nav className="ss-header-drawer" aria-label={menuLabel}>{all}{Children.toArray(group?.links)}</nav>
-            </details>
+            </ShipsiteHeaderMenu>
           ) : null}
         </div>
       </div>
