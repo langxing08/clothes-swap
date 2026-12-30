@@ -1,11 +1,11 @@
 // The paid cloud lane (backend contract):
 //   POST /api/swap/cloud    — signed-in buyers only; photos as data URIs to
-//                             the OpenAI images API; one credit per completed
+//                             Replicate's API; one credit per completed
 //                             swap, refunded when it fails (失败不扣额度).
 //   GET  /api/swap/jobs/:id — the caller's own job only; anyone else's 404.
 //   GET  /api/swap/presets  — public preset metadata (probe-safe).
 // The anonymous daily allowance is 0: a visitor without a session answers
-// 401 sign_in_required. A missing owner key answers 503 api_key_missing.
+// 401 sign_in_required. A missing owner key answers 503 replicate_not_connected.
 // Over allowance: 429 quota_exceeded. Rate limit: 10 per minute per visitor.
 // Job rows (and the result pointer) expire after 7 days; expired rows are
 // purged as new jobs arrive. Generation is synchronous: the finished image
@@ -15,7 +15,7 @@
 import { errorJson, json, nowIso, randomId, rateLimit } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
 import { resolveEntitlement, consumeSwap, refundSwap } from "./entitlement.mjs";
-import { createImageEdit, openaiConnected } from "./openai.mjs";
+import { createImageEdit, replicateConnected } from "./replicate.mjs";
 import { scanPrompt } from "./content-safety.mjs";
 
 const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // one data URI per photo (~3 MB image)
@@ -83,10 +83,10 @@ export async function handleSwapCloudPost(request, env) {
     }
   }
 
-  if (!openaiConnected(env)) {
+  if (!replicateConnected(env)) {
     return errorJson(503, {
-      error: "api_key_missing",
-      detail: "Cloud swaps are not connected yet: the owner has not added the image-API key, so this lane stays closed.",
+      error: "replicate_not_connected",
+      detail: "Cloud swaps are not connected yet: the owner has not added the Replicate key, so this lane stays closed.",
     });
   }
 
@@ -135,22 +135,22 @@ export async function handleSwapCloudPost(request, env) {
   // Synchronous generation: the image either comes back finished (job row
   // recorded as succeeded, then the credit consumed) or nothing happened and
   // nothing is charged.
-  let imageB64;
+  let resultUrl = null;
+  let predictionId = null;
   try {
-    imageB64 = await createImageEdit(env, { image: person, reference, prompt: promptText });
+    ({ outputUrl: resultUrl, predictionId } = await createImageEdit(env, { image: person, reference, prompt: promptText }));
   } catch {
     return errorJson(502, { error: "provider_failed", detail: "The image service did not complete the swap; nothing was charged." });
   }
 
   const jobId = randomId("job");
   const expiresAt = new Date(Date.now() + JOB_TTL_MS).toISOString();
-  const resultUri = `data:image/jpeg;base64,${imageB64}`;
   try {
     await env.DB
       .prepare(
         "INSERT INTO swap_jobs (id, user_id, status, provider_job_id, result_url, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)"
       )
-      .bind(jobId, info.subject, "succeeded", null, resultUri, nowIso(), expiresAt)
+      .bind(jobId, info.subject, "succeeded", predictionId ? String(predictionId).slice(0, 200) : null, resultUrl, nowIso(), expiresAt)
       .run();
     await consumeSwap(env, info.subject, ent.plan);
   } catch {
@@ -158,7 +158,7 @@ export async function handleSwapCloudPost(request, env) {
   }
   await purgeExpiredJobs(env);
 
-  return json({ job_id: jobId, status: "succeeded", result_url: resultUri, credits_remaining: Math.max(0, ent.left - 1) });
+  return json({ job_id: jobId, status: "succeeded", result_url: resultUrl, credits_remaining: Math.max(0, ent.left - 1) });
 }
 
 export async function handleSwapJobGet(request, env, jobId) {

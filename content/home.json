@@ -63,7 +63,7 @@
       "title": "How it works"
     },
     {
-      "body": "The tool finds the person in your photo, understands the shape and pose of the clothes they are wearing, replaces that garment area with the outfit you chose, and blends the new fabric with the lighting, shadows and edges of the original picture — all as one AI model running inside your browser tab. That is why nothing uploads on the free plan, and why a recent device finishes faster: the work is your hardware's, on the spot.",
+      "body": "The tool finds the person in your photo, understands the shape and pose of the clothes they are wearing, replaces that garment area with the outfit you chose, and blends the new fabric with the lighting, shadows and edges of the original picture — all as one AI model running inside your browser tab. The [AI models behind each result](/ai-models/) page names that model and says exactly where it runs. That is why nothing uploads on the free plan, and why a recent device finishes faster: the work is your hardware's, on the spot.",
       "id": "how-it-works-on-device",
       "title": "How AI clothes swap works on your device"
     },
