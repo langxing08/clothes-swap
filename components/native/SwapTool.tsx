@@ -29,6 +29,8 @@ const REF_SAMPLE = "/examples/ref-outfit.jpg";
 const MODEL_BASE = "/models/";
 const MAX_UPLOAD = 15 * 1024 * 1024;
 const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
+// Stage names the swap_failed event reports (ui-strings "stages", same order).
+const STAGE_NAMES = ["start", "model", "segment", "tailor", "finish"];
 function fill(pattern: string, vars: Record<string, string>): string {
   return Object.keys(vars).reduce((acc, key) => acc.split(`{${key}}`).join(vars[key]), pattern);
 }
@@ -542,6 +544,11 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       setErrorDetail(failure ? failure.message : s.tool.errorModel);
       setPhase("error");
       track("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "failure" });
+      track("swap_failed", {
+        lane,
+        error_kind: failure?.code ?? (usedCloud ? "cloud_failed" : "device_failed"),
+        stage: STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)],
+      });
     } finally {
       if (timerRef.current) {
         window.clearInterval(timerRef.current);

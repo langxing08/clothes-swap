@@ -1,6 +1,6 @@
 // POST /api/_site/contact — the contact form's storage (D1), rate limited.
-// POST /api/_site/events — the measurement kit's aggregate sink: name, path,
-// small props. A sid is never read, let alone retained, in aggregate mode.
+// POST /api/_site/events — the measurement kit's sink: name, path, small props
+// and the kit's session id (sid) when measurement mode is "session".
 //
 // Contact rows follow the Studio inbox contract: id = "msg_" + 16 lowercase
 // hex, path = the page it was sent from, payload = a JSON object with name,
@@ -77,7 +77,10 @@ const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 // The funnel's money events are the Worker's to record (checkout_started after
 // the provider checkout exists, purchase after verified payment); the browser
 // route refuses them so a page can never mint one.
-const WORKER_OWNED = /^(?:checkout_|purchase)/;
+const WORKER_OWNED = /^(?:checkout_|purchase|refund|paid_task)/;
+
+// The table's id contract: "evs_" + 16 lowercase hex for every row the Worker writes.
+const newEventId = () => "evs_" + Array.from(HEX(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
 
 export async function handleEvents(request, env) {
   const body = await readBody(request);
@@ -94,7 +97,11 @@ export async function handleEvents(request, env) {
     }
   }
   try {
-    await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?1, ?2, ?3, ?4)").bind(name, path.slice(0, 300), props, nowIso()).run();
+    const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(newEventId(), name, path.slice(0, 300), props, nowIso(), sid)
+      .run();
   } catch {
     // Measurement must never break a page: accept and drop when storage hiccups.
   }
