@@ -141,6 +141,7 @@ export const en = {
       "Free on your device — nothing uploads. Paid cloud use is set out in the [privacy policy](/privacy/).",
     errorTitle: "The swap did not run",
     errorGeneric: "Something went wrong on your device. Nothing was uploaded — try again.",
+    errorRetry: "Try the swap again",
     errorFileType: "That file type is not supported. Use a JPG, PNG or WebP photo.",
     errorTooLarge: "That photo is over 10 MB. Use a smaller one.",
     pickerUnavailable: "The photo picker did not open — try the button again, or drag the photo onto the field.",

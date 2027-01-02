@@ -54,6 +54,17 @@ async function blobToDataUri(blob: Blob): Promise<string> {
   return `data:${blob.type || "image/jpeg"};base64,${btoa(binary)}`;
 }
 
+// iPhone photos carry an EXIF rotation: decode with it applied, so the swap
+// runs on the upright photo the visitor meant. An engine that rejects the
+// option falls back to the plain decode instead of failing the swap.
+async function decodeImageFile(source: Blob): Promise<ImageBitmap> {
+  try {
+    return await createImageBitmap(source, { imageOrientation: "from-image" });
+  } catch {
+    return createImageBitmap(source);
+  }
+}
+
 // The provider takes a minute or two: poll the caller's own job until it
 // succeeds, fails, or the wait runs out.
 async function pollCloudJob(
@@ -78,7 +89,9 @@ async function pollCloudJob(
     const frac = (step - 32) / 63;
     const stage = Math.max(1, Math.min(stageCount - 1, 1 + Math.floor(frac * (stageCount - 2))));
     onProgress(stage, frac);
-    if (data.status === "succeeded" && data.result_url) return data.result_url;
+    if (data.status === "succeeded" && typeof data.result_url === "string" && data.result_url) {
+      return data.result_url;
+    }
     if (data.status === "failed") throw new SwapFailure("cloud_failed", failMessage);
   }
   throw new SwapFailure("cloud_failed", failMessage);
@@ -87,6 +100,17 @@ async function pollCloudJob(
 // The paid funnel's first_paid_use fires once per page load, on the first
 // paid cloud swap that actually completes.
 let firstPaidLogged = false;
+
+// Telemetry is best-effort: an analytics call that throws must never flip a
+// finished swap into the error state or leave an uncaught console error
+// behind it.
+function safeTrack(...args: Parameters<typeof track>): void {
+  try {
+    track(...args);
+  } catch {
+    /* measurement must never break the swap flow */
+  }
+}
 
 export function SwapTool({ strings: s }: { strings: UiStrings }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
@@ -120,6 +144,8 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
   });
 
   const startedAtRef = useRef(0);
+  // True while a swap is in flight: a second press must not race the first.
+  const runningRef = useRef(false);
   const deviceMsRef = useRef<number | null>(null);
   const timerRef = useRef<number | null>(null);
   const personInputRef = useRef<HTMLInputElement | null>(null);
@@ -257,7 +283,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     setErrorCode(code);
     setErrorDetail(code === "file_too_large" ? s.tool.errorTooLarge : s.tool.errorFileType);
     setPhase("error");
-    track("tool_job", { next: "photo", outcome: "failure", lane: "device" });
+    safeTrack("tool_job", { next: "photo", outcome: "failure", lane: "device" });
   };
 
   const clearResult = () => {
@@ -276,7 +302,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
   // visit finds it — the sample photo, the preset source on the default
   // preset, no garment upload, no description — and clears the result.
   const swapAgain = () => {
-    track("tool_job", {
+    safeTrack("tool_job", {
       next: "reset",
       outcome: phase === "done" ? "success" : "failure",
       lane: usedCloud ? "cloud" : "device",
@@ -400,12 +426,21 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
 
   const decodePerson = async (): Promise<ImageBitmap> => {
     try {
-      if (!personFile) {
-        const res = await fetch(SAMPLE_PHOTO);
-        if (!res.ok) throw new Error("sample fetch failed");
-        return await createImageBitmap(await res.blob());
+      const source = personFile
+        ? personFile
+        : await (async () => {
+            const res = await fetch(SAMPLE_PHOTO);
+            if (!res.ok) throw new Error("sample fetch failed");
+            return await res.blob();
+          })();
+      const bitmap = await decodeImageFile(source);
+      // A photo with no readable dimensions would only crash the canvas
+      // maths later; fail here with the friendly decode message instead.
+      if (!bitmap.width || !bitmap.height) {
+        bitmap.close();
+        throw new Error("empty bitmap");
       }
-      return await createImageBitmap(personFile);
+      return bitmap;
     } catch {
       throw new SwapFailure("decode_failed", s.tool.errorDecode);
     }
@@ -421,7 +456,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     if (activeNow === "description") return outfitFromDescription(descNow);
     if (activeNow === "reference" && refFile) {
       try {
-        const refBitmap = await createImageBitmap(refFile);
+        const refBitmap = await decodeImageFile(refFile);
         const fab = extractReferenceFabric(refBitmap);
         refBitmap.close();
         return {
@@ -451,7 +486,10 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
   };
 
   const run = async () => {
-    if (working) return;
+    // One swap at a time: a second press while the first is still in flight
+    // used to race it and could revoke the blob URL the result pane was
+    // showing, leaving a broken result image behind.
+    if (working || runningRef.current) return;
     // Trust the live DOM at press time: a fill that bypasses React (an
     // automated sample runner, a browser form restore) must still run on
     // what the fields actually hold. A visitor typing reaches both, so
@@ -482,6 +520,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     setUsedCloud(lane === "cloud");
     setErrorCode("error");
     setErrorDetail(null);
+    runningRef.current = true;
     startedAtRef.current = Date.now();
     if (timerRef.current) window.clearInterval(timerRef.current);
     timerRef.current = window.setInterval(
@@ -517,15 +556,20 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
         url = await pollCloudJob(startedData.job_id, onProgress, s.tool.errorCloudFailed, s.tool.stages.length);
         if (!firstPaidLogged) {
           firstPaidLogged = true;
-          track("first_paid_use", { moment: "cloud_swap" });
+          safeTrack("first_paid_use", { moment: "cloud_swap" });
         }
       } else {
         const bitmap = await decodePerson();
-        const outfit = await buildOutfit(activeNow, descNow, presetNow);
-        const outcome = await runDeviceSwap({ bitmap, outfit, modelBase: MODEL_BASE, onProgress });
-        bitmap.close();
-        url = outcome.url;
-        dims = `${outcome.width}×${outcome.height}`;
+        try {
+          const outfit = await buildOutfit(activeNow, descNow, presetNow);
+          const outcome = await runDeviceSwap({ bitmap, outfit, modelBase: MODEL_BASE, onProgress });
+          url = outcome.url;
+          dims = `${outcome.width}×${outcome.height}`;
+        } finally {
+          // Release the decoded photo even when the swap fails, so a failed
+          // run cannot starve the next one of memory.
+          bitmap.close();
+        }
         deviceMsRef.current = Date.now() - startedAtRef.current;
       }
       if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
@@ -536,20 +580,30 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       setRemaining(left);
       if (left !== null) setCloud((c) => ({ ...c, remaining: left }));
       setPhase("done");
-      track("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "success" });
+      safeTrack("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "success" });
       loadPlan();
     } catch (err) {
       const failure = err instanceof SwapFailure ? err : null;
       setErrorCode(failure ? failure.code : "device_failed");
-      setErrorDetail(failure ? failure.message : s.tool.errorModel);
+      // Show the true reason: a known failure carries its own message; an
+      // unexpected one gets the honest generic (device) or cloud line rather
+      // than the model note, which was only true for model-load failures.
+      setErrorDetail(
+        failure
+          ? failure.message
+          : usedCloud
+            ? s.tool.errorCloudFailed
+            : s.tool.errorGeneric,
+      );
       setPhase("error");
-      track("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "failure" });
-      track("swap_failed", {
+      safeTrack("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "failure" });
+      safeTrack("swap_failed", {
         lane,
         error_kind: failure?.code ?? (usedCloud ? "cloud_failed" : "device_failed"),
         stage: STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)],
       });
     } finally {
+      runningRef.current = false;
       if (timerRef.current) {
         window.clearInterval(timerRef.current);
         timerRef.current = null;
@@ -558,7 +612,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
   };
 
   const startOver = () => {
-    track("tool_job", {
+    safeTrack("tool_job", {
       next: "another",
       outcome: phase === "done" ? "success" : "failure",
       lane: usedCloud ? "cloud" : "device",
@@ -781,7 +835,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
           <p className="cs-error-title">{s.tool.errorTitle}</p>
           <p className="cs-hint">{inline(errorDetail ?? s.tool.errorGeneric)}</p>
           <button className="ss-secondary" type="button" onClick={run}>
-            {s.tool.primaryAgain}
+            {s.tool.errorRetry}
           </button>
         </div>
       ) : null}
@@ -800,7 +854,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
               download="clothes-swap.png"
               href={resultUrl}
               onClick={(event) => {
-                track("tool_job", {
+                safeTrack("tool_job", {
                   next: "download",
                   outcome: "success",
                   fmt: "png",
