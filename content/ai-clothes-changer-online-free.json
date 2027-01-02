@@ -1,0 +1,165 @@
+{
+  "title": "AI Clothes Changer Online Free: Swap Outfits in Your Browser",
+  "description": "A free online AI clothes changer that runs in your browser: no sign-up, your photos stay on your device. Pick a preset, a garment photo or a written look — one free swap a day.",
+  "h1": "Free AI clothes changer online — no sign-up",
+  "dateModified": "2026-12-21",
+  "faqTitle": "Clothes changer questions",
+  "heroText": "A free online AI clothes changer that runs entirely in your browser. Pick a preset, a garment photo or a written look, swap it onto your own picture, and download the result — no sign-up, and your photo never leaves your device.",
+  "ctas": [
+    {
+      "label": "Change my clothes now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse outfit prompt templates",
+      "href": "/prompts/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "A free online clothes changer",
+      "body": "This AI clothes changer is free to use online and it runs in your browser — there is nothing to install and nothing to sign up for. The page is the tool: open the [swap tool on the home page](/), give it a photo, choose the clothes, and the changed outfit appears on your own picture."
+    },
+    {
+      "id": "runs-in-browser",
+      "title": "It runs in your browser, on your device",
+      "body": "The whole job happens inside your browser tab: the person in your photo is found by an on-device AI model, and the new outfit is composited on top of your own picture by your own hardware. Nothing about you or your photo uploads anywhere — the only thing this site ever sends you is the model file your browser fetches once."
+    },
+    {
+      "id": "photos-stay-on-device",
+      "title": "Your photos stay on your device",
+      "body": "Because the swap runs on your device, your photo never leaves it. No account is created, no upload happens, and nothing is stored. When you are done, the finished picture is saved straight back to your device."
+    },
+    {
+      "id": "choose-the-outfit",
+      "title": "Presets, a garment photo or a written description",
+      "body": "Three ways to choose the outfit. Pick a preset from the site's collection if you want a one-tap look. Upload a photo of a real garment — a jacket, a dress, a shirt — to try that exact piece. Or write the look yourself, like \"a camel wool overcoat over a cream cable-knit sweater\"; a written description gives you the most control over fabric, colour and cut. The [outfit prompt templates on the prompts page](/prompts/) have ready-made lines to copy."
+    },
+    {
+      "id": "free-swap-a-day",
+      "title": "One free swap a day, 720px preview download",
+      "body": "The free lane gives you one free swap a day, and the download is a watermarked 720px preview you can keep. If the swap fails, nothing was spent and nothing was uploaded — just run it again. When you want a print-ready full-HD result, the paid cloud tiers on the [pricing page](/pricing/) will offer it once they open; the free browser lane stays exactly as it is."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How to change your clothes online, free",
+      "body": "Three steps, and the whole job stays on your device.",
+      "steps": [
+        {
+          "title": "Open the tool and pick your photo",
+          "body": "The [swap tool](/) loads with a sample photo already in place, so you can try it before uploading your own. JPG, PNG or WebP up to 15 MB — it stays on your device the whole time."
+        },
+        {
+          "title": "Choose the clothes",
+          "body": "A preset, a garment photo you upload, or a written description of the look you want."
+        },
+        {
+          "title": "Download the result",
+          "body": "One free swap a day gives you a watermarked 720px preview download — same person, same pose and background, new outfit."
+        }
+      ]
+    }
+  ],
+  "closingNote": "Open the [swap tool on the home page](/), pick your outfit — a preset, a garment photo or a line from the [prompt templates](/prompts/) — and see the new clothes on you in your browser. Free, no sign-up, and your photo stays on your device.",
+  "faq": [
+    {
+      "question": "Is this AI clothes changer really free?",
+      "answer": "Yes. The browser lane is free: one free swap a day on your own device, with the download a watermarked 720px preview. Nothing is sold yet — paid cloud HD tiers open later, and the free lane stays as it is."
+    },
+    {
+      "question": "Do I need to sign up or create an account?",
+      "answer": "No. There is no sign-up and no account. The page is the tool: open it and swap."
+    },
+    {
+      "question": "Does my photo get uploaded?",
+      "answer": "No. The free swap runs entirely in your browser on your own device, so your photo never leaves it. Nothing is uploaded and nothing is stored."
+    },
+    {
+      "question": "What can I use as the new outfit?",
+      "answer": "Three things: a preset outfit from the site's collection, a photo of a real garment you upload, or a written description of the look. A description gives you the most control over fabric, colour and cut — the prompts page has templates to copy."
+    },
+    {
+      "question": "Why is the download 720px?",
+      "answer": "The free daily swap finishes as a watermarked 720px preview you can keep. Full-HD, watermark-free downloads belong to the paid cloud tiers, which open soon — see the pricing page for what they will include."
+    },
+    {
+      "question": "How long does a free swap take?",
+      "answer": "It depends on your device, because your hardware does the work. On a recent browser the swap finishes in about half a minute, plus a one-time model download of about 16 MB the first time you use the tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Free AI clothes changer online — no sign-up",
+        "url": "https://swaptryon.com/ai-clothes-changer-online-free/",
+        "author": {
+          "@type": "Organization",
+          "name": "Clothes Swap"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Clothes Swap"
+        },
+        "about": "A free online AI clothes changer that runs in the browser with no sign-up"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this AI clothes changer really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The browser lane is free: one free swap a day on your own device, with the download a watermarked 720px preview. Nothing is sold yet — paid cloud HD tiers open later, and the free lane stays as it is."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up or create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no sign-up and no account. The page is the tool: open it and swap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my photo get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free swap runs entirely in your browser on your own device, so your photo never leaves it. Nothing is uploaded and nothing is stored."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I use as the new outfit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three things: a preset outfit from the site's collection, a photo of a real garment you upload, or a written description of the look. A description gives you the most control over fabric, colour and cut — the prompts page has templates to copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the download 720px?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free daily swap finishes as a watermarked 720px preview you can keep. Full-HD, watermark-free downloads belong to the paid cloud tiers, which open soon — see the pricing page for what they will include."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a free swap take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your device, because your hardware does the work. On a recent browser the swap finishes in about half a minute, plus a one-time model download of about 16 MB the first time you use the tool."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
