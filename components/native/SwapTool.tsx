@@ -124,6 +124,11 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
   const [usingSample, setUsingSample] = useState(true);
   const [source, setSource] = useState<Source>("preset");
   const [sourceTouched, setSourceTouched] = useState(false);
+  // The outfit choices (preset / garment source / description) stay off the
+  // first screen: they render again only once a first result exists, so the
+  // first step is one photo and one press (inspection: 13 sessions, 3
+  // uploads, 2 completed swaps).
+  const [outfitOpen, setOutfitOpen] = useState(false);
   const [preset, setPreset] = useState("dress");
   const [refFile, setRefFile] = useState<File | null>(null);
   const [refUrl, setRefUrl] = useState<string | null>(null);
@@ -330,6 +335,10 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     setSource("preset");
     setSourceTouched(false);
     setPreset("dress");
+    // Back to the way a first visit finds the tool: the outfit choices hide
+    // again until the next result, so the first step stays one photo and
+    // one press.
+    setOutfitOpen(false);
     clearResult();
   };
 
@@ -430,10 +439,13 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     setStage(Math.min(st, s.tool.stages.length - 1));
   };
 
-  const decodePerson = async (): Promise<ImageBitmap> => {
+  // The person photo comes from what the run was given: an instant sample
+  // run passes null (the built-in sample photo), any other run passes the
+  // chosen file as it stood at press time.
+  const decodePerson = async (person: File | null = personFile): Promise<ImageBitmap> => {
     try {
-      const source = personFile
-        ? personFile
+      const source = person
+        ? person
         : await (async () => {
             const res = await fetch(SAMPLE_PHOTO);
             if (!res.ok) throw new Error("sample fetch failed");
@@ -458,11 +470,16 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     return "spec" in entry ? entry.spec : entry;
   };
 
-  const buildOutfit = async (activeNow: Source, descNow: string, presetNow: string): Promise<OutfitSpec> => {
+  const buildOutfit = async (
+    activeNow: Source,
+    descNow: string,
+    presetNow: string,
+    refNow: File | null = refFile,
+  ): Promise<OutfitSpec> => {
     if (activeNow === "description") return outfitFromDescription(descNow);
-    if (activeNow === "reference" && refFile) {
+    if (activeNow === "reference" && refNow) {
       try {
-        const refBitmap = await decodeImageFile(refFile);
+        const refBitmap = await decodeImageFile(refNow);
         const fab = extractReferenceFabric(refBitmap);
         refBitmap.close();
         return {
@@ -491,28 +508,38 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     return usingSample ? `${base} ${s.tool.captionSampleSuffix}` : base;
   };
 
-  const run = async () => {
+  // An instant sample run (the first screen's primary CTA) passes the
+  // sample garment file it fetched: the press then walks exactly this path
+  // on the built-in sample photo — swap-engine or the cloud job, never a
+  // second flow. Every other caller runs on what the fields hold.
+  const run = async (instantRefFile?: File) => {
     // One swap at a time: a second press while the first is still in flight
     // used to race it and could revoke the blob URL the result pane was
     // showing, leaving a broken result image behind.
     if (working || runningRef.current) return;
+    const instant = instantRefFile instanceof File;
+    const personNow = instant ? null : personFile;
+    const refNow = instant ? instantRefFile : refFile;
     // Trust the live DOM at press time: a fill that bypasses React (an
     // automated sample runner, a browser form restore) must still run on
     // what the fields actually hold. A visitor typing reaches both, so
-    // for them the DOM and the state are the same value.
-    const descNow = (descRef.current?.value ?? description).trim();
+    // for them the DOM and the state are the same value. An instant run
+    // carries its own garment, so the fields are not consulted.
+    const descNow = instant ? "" : (descRef.current?.value ?? description).trim();
     // The preset lives in React state (chips are buttons, not a select), so
     // the chip a sample runner or visitor pressed last is what runs.
     const presetNow = preset;
-    const activeNow: Source = sourceTouched
-      ? source
-      : descNow
-        ? "description"
-        : refFile
-          ? "reference"
-          : "preset";
+    const activeNow: Source = instant
+      ? "reference"
+      : sourceTouched
+        ? source
+        : descNow
+          ? "description"
+          : refNow
+            ? "reference"
+            : "preset";
     const missingOutfit =
-      activeNow === "description" ? !descNow : activeNow === "reference" ? !refFile : false;
+      activeNow === "description" ? !descNow : activeNow === "reference" ? !refNow : false;
     if (missingOutfit) {
       const el = activeNow === "description" ? descRef.current : refInputRef.current;
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -543,9 +570,9 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       let dims: string | null = null;
       let left: number | null = null;
       if (lane === "cloud") {
-        const personBlob = personFile ?? (await (await fetch(SAMPLE_PHOTO)).blob());
+        const personBlob = personNow ?? (await (await fetch(SAMPLE_PHOTO)).blob());
         const personUri = await blobToDataUri(personBlob);
-        const referenceUri = activeNow === "reference" && refFile ? await blobToDataUri(refFile) : null;
+        const referenceUri = activeNow === "reference" && refNow ? await blobToDataUri(refNow) : null;
         const started = await fetch("/api/swap/cloud", {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -570,9 +597,9 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
           safeTrack("first_paid_use", { moment: "cloud_swap" });
         }
       } else {
-        const bitmap = await decodePerson();
+        const bitmap = await decodePerson(personNow);
         try {
-          const outfit = await buildOutfit(activeNow, descNow, presetNow);
+          const outfit = await buildOutfit(activeNow, descNow, presetNow, refNow);
           const outcome = await runDeviceSwap({ bitmap, outfit, modelBase: MODEL_BASE, onProgress });
           url = outcome.url;
           dims = `${outcome.width}×${outcome.height}`;
@@ -591,6 +618,9 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       setRemaining(left);
       if (left !== null) setCloud((c) => ({ ...c, remaining: left }));
       setPhase("done");
+      // The first result just rendered: from here on the outfit choices
+      // (source, presets, description) are part of the tool again.
+      setOutfitOpen(true);
       safeTrack("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "success" });
       loadPlan();
     } catch (err) {
@@ -620,6 +650,36 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
         timerRef.current = null;
       }
     }
+  };
+
+  // The first screen's primary CTA: one press runs the built-in sample
+  // photo and the built-in sample garment through the existing swap (this
+  // file's own run → swap-engine / cloud job path — no second flow). The
+  // button is never disabled: on any readable input the press starts a
+  // swap, and if the sample garment cannot be fetched it still runs the
+  // default preset on the sample photo. The click goes through the
+  // existing tracking helper.
+  const runSampleNow = () => {
+    if (working || runningRef.current) return;
+    safeTrack("tool_job", { next: "sample_instant", lane: laneNow });
+    void (async () => {
+      let file: File | null = null;
+      try {
+        const res = await fetch(REF_SAMPLE);
+        if (res.ok) file = new File([await res.blob()], "sample-garment.jpg", { type: "image/jpeg" });
+      } catch {
+        file = null;
+      }
+      // The CTA promises the sample photo: a photo the visitor had loaded
+      // sits this run out (the same reset "Use the sample photo" uses).
+      useSample();
+      if (file) {
+        pickRef(file);
+        void run(file);
+      } else {
+        void run();
+      }
+    })();
   };
 
   // The sample photo reads as tappable, so it is: pressing it (click, Enter
@@ -675,8 +735,27 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     </div>
   );
 
+  // The first screen: one primary press above the upload choices (the
+  // inspection's fix for 13 sessions / 3 uploads), then the working upload
+  // entries unchanged. A plain button, never disabled — the sample photo
+  // is always a readable input.
+  const sampleCta = (
+    <div className="cs-sample-cta">
+      <button
+        className="ss-primary"
+        data-tool-input="sample-instant"
+        type="button"
+        onClick={runSampleNow}
+      >
+        {s.tool.sampleRunCta}
+      </button>
+      <p className="cs-hint">{s.tool.sampleRunNote}</p>
+    </div>
+  );
+
   const inputPane = (
     <div className="cs-inputs">
+      {sampleCta}
       {thumbStrip}
       <div className="cs-upload-row">
       <div
@@ -789,6 +868,9 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       </div>
       </div>
       <p className="cs-hint cs-usage-hint">{s.tool.usageHint}</p>
+      {/* Outfit choices join only after the first result has rendered: the
+          first step asks for nothing but a photo (and the CTA above). */}
+      {outfitOpen ? (
       <div aria-label={s.tool.outfitGroupLabel} className="cs-outfit" role="group">
         <div className="cs-field">
           <span className="cs-field-label" id="cs-source-label">{s.tool.sourceLabel}</span>
@@ -853,6 +935,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
           <span className="cs-hint">{s.tool.descriptionHint}</span>
         </div>
       </div>
+      ) : null}
       <PrimaryAction
         className="cs-run"
         data-jtbd-action="generate-swap"
@@ -863,7 +946,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
               ? s.tool.referenceMissingHint
               : s.tool.notReadyHint
         }
-        onClick={run}
+        onClick={() => run()}
       >
         {working ? <span aria-hidden="true" className="cs-spin cs-spin-run" /> : null}
         {working
@@ -904,7 +987,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>
           <p className="cs-hint">{inline(errorDetail ?? s.tool.errorGeneric)}</p>
-          <button className="ss-secondary" type="button" onClick={run}>
+          <button className="ss-secondary" type="button" onClick={() => run()}>
             {s.tool.errorRetry}
           </button>
         </div>

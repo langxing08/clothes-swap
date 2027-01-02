@@ -43,3 +43,17 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* First-screen conversion fix (inspection 2027-01-01: 13 sessions, only
+   3 uploads): one primary "try it now with a sample photo" press above
+   the upload choices, and the outfit choices render only after the first
+   result. The platform's .ss-primary keeps its own look; this only
+   places it. */
+.cs-sample-cta {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.cs-sample-cta .ss-primary {
+  width: 100%;
+}
