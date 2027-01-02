@@ -10,6 +10,7 @@
 // price.
 
 import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Dropzone, PrimaryAction, ToolFrame, inline } from "../Layout";
 import { track } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -31,6 +32,11 @@ const MAX_UPLOAD = 15 * 1024 * 1024;
 const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
 // Stage names the swap_failed event reports (ui-strings "stages", same order).
 const STAGE_NAMES = ["start", "model", "segment", "tailor", "finish"];
+// Words this fix adds for its own tool states (page copy, titles and SEO
+// lines are untouched): what the visitor reads once a photo file is chosen,
+// and what pressing the sample photo itself does.
+const PHOTO_SELECTED_LINE = "Photo selected — pick the outfit below, then press Swap outfit.";
+const SAMPLE_RUN_LABEL = "Try the swap on this sample photo";
 function fill(pattern: string, vars: Record<string, string>): string {
   return Object.keys(vars).reduce((acc, key) => acc.split(`{${key}}`).join(vars[key]), pattern);
 }
@@ -616,6 +622,21 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     }
   };
 
+  // The sample photo reads as tappable, so it is: pressing it (click, Enter
+  // or Space) runs the swap the primary button already drives, on the
+  // built-in sample — the existing run path, never a second flow. Only the
+  // sample image presses; a visitor's own photo stays a plain picture.
+  const runSampleSwap = () => {
+    if (!usingSample || working || runningRef.current) return;
+    void run();
+  };
+  const onSampleKeyDown = (event: ReactKeyboardEvent<HTMLImageElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      runSampleSwap();
+    }
+  };
+
   const startOver = () => {
     safeTrack("tool_job", {
       next: "another",
@@ -673,8 +694,26 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       >
         <label className="cs-field-label" htmlFor="cs-person">{s.tool.photoLabel}</label>
         <Dropzone className="cs-drop-wrap" over={dragOver}>
-            <img alt={usingSample ? s.tool.sampleAlt : s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
-            <span className="cs-drop-text">{usingSample ? s.tool.sampleLoaded : s.tool.dropText}</span>
+            {usingSample ? (
+              <img
+                alt={s.tool.sampleAlt}
+                aria-label={SAMPLE_RUN_LABEL}
+                className="cs-drop-thumb"
+                data-tool-input="personphoto-sample"
+                role="button"
+                src={personUrl}
+                style={{ cursor: "pointer" }}
+                tabIndex={0}
+                title={SAMPLE_RUN_LABEL}
+                onClick={runSampleSwap}
+                onKeyDown={onSampleKeyDown}
+              />
+            ) : (
+              <img alt={s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
+            )}
+            <span aria-live="polite" className="cs-drop-text">
+              {usingSample ? s.tool.sampleLoaded : personFile ? PHOTO_SELECTED_LINE : s.tool.dropText}
+            </span>
             <button
               className="ss-file ss-secondary"
               data-tool-input="personphoto-choose"
