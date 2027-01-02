@@ -10,7 +10,6 @@
 // price.
 
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Dropzone, PrimaryAction, ToolFrame, inline } from "../Layout";
 import { track } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -35,7 +34,7 @@ const STAGE_NAMES = ["start", "model", "segment", "tailor", "finish"];
 // Words this fix adds for its own tool states (page copy, titles and SEO
 // lines are untouched): what the visitor reads once a photo file is chosen,
 // and what pressing the sample photo itself does.
-const PHOTO_SELECTED_LINE = "Photo selected — pick the outfit below, then press Swap outfit.";
+const PHOTO_SELECTED_LINE = "Photo selected — press Swap outfit below.";
 const SAMPLE_RUN_LABEL = "Try the swap on this sample photo";
 function fill(pattern: string, vars: Record<string, string>): string {
   return Object.keys(vars).reduce((acc, key) => acc.split(`{${key}}`).join(vars[key]), pattern);
@@ -146,6 +145,11 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
   const [caption, setCaption] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [refDragOver, setRefDragOver] = useState(false);
+  // Visible hover/focus feedback for the sample-photo button: a native
+  // button already gets the global focus outline, and these two flags add
+  // the same accent ring on hover so the picture reads as pressable.
+  const [sampleHover, setSampleHover] = useState(false);
+  const [sampleFocus, setSampleFocus] = useState(false);
   // Which picker button could not reach its file input (pre-hydration or
   // unmounted): the field shows a friendly inline note instead of silence.
   const [pickerNote, setPickerNote] = useState<"person" | "reference" | null>(null);
@@ -682,19 +686,16 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     })();
   };
 
-  // The sample photo reads as tappable, so it is: pressing it (click, Enter
-  // or Space) runs the swap the primary button already drives, on the
-  // built-in sample — the existing run path, never a second flow. Only the
-  // sample image presses; a visitor's own photo stays a plain picture.
+  // The sample photo is a real button now, so keyboard activation (Enter or
+  // Space) comes from the element itself — no separate key handler to lose.
+  // Pressing it runs the swap the primary button already drives, on the
+  // built-in sample photo, through this file's own run() path: the same
+  // pipeline an uploaded photo takes (swap-engine on device, the cloud job
+  // when the plan allows), never a second flow. Only the sample presses; a
+  // visitor's own photo stays a plain picture.
   const runSampleSwap = () => {
     if (!usingSample || working || runningRef.current) return;
     void run();
-  };
-  const onSampleKeyDown = (event: ReactKeyboardEvent<HTMLImageElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      runSampleSwap();
-    }
   };
 
   const startOver = () => {
@@ -773,20 +774,41 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       >
         <label className="cs-field-label" htmlFor="cs-person">{s.tool.photoLabel}</label>
         <Dropzone className="cs-drop-wrap" over={dragOver}>
+            {/* A real button this time: the sample photo used to be an img
+                with role="button", which died as a click target (inspection
+                2027-01-01, two dead clicks). A native button presses like
+                every other control and carries its own hover/focus ring. */}
             {usingSample ? (
-              <img
-                alt={s.tool.sampleAlt}
+              <button
                 aria-label={SAMPLE_RUN_LABEL}
-                className="cs-drop-thumb"
+                className="cs-sample-photo-btn"
                 data-tool-input="personphoto-sample"
                 role="button"
-                src={personUrl}
-                style={{ cursor: "pointer" }}
-                tabIndex={0}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  borderRadius: "var(--radius-s)",
+                  boxShadow: sampleHover ? "0 0 0 2px var(--accent)" : "none",
+                  cursor: "pointer",
+                  display: "block",
+                  lineHeight: 0,
+                  maxWidth: "100%",
+                  outline: sampleFocus ? "2px solid var(--accent)" : undefined,
+                  outlineOffset: 2,
+                  padding: 0,
+                  pointerEvents: "auto",
+                  transition: "box-shadow 120ms ease",
+                }}
                 title={SAMPLE_RUN_LABEL}
+                type="button"
+                onBlur={() => setSampleFocus(false)}
                 onClick={runSampleSwap}
-                onKeyDown={onSampleKeyDown}
-              />
+                onFocus={() => setSampleFocus(true)}
+                onMouseEnter={() => setSampleHover(true)}
+                onMouseLeave={() => setSampleHover(false)}
+              >
+                <img alt={s.tool.sampleAlt} className="cs-drop-thumb" src={personUrl} />
+              </button>
             ) : (
               <img alt={s.tool.photoFieldLabel} className="cs-drop-thumb" src={personUrl} />
             )}
