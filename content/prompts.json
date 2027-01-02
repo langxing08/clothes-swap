@@ -2,7 +2,7 @@
   "title": "AI Clothes Swap Prompts: Free Copy-Paste Templates",
   "description": "Free prompt templates for AI clothes swap results: copy a written outfit, paste it into the tool, and get the look you meant. Plus how to write your own.",
   "h1": "AI clothes swap prompts to copy and paste",
-  "dateModified": "2026-12-21",
+  "dateModified": "2027-01-02",
   "faqTitle": "Prompt questions",
   "heroText": "The outfit description is the part you control most in an AI clothes changer. These outfit swap prompt templates cover the looks people ask for most; copy one, paste it into the tool on the [home page](/), and adjust the details to your own taste.",
   "ctas": [
@@ -62,6 +62,80 @@
           "body": "A camel wool overcoat over a cream cable-knit sweater, dark denim jeans, tan leather boots. Warm winter layers, classic cut."
         }
       ]
+    },
+    {
+      "id": "ai-outfit-swap",
+      "title": "AI outfit swap prompts: dress, suit, casual, seasonal",
+      "body": "An AI outfit swap is a description plus your photo: the written look replaces the outfit in the picture, and the person, pose and background stay as they are. These outfit swap prompts cover the four families people ask for most; paste one into the [tool on the home page](/) and adjust the details to your own taste.",
+      "items": [
+        {
+          "title": "Dress — garden-party midi",
+          "body": "A sage-green floral midi dress with short puff sleeves and a smocked waist, paired with tan flat sandals. Warm-weather look, light and airy drape."
+        },
+        {
+          "title": "Suit — interview-ready",
+          "body": "A navy single-breasted two-piece suit with a white poplin shirt, open collar, black derby shoes. Sharp office look, tailored fit."
+        },
+        {
+          "title": "Casual — coffee run",
+          "body": "An oversized cream hoodie, straight-leg light-wash jeans, white chunky sneakers. Easy everyday look, relaxed fit."
+        },
+        {
+          "title": "Seasonal — autumn layers",
+          "body": "A rust-brown corduroy shacket over a black turtleneck, dark denim jeans, brown suede boots. Cool-weather look, textured layers."
+        }
+      ]
+    },
+    {
+      "id": "dress-outfit-prompts",
+      "title": "Dress and outfit prompts",
+      "body": "A dress prompt makes two decisions up front — fabric and length — and the rest of the AI outfit swap follows from those words. Each of these outfit swap prompts names both in its first breath.",
+      "items": [
+        {
+          "title": "Black-tie gown",
+          "body": "A floor-length emerald satin gown with a cowl neckline and no sleeves, paired with silver strappy heels. Formal evening look, fluid drape."
+        },
+        {
+          "title": "Office midi",
+          "body": "A charcoal crepe wrap midi dress with three-quarter sleeves, paired with black low-block heels. Office look, structured fit."
+        },
+        {
+          "title": "Beach maxi",
+          "body": "A sand-coloured linen maxi dress with thin straps and a side slit, paired with flat leather sandals. Beach look, loose breathable drape."
+        },
+        {
+          "title": "Cocktail little black dress",
+          "body": "A knee-length black crepe dress with a boat neckline and cap sleeves, paired with black pointed heels. Cocktail look, clean tailored fit."
+        }
+      ]
+    },
+    {
+      "id": "outfit-swap-example",
+      "title": "A worked AI outfit swap: prompt, result, fix-ups",
+      "body": "One run end to end, so you can see how the fix-up loop works. The prompt is the autumn template above; paste it into the [tool on the home page](/) with a standing photo in even light and follow the same sequence.",
+      "steps": [
+        {
+          "title": "The prompt",
+          "body": "\"A rust-brown corduroy shacket over a black turtleneck, dark denim jeans, brown suede boots. Cool-weather look, textured layers.\" Garment, fabric, colour, then the occasion — the four moves in the order the first section gives them."
+        },
+        {
+          "title": "The result",
+          "body": "The shacket, turtleneck and jeans land together: same person, same pose and background, with the corduroy texture reading in the light and the layers sitting where a real outfit would."
+        },
+        {
+          "title": "The first fix-up",
+          "body": "If the boots drift — trainers instead of suede — cut the description back to the garments that matter and run it again. Shorter descriptions drift less."
+        },
+        {
+          "title": "The second fix-up",
+          "body": "If the layers blur, name the under-layer first (\"a black turtleneck under a rust-brown corduroy shacket\") so the swap knows what sits against the body before it adds the outer piece."
+        }
+      ]
+    },
+    {
+      "id": "try-your-outfit",
+      "title": "Try your outfit swap now",
+      "body": "Pick the template closest to your occasion, open the [tool on the home page](/), and paste the outfit swap prompt into the description box — the swap runs free in your browser, one swap a day, and nothing you upload leaves your device."
     },
     {
       "id": "photo-tips",
