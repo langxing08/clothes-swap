@@ -28,6 +28,8 @@ export const en = {
     photoFieldLabel: "Photo of the person",
     sampleAction: "Use the sample photo",
     sampleLoaded: "Sample photo loaded.",
+    sampleRunCta: "Try it now with a sample photo",
+    sampleRunNote: "One press runs a real swap on our sample photo — nothing to upload first.",
     sampleAlt: "Sample photo the tool runs on until you add your own",
     refDropText: "Drop a garment photo here, or",
     refSampleAction: "Use the sample garment",
