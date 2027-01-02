@@ -73,6 +73,33 @@
       "lastModified": "2026-12-19"
     },
     {
+      "path": "/ai-clothes-changer-online-free/",
+      "contentKey": "ai-clothes-changer-online-free",
+      "title": "AI Clothes Changer Online Free: Swap Outfits in Your Browser",
+      "description": "A free online AI clothes changer that runs in your browser: no sign-up, your photos stay on your device. Pick a preset, a garment photo or a written look — one free swap a day.",
+      "index": true,
+      "canonical": "/ai-clothes-changer-online-free/",
+      "navLabel": "Clothes Changer",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "robotsMeta": "index, follow",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai-clothes-changer-online-free/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-21"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Clothes Swap Is Free",
