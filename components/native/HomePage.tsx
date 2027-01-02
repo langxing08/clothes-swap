@@ -79,6 +79,9 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <p className="cs-checked cs-related">
           Already have a photo? Copy one of the <a href="/prompts/">AI clothes swap prompts</a> and paste it into the tool above.
         </p>
+        <p className="cs-checked cs-related">
+          Prefer to change the outfit itself? The <a href="/ai-clothes-changer-online-free/">AI clothes changer online free</a> swaps a preset, a garment photo or a written description onto your photo — one free 720px preview a day, right in the browser.
+        </p>
         {content.faq?.length ? (
           <Section id="faq" title={s.faqTitle}>
             <Faq items={content.faq.map((entry) => ({ key: entry.question, question: entry.question, answer: entry.answer }))} />

@@ -69,6 +69,12 @@ export function PromptsPage({ route, content, config }: NativeRouteProps) {
             into the home tool's description box — one invite, not a repeated
             trial section. */}
         {content.closingNote ? <Section id="try-it">{content.closingNote}</Section> : null}
+        {/* A path into the tool for guide readers: the free clothes-changer
+            page runs the same on-device engine — presets, a garment photo or
+            a written description, one free 720px preview a day. */}
+        <p className="cs-checked cs-related">
+          Want a template on your own photo? The <a href="/ai-clothes-changer-online-free/">AI clothes changer online free</a> runs one free 720px preview a day, right in the browser — no sign-up.
+        </p>
         {/* The questions live once, in page.faq — rendered here under the
             shared #faq anchor, with the page's own heading ("Prompt questions")
             instead of the shared home-page one. */}
