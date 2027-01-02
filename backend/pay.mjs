@@ -114,11 +114,15 @@ async function retrieveSettledOrder(env, row) {
 
 // --- funnel events (the Worker's own writes) -------------------------------
 
+// The table's id contract: "evs_" + 16 lowercase hex for every row the Worker writes.
+const newEventId = () =>
+  "evs_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+
 export async function writeEvent(env, name, path, props) {
   try {
     await env.DB
-      .prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?1, ?2, ?3, ?4)")
-      .bind(String(name).slice(0, 40), String(path || "/").slice(0, 300), props ? JSON.stringify(props).slice(0, 800) : null, nowIso())
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(newEventId(), String(name).slice(0, 40), String(path || "/").slice(0, 300), props ? JSON.stringify(props).slice(0, 800) : null, nowIso(), "")
       .run();
   } catch {
     // Measurement must never break the buyer's flow.
