@@ -435,12 +435,20 @@ async function segmentWithModel(bytes: Uint8Array, modelBase: string, source: Im
   });
   const result = segmenter.segment(source);
   const mask = result.categoryMask;
-  if (!mask) {
+  // An empty or unreadable mask falls back to the estimate path instead of
+  // feeding the compositor garbage.
+  if (!mask || mask.width < 1 || mask.height < 1) {
     result.close();
     segmenter.close();
     throw new Error("no_category_mask");
   }
-  const out: CatMask = { w: mask.width, h: mask.height, data: new Uint8Array(mask.getAsUint8Array()) };
+  const maskData = new Uint8Array(mask.getAsUint8Array());
+  if (maskData.length < mask.width * mask.height) {
+    result.close();
+    segmenter.close();
+    throw new Error("short_category_mask");
+  }
+  const out: CatMask = { w: mask.width, h: mask.height, data: maskData };
   result.close();
   segmenter.close();
   return out;
@@ -615,8 +623,15 @@ async function composite(
   const lums: number[] = [];
   for (let y = stats.region.top; y <= stats.region.bottom; y += 3) {
     for (let x = stats.region.left; x <= stats.region.right; x += 3) {
-      if (mask.data[Math.round((y * mask.h) / H) * mask.w + Math.round((x * mask.w) / W)] === 4) {
-        const i = (y * W + x) * 4;
+      // Keep both samples in bounds: the mask index and the work-canvas
+      // index. Out-of-bounds reads on small photos returned undefined and
+      // poisoned the shading maths with NaN.
+      const maskY = Math.min(mask.h - 1, Math.max(0, Math.round((y * mask.h) / H)));
+      const maskX = Math.min(mask.w - 1, Math.max(0, Math.round((x * mask.w) / W)));
+      if (mask.data[maskY * mask.w + maskX] === 4) {
+        const yy = Math.min(H - 1, Math.max(0, y));
+        const xx = Math.min(W - 1, Math.max(0, x));
+        const i = (yy * W + xx) * 4;
         lums.push(0.2126 * grey[i] + 0.7152 * grey[i + 1] + 0.0722 * grey[i + 2]);
       }
     }
@@ -746,6 +761,9 @@ export async function runDeviceSwap(options: {
   onProgress: SwapProgress;
 }): Promise<SwapOutcome> {
   const { bitmap, outfit, modelBase, onProgress } = options;
+  // A photo with no readable dimensions cannot be drawn; fail with the
+  // engine's own error so the caller shows a failure message, not a crash.
+  if (!bitmap.width || !bitmap.height) throw new SwapError("empty bitmap");
   const scale = Math.min(1, WORK_MAX / Math.max(bitmap.width, bitmap.height));
   const W = Math.max(2, Math.round(bitmap.width * scale));
   const H = Math.max(2, Math.round(bitmap.height * scale));
