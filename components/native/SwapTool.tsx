@@ -11,9 +11,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Dropzone, PrimaryAction, ToolFrame, inline } from "../Layout";
-import { track, trackSeen } from "../../lib/shipsite-events";
+import { track } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
-import { WaitCompare, type PaywallOffer } from "../Paywall";
 import {
   PRESET_OUTFITS,
   extractReferenceFabric,
@@ -30,10 +29,6 @@ const REF_SAMPLE = "/examples/ref-outfit.jpg";
 const MODEL_BASE = "/models/";
 const MAX_UPLOAD = 15 * 1024 * 1024;
 const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp"]);
-const STAGE_BASE = [4, 18, 45, 64, 92];
-const STAGE_SPAN = [12, 25, 17, 26, 7];
-const CLOUD_SECONDS = 60; // the contract's "about a minute" for a cloud swap
-
 function fill(pattern: string, vars: Record<string, string>): string {
   return Object.keys(vars).reduce((acc, key) => acc.split(`{${key}}`).join(vars[key]), pattern);
 }
@@ -91,7 +86,7 @@ async function pollCloudJob(
 // paid cloud swap that actually completes.
 let firstPaidLogged = false;
 
-export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: PaywallOffer | null }) {
+export function SwapTool({ strings: s }: { strings: UiStrings }) {
   const [personFile, setPersonFile] = useState<File | null>(null);
   const [personUrl, setPersonUrl] = useState<string>(SAMPLE_PHOTO);
   const [usingSample, setUsingSample] = useState(true);
@@ -104,7 +99,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
   const [keepFile, setKeepFile] = useState(true);
   const [phase, setPhase] = useState<Phase>("empty");
   const [stage, setStage] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [usedCloud, setUsedCloud] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -273,8 +267,36 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     setResultDims(null);
     setCaption(null);
     setRemaining(null);
-    setProgress(0);
     setPhase("empty");
+  };
+
+  // "Swap again" is not a re-run: it puts the tool back the way a first
+  // visit finds it — the sample photo, the preset source on the default
+  // preset, no garment upload, no description — and clears the result.
+  const swapAgain = () => {
+    track("tool_job", {
+      next: "reset",
+      outcome: phase === "done" ? "success" : "failure",
+      lane: usedCloud ? "cloud" : "device",
+      ms: startedAtRef.current ? Date.now() - startedAtRef.current : 0,
+    });
+    if (personUrlRef.current && !personUrlRef.current.startsWith("/examples/")) {
+      URL.revokeObjectURL(personUrlRef.current);
+    }
+    personUrlRef.current = null;
+    setPersonFile(null);
+    setPersonUrl(SAMPLE_PHOTO);
+    setUsingSample(true);
+    if (refUrlRef.current) URL.revokeObjectURL(refUrlRef.current);
+    refUrlRef.current = null;
+    setRefFile(null);
+    setRefUrl(null);
+    if (descRef.current) descRef.current.value = "";
+    setDescription("");
+    setSource("preset");
+    setSourceTouched(false);
+    setPreset("dress");
+    clearResult();
   };
 
   const onPersonPicked = (files: FileList | null) => {
@@ -368,11 +390,10 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     })();
   };
 
-  const onProgress = (st: number, frac: number) => {
-    const base = STAGE_BASE[st] ?? 0;
-    const span = STAGE_SPAN[st] ?? 0;
+  // Staged progress only: named sentences, never a fake percentage. The
+  // engine reports a stage index; the fraction it also passes is ignored.
+  const onProgress = (st: number, _frac: number) => {
     setStage(Math.min(st, s.tool.stages.length - 1));
-    setProgress(Math.min(99, base + frac * span));
   };
 
   const decodePerson = async (): Promise<ImageBitmap> => {
@@ -455,7 +476,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     const lane = laneNow;
     setPhase("working");
     setStage(0);
-    setProgress(4);
     setElapsed(0);
     setUsedCloud(lane === "cloud");
     setErrorCode("error");
@@ -513,7 +533,6 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       setCaption(captionFor(activeNow, descNow, presetNow));
       setRemaining(left);
       if (left !== null) setCloud((c) => ({ ...c, remaining: left }));
-      setProgress(100);
       setPhase("done");
       track("tool_job", { lane, source: activeNow, ms: Date.now() - startedAtRef.current, outcome: "success" });
       loadPlan();
@@ -541,11 +560,18 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
     clearResult();
   };
 
-  useEffect(() => {
-    if (working && !usedCloud && offer && deviceMsRef.current !== null) {
-      trackSeen("paywall_shown", { moment: "wait", where: "processing", sells: true });
-    }
-  }, [working, usedCloud, offer]);
+  const presetChip = (key: keyof typeof s.tool.presets) => (
+    <button
+      aria-pressed={preset === key}
+      className={`cs-preset${preset === key ? " cs-preset-on" : ""}`}
+      data-tool-value={key}
+      key={key}
+      type="button"
+      onClick={() => setPreset(key)}
+    >
+      {s.tool.presets[key]}
+    </button>
+  );
 
   const inputPane = (
     <div className="cs-inputs">
@@ -644,31 +670,10 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       <p className="cs-hint cs-usage-hint">{s.tool.usageHint}</p>
       <div aria-label={s.tool.outfitGroupLabel} className="cs-outfit" role="group">
         <div className="cs-field">
-          <label className="cs-field-label" htmlFor="cs-source">{s.tool.sourceLabel}</label>
-          <select
-            className="cs-select"
-            data-tool-input="outfitsource"
-            id="cs-source"
-            name="outfitsource"
-            value={source}
-            onChange={(e) => {
-              setSource(e.target.value as Source);
-              setSourceTouched(true);
-            }}
-          >
-            <option value="preset">{s.tool.sources.preset}</option>
-            <option value="reference">{s.tool.sources.reference}</option>
-            <option value="description">{s.tool.sources.description}</option>
-          </select>
-          <span className="cs-hint">
-            {source === "preset" ? s.tool.sourcePresetNote : source === "reference" ? s.tool.sourceReferenceNote : s.tool.sourceDescriptionNote}
-          </span>
-        </div>
-        <div className="cs-field">
-          <span className="cs-field-label" id="cs-preset-label">{s.tool.presetLabel}</span>
-          <div aria-labelledby="cs-preset-label" className="cs-presets cs-preset-row" data-tool-input="presetoutfit" role="group">
-            {(["leather", "dress", "suit"] as const).map((key) => {
-              const on = preset === key;
+          <span className="cs-field-label" id="cs-source-label">{s.tool.sourceLabel}</span>
+          <div aria-labelledby="cs-source-label" className="cs-source" data-tool-input="outfitsource" role="group">
+            {(["preset", "reference", "description"] as const).map((key) => {
+              const on = source === key;
               return (
                 <button
                   aria-pressed={on}
@@ -677,16 +682,31 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
                   key={key}
                   type="button"
                   onClick={() => {
-                    setPreset(key);
-                    setSource("preset");
+                    setSource(key);
                     setSourceTouched(true);
                   }}
                 >
-                  <span aria-hidden="true" className="cs-preset-check">✓</span>
-                  {s.tool.presets[key]}
+                  {s.tool.sources[key]}
                 </button>
               );
             })}
+          </div>
+          <p className="cs-hint cs-source-helper">{s.tool.sourceHelper}</p>
+          <span className="cs-hint">
+            {source === "preset" ? s.tool.sourcePresetNote : source === "reference" ? s.tool.sourceReferenceNote : s.tool.sourceDescriptionNote}
+          </span>
+        </div>
+        <div className="cs-field">
+          <span className="cs-field-label" id="cs-preset-label">{s.tool.presetLabel}</span>
+          <div aria-labelledby="cs-preset-label" className="cs-presets" data-tool-input="presetoutfit" role="group">
+            <p className="cs-group-label">{s.tool.presetGroupHer}</p>
+            <div className="cs-preset-row">
+              {(["dress", "lbd", "trench", "leather"] as const).map(presetChip)}
+            </div>
+            <p className="cs-group-label">{s.tool.presetGroupHim}</p>
+            <div className="cs-preset-row">
+              {(["suit", "blazer", "tshirt", "hoodie"] as const).map(presetChip)}
+            </div>
           </div>
           <span aria-live="polite" className="cs-hint">{s.tool.presetHints[preset as keyof typeof s.tool.presetHints]}</span>
         </div>
@@ -748,6 +768,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
 
   const resultPane = (
     <div className="cs-mirror" data-tool-output={phase === "done" ? "result" : undefined}>
+      <div aria-atomic="true" aria-live="polite" className="cs-mirror-state">
       {phase === "error" ? (
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>
@@ -759,7 +780,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       ) : null}
       {resultUrl ? (
         <>
-          <img alt={caption ?? s.tool.compareAfter} className="cs-result-img" src={resultUrl} />
+          <img alt={caption ?? s.tool.resultImageAlt} className="cs-result-img" src={resultUrl} />
           {caption ? <p className="cs-caption">{caption}</p> : null}
           {resultDims ? <p className="cs-dims">{resultDims}</p> : null}
           {usedCloud && remaining !== null ? (
@@ -788,7 +809,7 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
             >
               {s.tool.download}
             </a>
-            <button className="ss-secondary" type="button" onClick={run}>
+            <button className="ss-secondary" type="button" onClick={swapAgain}>
               {s.tool.primaryAgain}
             </button>
             <button className="ss-choose" type="button" onClick={startOver}>
@@ -825,38 +846,19 @@ export function SwapTool({ strings: s, offer }: { strings: UiStrings; offer: Pay
       )}
       {working ? (
         <div className="cs-working">
-          <div
-            aria-label={s.tool.workingTitle}
-            aria-valuemax={100}
-            aria-valuemin={0}
-            aria-valuenow={Math.round(progress)}
-            className="cs-bar"
-            role="progressbar"
-          >
-            <div className="cs-bar-run" style={{ width: `${Math.round(progress)}%` }} />
-          </div>
           <p className="cs-status">
             <span className="cs-spin" aria-hidden="true" />
             {stageSentence}
           </p>
           <p className="cs-hint">
-            {stageWord} · {Math.round(progress)}%{elapsed >= 3 ? ` · ${elapsed}s` : ""}
+            {stageWord}
+            {elapsed >= 3 ? ` · ${elapsed}s` : ""}
           </p>
           {stage === 1 ? <p className="cs-hint">{s.tool.modelStageNote}</p> : null}
           <p className="cs-hint">{usedCloud ? s.tool.workingMetaCloud : s.tool.workingMetaFree}</p>
-          {working && !usedCloud && offer && deviceMsRef.current !== null ? (
-            <WaitCompare
-              dismissLabel={s.tool.waitDismiss}
-              freeLabel={s.tool.waitFreeLabel}
-              freeSeconds={elapsed}
-              offer={offer}
-              paidLabel={s.tool.waitPaidLabel}
-              paidSeconds={CLOUD_SECONDS}
-              title={s.tool.waitTitle}
-            />
-          ) : null}
         </div>
       ) : null}
+    </div>
     </div>
   );
 

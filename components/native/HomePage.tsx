@@ -6,23 +6,10 @@ import { Closing, Faq, inline, Points, Section } from "../Layout";
 import type { Point } from "../Layout";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { PLAN_PRICING } from "../../backend/pricing.mjs";
-import type { PaywallOffer } from "../Paywall";
 import { SwapTool } from "./SwapTool";
 import type { NativeRouteProps } from "./registry";
 import { pageUpdatedAt } from "../../lib/content";
 import { DeviceCloudTable, SwapGlance } from "./HomeFigures";
-
-// The entry offer — the pack, the lowest-friction paid way in the pricing
-// contract gives. Built once here from the contract's own numbers; the tool's
-// Paywall cards render it, never a price of their own.
-const packOffer: PaywallOffer = {
-  id: "pack-entry",
-  tierId: "pack",
-  button: `Get ${PLAN_PRICING.pack.generations} cloud swaps — $${PLAN_PRICING.pack.once.toFixed(2)}`,
-  terms: null,
-  href: "/api/pay/checkout?plan=pack",
-};
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const s = uiStringsFor();
@@ -51,7 +38,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
                 publicSalesAllowed false the paywall cards stay off entirely
                 (nothing to buy today); flipping the config flag brings the
                 cards and their checkout back with no other change. */}
-            <SwapTool strings={s} offer={config.publicSalesAllowed === false ? null : packOffer} />
+            <SwapTool strings={s} />
           </div>
           <div className="ss-hero-intro">
             {/* The lede, moved under the tool (post-launch item 1: at most

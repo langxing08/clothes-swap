@@ -1,11 +1,12 @@
 // The paid cloud lane (backend contract):
 //   POST /api/swap/cloud    — signed-in buyers only; photos as data URIs to
-//                             the OpenAI images API; one credit per completed
+//                             the Replicate images API; one credit per completed
 //                             swap, refunded when it fails (失败不扣额度).
 //   GET  /api/swap/jobs/:id — the caller's own job only; anyone else's 404.
 //   GET  /api/swap/presets  — public preset metadata (probe-safe).
 // The anonymous daily allowance is 0: a visitor without a session answers
-// 401 sign_in_required. A missing owner key answers 503 api_key_missing.
+// 401 sign_in_required. Without the owner key it answers 503
+// replicate_not_connected.
 // Over allowance: 429 quota_exceeded. Rate limit: 10 per minute per visitor.
 // Job rows (and the result pointer) expire after 7 days; expired rows are
 // purged as new jobs arrive. Generation is synchronous: the finished image
@@ -15,7 +16,7 @@
 import { errorJson, json, nowIso, randomId, rateLimit } from "./util.mjs";
 import { subjectFor } from "./auth.mjs";
 import { resolveEntitlement, consumeSwap, refundSwap } from "./entitlement.mjs";
-import { createImageEdit, openaiConnected } from "./openai.mjs";
+import { createImageEdit, replicateConnected } from "./replicate.mjs";
 import { scanPrompt } from "./content-safety.mjs";
 
 const MAX_PHOTO_CHARS = 4 * 1024 * 1024; // one data URI per photo (~3 MB image)
@@ -83,9 +84,9 @@ export async function handleSwapCloudPost(request, env) {
     }
   }
 
-  if (!openaiConnected(env)) {
+  if (!replicateConnected(env)) {
     return errorJson(503, {
-      error: "api_key_missing",
+      error: "replicate_not_connected",
       detail: "Cloud swaps are not connected yet: the owner has not added the image-API key, so this lane stays closed.",
     });
   }
