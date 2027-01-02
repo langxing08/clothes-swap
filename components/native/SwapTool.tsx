@@ -518,6 +518,11 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     setStage(0);
     setElapsed(0);
     setUsedCloud(lane === "cloud");
+    // Processing shows the progress frame, not the previous run's picture;
+    // the old blob URL is only revoked once the new result replaces it.
+    setResultUrl(null);
+    setResultDims(null);
+    setCaption(null);
     setErrorCode("error");
     setErrorDetail(null);
     runningRef.current = true;
@@ -634,8 +639,24 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     </button>
   );
 
+  // The 12-30 design's left column: the person and the garment as two small
+  // thumbnails above the fields, reusing the loaded photo and sample paths.
+  const thumbStrip = (
+    <div className="cs-thumb-strip">
+      <figure className="cs-thumb">
+        <img alt={s.tool.photoFieldLabel} className="cs-thumb-img" src={personUrl} />
+        <figcaption className="cs-thumb-label">{s.tool.photoFieldLabel}</figcaption>
+      </figure>
+      <figure className="cs-thumb">
+        <img alt={s.tool.referenceFieldLabel} className="cs-thumb-img" src={refUrl ?? REF_SAMPLE} />
+        <figcaption className="cs-thumb-label">{s.tool.referenceFieldLabel}</figcaption>
+      </figure>
+    </div>
+  );
+
   const inputPane = (
     <div className="cs-inputs">
+      {thumbStrip}
       <div className="cs-upload-row">
       <div
         className="cs-field"
@@ -827,9 +848,19 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
     </div>
   );
 
+  // The 12-30 design's result pane: the after image alone fills the mirror
+  // frame — no before/after comparison slider in any form (hard line) — with
+  // Download as the primary action and Swap again as the secondary one. The
+  // live region sits on the pane itself, so the site sheet's `.cs-mirror > …`
+  // frame rules keep matching the pane's direct children (this wrapper-free
+  // structure is what fixes the stacked/broken result layout).
   const resultPane = (
-    <div className="cs-mirror" data-tool-output={phase === "done" ? "result" : undefined}>
-      <div aria-atomic="true" aria-live="polite" className="cs-mirror-state">
+    <div
+      aria-atomic="true"
+      aria-live="polite"
+      className="cs-mirror"
+      data-tool-output={phase === "done" ? "result" : undefined}
+    >
       {phase === "error" ? (
         <div className="cs-error" role="alert">
           <p className="cs-error-title">{s.tool.errorTitle}</p>
@@ -839,7 +870,7 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
           </button>
         </div>
       ) : null}
-      {resultUrl ? (
+      {resultUrl && phase !== "error" ? (
         <>
           <img alt={caption ?? s.tool.resultImageAlt} className="cs-result-img" src={resultUrl} />
           {caption ? <p className="cs-caption">{caption}</p> : null}
@@ -908,9 +939,22 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
       {working ? (
         <div className="cs-working">
           <p className="cs-status">
-            <span className="cs-spin" aria-hidden="true" />
+            <span aria-hidden="true" className="cs-spin" />
             {stageSentence}
           </p>
+          <ol className="cs-stages" data-lane={usedCloud ? "cloud" : "device"}>
+            {s.tool.stages.map((name, index) => (
+              <li
+                aria-current={index === stage ? "step" : undefined}
+                className="cs-stage"
+                data-state={index < stage ? "done" : index === stage ? "now" : "next"}
+                key={name}
+              >
+                <span aria-hidden="true" className="cs-stage-mark">{index < stage ? "✓" : ""}</span>
+                {name}
+              </li>
+            ))}
+          </ol>
           <p className="cs-hint">
             {stageWord}
             {elapsed >= 3 ? ` · ${elapsed}s` : ""}
@@ -919,7 +963,6 @@ export function SwapTool({ strings: s }: { strings: UiStrings }) {
           <p className="cs-hint">{usedCloud ? s.tool.workingMetaCloud : s.tool.workingMetaFree}</p>
         </div>
       ) : null}
-    </div>
     </div>
   );
 
